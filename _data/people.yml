@@ -41,7 +41,7 @@ members: []   # MIND Lab students from 2027 onward: {name, role, years, topic, u
 
 alumni:
   - name: Rasha Alshawi
-    role: Ph.D. in Computer Science, 2025 (Dr. Ferdaus as major professor)
+    role: Ph.D. in Computer Science, 2025 (Dr. Ferdaus and Dr. Mahdi Abdelguerfi as co-major professors)
     topic: >-
       Dissertation: <em>Advanced Deep Learning Techniques for Infrastructure Defect Detection and Segmentation</em>.
       Built the Culvert-Sewer Defect Dataset, DAU-Net and SHARP-Net.
