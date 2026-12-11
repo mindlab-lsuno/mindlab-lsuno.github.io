@@ -3,7 +3,7 @@
 Source for the website of the Machine Intelligence & Neural Discovery Lab (MIND Lab),
 Department of Computer Science, LSU New Orleans.
 
-Live site: https://m-ferdaus.github.io/mind-lab/
+Live site: https://mindlab-lsuno.github.io/
 
 ## Editing content
 
@@ -55,3 +55,7 @@ push, so edits made on github.com go live without running `deploy.sh`. To use it
 
 If the repository is renamed, transferred to a lab organization, or given a custom domain, update
 `url` and `baseurl` in `_data/site.yml`.
+
+Logo
+
+The lab logo files are in assets/img/. Use mind-lab-logo.svg (horizontal) on light backgrounds, mind-lab-logo-reverse.svg on purple or dark backgrounds, mind-lab-logo-stacked.svg where space is square, and mind-lab-mark.svg for icons. PNG copies (mind-lab-logo.png, mind-lab-mark-512.png) are there for slides and documents. Colours: purple #461D7C, gold #FDD023. Text in the logo files is outlined, so they need no fonts.
