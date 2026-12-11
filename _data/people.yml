@@ -45,6 +45,14 @@ alumni:
     topic: >-
       Dissertation: <em>Advanced Deep Learning Techniques for Infrastructure Defect Detection and Segmentation</em>.
       Built the Culvert-Sewer Defect Dataset, DAU-Net and SHARP-Net.
+  - name: Johny Javier Lopez
+    role: M.S. in Computer Science, 2026 (Dr. Ferdaus as major professor)
+    topic: Vision-language models and depth completion for infrastructure assessment on edge hardware.
+  - name: David Pace
+    role: M.S. in Computer Science, 2026 (Dr. Ferdaus as major professor)
+    topic: >-
+      Thesis: <em>Zero-Shot Transfer of Foundation Time-Series Forecasters to Datacenter Operational Telemetry:
+      A Benchmark Study</em>.
 
 mentees:
   - name: Enrique Hern&aacute;ndez Noguera
@@ -53,9 +61,6 @@ mentees:
   - name: Austin B. Schmidt
     role: Graduate research assistant, LSU New Orleans, 2024&ndash;
     topic: Physics-regularized forecasting of ocean buoy measurements.
-  - name: Johny Javier Lopez
-    role: M.S. student in Computer Science, LSU New Orleans, 2024&ndash;
-    topic: Vision-language models and depth completion for infrastructure assessment on edge hardware.
   - name: Christina Thrainer
     role: Visiting scholar from Graz University of Technology, 2024
     topic: First author of FORTRESS. Supported by the Austrian Marshall Plan Foundation.
