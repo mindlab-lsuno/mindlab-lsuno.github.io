@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Machine Intelligence & Neural Discovery Lab, LSU New Orleans</title>
+<meta name="description" content="The MIND Lab at LSU New Orleans develops machine learning for physical and engineered systems: neural surrogates for flow and wave models, visual inspection of culverts and sewer pipes, reliable AI, and compact models for embedded hardware.">
+<link rel="canonical" href="https://m-ferdaus.github.io/mind-lab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MIND Lab: Machine Intelligence & Neural Discovery Lab">
+<meta property="og:description" content="The MIND Lab at LSU New Orleans develops machine learning for physical and engineered systems: neural surrogates for flow and wave models, visual inspection of culverts and sewer pipes, reliable AI, and compact models for embedded hardware.">
+<meta property="og:image" content="https://m-ferdaus.github.io/mind-lab/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="page-home">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="uni-bar">
+  <div class="wrap">
+    <a href="https://www.lsuneworleans.edu/">LSU New Orleans</a><span class="sep" aria-hidden="true">/</span><a href="https://www.lsuneworleans.edu/academics/cos/computer-science">Department of Computer Science</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href="">
+      <span class="wm-name">MIND Lab</span>
+      <span class="wm-full">Machine Intelligence & Neural Discovery Lab</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="research/">Research</a></li>
+        <li><a href="people/">People</a></li>
+        <li><a href="publications/">Publications</a></li>
+        <li><a href="teaching/">Teaching</a></li>
+        <li><a href="news/">News</a></li>
+        <li><a href="join/">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div class="intro-text">
+      <p class="kicker">Department of Computer Science, LSU New Orleans</p>
+      <h1>Machine Intelligence & Neural Discovery Lab</h1>
+      <p class="lead">The MIND Lab develops machine learning for physical and engineered systems. Current projects
+      learn surrogate models of river, coastal and ocean flow from simulations and field data. Others segment defects
+      in CCTV video of culverts and sewer pipes, or test when such models can be trusted outside their training data.</p>
+      <p>Many projects start from a problem posed by a partner agency, such as inspecting buried drainage
+      structures for the U.S. Army Corps of Engineers or forecasting ocean conditions with the U.S. Naval Research
+      Laboratory. The lab is directed by <a href="people/">Md Meftahul Ferdaus</a>, Assistant Professor of Computer Science (from January 2027).</p>
+      <p class="notice"><strong>Openings for 2027.</strong> We are looking for Ph.D. and M.S. students and
+      undergraduate researchers. <a href="join/">How to apply</a></p>
+    </div>
+    <figure class="intro-fig">
+      <picture>
+        <source srcset="assets/img/vorticity-sm.webp 600w, assets/img/vorticity.webp 1200w" sizes="(max-width: 860px) 100vw, 460px" type="image/webp">
+        <img src="assets/img/vorticity.jpg" width="1200" height="900" alt="Vorticity field of two-dimensional turbulence with purple and gold vortices of opposite sign.">
+      </picture>
+      <figcaption>Vorticity in decaying two-dimensional turbulence from a pseudo-spectral Navier&ndash;Stokes solver.
+      Forecasting fields like this is a standard test for neural PDE surrogates.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Research</h2><a class="more" href="research/">Research overview</a></div>
+    <div class="areas">
+      <article class="area">
+        <h3><a href="research/#surrogates">Neural surrogates for physical systems</a></h3>
+        <p>Hydraulic, wave and ocean models are accurate but expensive to run. We train neural operators and physics-regularized networks to reproduce their outputs, and we test whether the learned forecasts stay stable over long rollouts.</p>
+        <p class="area-eg">Recent paper: <a href="https://arxiv.org/abs/2605.09096">Bridging Spectral Operator Learning and U-Net Hierarchies</a>
+          (arXiv 2026)</p>
+      </article>
+      <article class="area">
+        <h3><a href="research/#inspection">Visual inspection of infrastructure</a></h3>
+        <p>Robotic crawlers record hours of CCTV video inside culverts and sewer pipes. We build segmentation models that find cracks, holes, roots and displaced joints in that video and run on the vehicle's embedded computer.</p>
+        <p class="area-eg">Recent paper: <a href="https://doi.org/10.1109/TSMC.2026.3732985">FORTRESS</a>
+          (IEEE TSMC 2026)</p>
+      </article>
+      <article class="area">
+        <h3><a href="research/#reliability">Reliable and trustworthy AI</a></h3>
+        <p>A model that scores well on a benchmark can still fail on shifted data or under adversarial noise, often without any sign that it is wrong. We study these failures in vision models and in large language models and agents.</p>
+        <p class="area-eg">Recent paper: <a href="https://doi.org/10.1145/3777382">Towards Trustworthy AI</a>
+          (ACM CSUR 2026)</p>
+      </article>
+      <article class="area">
+        <h3><a href="research/#efficient">Efficient and adaptive learning</a></h3>
+        <p>Many of our models must run on small devices or learn from data that arrive as a stream. We design compact networks and learners that add or remove their own structure as the data change.</p>
+        <p class="area-eg">Recent paper: <a href="https://doi.org/10.1109/tai.2024.3363116">X-Fuzz</a>
+          (IEEE TAI 2024)</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two-col">
+    <div>
+      <div class="sec-head"><h2>News</h2><a class="more" href="news/">All news</a></div>
+      <ul class="news">
+        <li><span class="news-date">Dec 2026</span><span class="news-text">Md Meftahul Ferdaus joins the <a href="https://www.lsuneworleans.edu/academics/cos/computer-science">Department of Computer Science at LSU New Orleans</a> as an Assistant Professor in January 2027 and opens the MIND Lab. We are recruiting Ph.D., M.S. and undergraduate students (<a href="join/">how to apply</a>).</span></li>
+        <li><span class="news-date">Dec 2026</span><span class="news-text">FORTRESS appears in <em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em> (vol. 56, no. 12). It segments culvert and sewer defects with 2.9&nbsp;M parameters at 26 frames per second on a Jetson Orin Nano. Joint work with Graz University of Technology and ERDC. <a href="https://doi.org/10.1109/TSMC.2026.3732985">Paper</a></span></li>
+        <li><span class="news-date">Oct 2026</span><span class="news-text">Our review of AI agents in drug discovery is published in <em>Computer Methods and Programs in Biomedicine</em>. <a href="https://doi.org/10.1016/j.cmpb.2026.109539">Paper</a></span></li>
+        <li><span class="news-date">Sep 2026</span><span class="news-text">Our survey of joint embedding predictive architectures for autonomous-vehicle safety and security is published in <em>Advanced Engineering Informatics</em>. <a href="https://doi.org/10.1016/j.aei.2026.104598">Paper</a></span></li>
+        <li><span class="news-date">Aug 2026</span><span class="news-text">ABHFA-Net, for few-shot classification of disaster imagery, is published in <em>SN Computer Science</em>. <a href="https://doi.org/10.1007/s42979-026-05262-4">Paper</a></span></li>
+        <li><span class="news-date">May 2026</span><span class="news-text">Enrique Hern&aacute;ndez Noguera releases SpectraNet, a spectral operator network with a U-Net hierarchy for stable autoregressive PDE forecasting. <a href="https://arxiv.org/abs/2605.09096">arXiv</a></span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head"><h2>Selected publications</h2><a class="more" href="publications/">All publications</a></div>
+      <ol class="pubs compact">
+<li class="pub" data-type="journal" data-tags="trust" data-selected="1" data-year="2026">
+  <div class="pub-badge">ACM CSUR</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1145/3777382">Towards Trustworthy AI: A Review of Ethical and Robust Large Language Models</a></p>
+    <p class="pub-authors"><span class="me">Md Meftahul Ferdaus</span>, Mahdi Abdelguerfi, Elias Ioup, Kendall N. Niles, Ken Pathak, and Steven Sloan</p>
+    <p class="pub-venue"><em>ACM Computing Surveys</em>, vol. 58, no. 7, pp. 1–43, 2026</p>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="vision adaptive" data-selected="1" data-year="2026">
+  <div class="pub-badge">IEEE TSMC</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/TSMC.2026.3732985">FORTRESS: Real-Time Infrastructure Defect Detection via Adaptive Kolmogorov–Arnold Networks With Spatial Attention</a></p>
+    <p class="pub-authors">Christina Thrainer, <span class="me">Md Meftahul Ferdaus</span>, Mahdi Abdelguerfi, Christian Guetl, Steven Sloan, Anton Netchaev, Kendall N. Niles, and Ken Pathak</p>
+    <p class="pub-venue"><em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em>, vol. 56, no. 12, pp. 7843–7856, 2026</p>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="vision adaptive" data-selected="1" data-year="2025">
+  <div class="pub-badge">IEEE TSMC</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/tsmc.2025.3579706">Imbalance-Aware Culvert-Sewer Defect Segmentation Using an Enhanced Feature Pyramid Network</a></p>
+    <p class="pub-authors">Rasha Alshawi, <span class="me">Md Meftahul Ferdaus</span>, Mahdi Abdelguerfi, Kendall N. Niles, Ken Pathak, and Steven Sloan</p>
+    <p class="pub-venue"><em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em>, vol. 55, no. 10, pp. 6723–6738, 2025</p>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="trust adaptive" data-selected="1" data-year="2024">
+  <div class="pub-badge">IEEE TAI</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/tai.2024.3363116">X-Fuzz: An Evolving and Interpretable Neuro-Fuzzy Learner for Data Streams</a></p>
+    <p class="pub-authors"><span class="me">Md Meftahul Ferdaus</span>, Tanmoy Dam, Sameer Alam, and Duc-Thinh Pham</p>
+    <p class="pub-venue"><em>IEEE Transactions on Artificial Intelligence</em>, vol. 5, no. 8, pp. 4001–4012, 2024</p>
+  </div>
+</li>
+<li class="pub" data-type="conference" data-tags="vision adaptive" data-selected="1" data-year="2024">
+  <div class="pub-badge">WACV</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/wacv57701.2024.00217">HELA-VFA: A Hellinger Distance-Attention-based Feature Aggregation Network for Few-Shot Classification</a></p>
+    <p class="pub-authors">Gao Yu Lee, Tanmoy Dam, Daniel Puiu Poenar, Vu N. Duong, and <span class="me">Md Meftahul Ferdaus</span></p>
+    <p class="pub-venue"><em>2024 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)</em>, pp. 2162–2172, 2024</p>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="sciml" data-selected="1" data-year="2021">
+  <div class="pub-badge">ACS ANM</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1021/acsanm.1c00960">Transfer Learning-Based Artificial Intelligence-Integrated Physical Modeling to Enable Failure Analysis for 3 Nanometer and Smaller Silicon-Based CMOS Transistors</a></p>
+    <p class="pub-authors">Jieming Pan, Kain Lu Low, Joydeep Ghosh, Senthilnath Jayavelu, <span class="me">Md Meftahul Ferdaus</span>, Shang Yi Lim, Evgeny Zamburg, Yida Li, Baoshan Tang, Xinghua Wang, Jin Feng Leong, Savitha Ramasamy, Tonio Buonassisi, Chen-Khong Tham, and Aaron Voon-Yew Thean</p>
+    <p class="pub-venue"><em>ACS Applied Nano Materials</em>, vol. 4, no. 7, pp. 6903–6915, 2021</p>
+  </div>
+</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="f-name">Machine Intelligence & Neural Discovery Lab</p>
+      <address>
+MIND Lab, Department of Computer Science<br>LSU New Orleans<br>2000 Lakeshore Drive<br>New Orleans, LA 70148, USA<br>      <a href="mailto:mferdaus@lsuneworleans.edu">mferdaus@lsuneworleans.edu</a>
+      </address>
+    </div>
+    <div>
+      <p class="f-head">Lab</p>
+      <ul class="f-links">
+        <li><a href="research/">Research</a></li>
+        <li><a href="people/">People</a></li>
+        <li><a href="publications/">Publications</a></li>
+        <li><a href="teaching/">Teaching</a></li>
+        <li><a href="news/">News</a></li>
+        <li><a href="join/">Join us</a></li>
+      </ul>
+    </div>
+    <div class="f-uni">
+      <a href="https://www.lsuneworleans.edu/" class="uni-logo"><img src="assets/img/lsu-new-orleans.png" width="132" height="67" alt="LSU New Orleans"></a>
+      <p><a href="https://www.lsuneworleans.edu/academics/cos/computer-science">Department of Computer Science</a></p>
+    </div>
+  </div>
+  <div class="wrap f-bottom">
+    <span>&copy; 2026 MIND Lab, LSU New Orleans</span>
+    <span>Last updated 11 December 2026</span>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

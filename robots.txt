@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://m-ferdaus.github.io/mind-lab/sitemap.xml

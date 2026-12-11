@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Machine Intelligence & Neural Discovery Lab, LSU New Orleans</title>
+<meta name="description" content="The MIND Lab at LSU New Orleans develops machine learning for physical and engineered systems: neural surrogates for flow and wave models, visual inspection of culverts and sewer pipes, reliable AI, and compact models for embedded hardware.">
+<link rel="canonical" href="https://m-ferdaus.github.io/mind-lab/research/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MIND Lab: Machine Intelligence & Neural Discovery Lab">
+<meta property="og:description" content="The MIND Lab at LSU New Orleans develops machine learning for physical and engineered systems: neural surrogates for flow and wave models, visual inspection of culverts and sewer pipes, reliable AI, and compact models for embedded hardware.">
+<meta property="og:image" content="https://m-ferdaus.github.io/mind-lab/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="page-research">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="uni-bar">
+  <div class="wrap">
+    <a href="https://www.lsuneworleans.edu/">LSU New Orleans</a><span class="sep" aria-hidden="true">/</span><a href="https://www.lsuneworleans.edu/academics/cos/computer-science">Department of Computer Science</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href="../">
+      <span class="wm-name">MIND Lab</span>
+      <span class="wm-full">Machine Intelligence & Neural Discovery Lab</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../research/" aria-current="page">Research</a></li>
+        <li><a href="../people/">People</a></li>
+        <li><a href="../publications/">Publications</a></li>
+        <li><a href="../teaching/">Teaching</a></li>
+        <li><a href="../news/">News</a></li>
+        <li><a href="../join/">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <h1>Research</h1>
+    <p class="lead narrow">We work in four connected areas. The first two start from engineering problems in the Gulf
+    region. The other two study whether a deployed model can be trusted and how to make it small enough for the
+    hardware it runs on.</p>
+    <ul class="toc">
+<li><a href="#surrogates">Neural surrogates for physical systems</a></li><li><a href="#inspection">Visual inspection of infrastructure</a></li><li><a href="#reliability">Reliable and trustworthy AI</a></li><li><a href="#efficient">Efficient and adaptive learning</a></li>    </ul>
+  </div>
+</section>
+
+<section id="surrogates" class="area-full">
+  <div class="wrap">
+    <h2>Neural surrogates for physical systems</h2>
+    <div class="area-grid">
+      <div class="prose">
+<p>Flood and coastal planning in Louisiana depends on numerical solvers such as HEC-RAS for river hydraulics and on phase-averaged and phase-resolving models for waves. Each run is slow, so planners can afford only a limited number of scenarios, and forecasts cannot be refreshed as often as new observations arrive.</p><p>We build neural surrogates that learn a solver's response from its own simulations and from field measurements. Recent work includes SpectraNet, which joins spectral operator layers with a U-Net hierarchy to keep autoregressive PDE forecasts stable, a learned operator for HEC-RAS 2D water-surface elevation, and physics-regularized forecasts of buoy measurements. A longer-term aim is to recover the governing equations from data together with their uncertainty, so that a learned model can be checked against known physics.</p>        <h3 class="small-head">Open questions</h3>
+        <ul class="questions">
+<li>How long can an autoregressive surrogate run before its error grows, and which parts of the architecture control this?</li><li>Which physical constraints help a model trained on few observations, and which only slow training down?</li><li>Can an equation learned from noisy data come with a guarantee that it matches the true dynamics?</li>        </ul>
+      </div>
+      <figure class="area-fig">
+        <picture>
+          <source srcset="../assets/img/vorticity-sm.webp 600w, ../assets/img/vorticity.webp 1200w" sizes="(max-width: 860px) 100vw, 420px" type="image/webp">
+          <img src="../assets/img/vorticity.jpg" width="1200" height="900" alt="Vorticity field of two-dimensional turbulence, with purple and gold vortices of opposite sign." loading="lazy">
+        </picture>
+        <figcaption>Vorticity in decaying two-dimensional turbulence, computed with a pseudo-spectral Navier&ndash;Stokes solver at 384&times;384 resolution (purple and gold mark opposite rotation). Learning to forecast fields like this is a standard test for neural PDE surrogates. The script is in the site repository.</figcaption>
+      </figure>
+    </div>
+    <h3 class="small-head">Representative papers</h3>
+    <ol class="pubs">
+<li class="pub" data-type="preprint" data-tags="sciml" data-year="2026">
+  <div class="pub-badge">arXiv</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://arxiv.org/abs/2605.09096">Bridging Spectral Operator Learning and U-Net Hierarchies: SpectraNet for Stable Autoregressive PDE Surrogates</a></p>
+    <p class="pub-authors">Enrique Hernández Noguera, <span class="me">Md Meftahul Ferdaus</span>, Elias Ioup, Mahdi Abdelguerfi, and Julian Simeonov</p>
+    <p class="pub-venue"><em>arXiv preprint arXiv:2605.09096</em>, 2026 <span class="pub-flag">preprint</span></p>
+    <p class="pub-links">
+<a href="https://arxiv.org/abs/2605.09096">arXiv</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{noguera2026bridging,
+  title = {{Bridging Spectral Operator Learning and U-Net Hierarchies: SpectraNet for Stable Autoregressive PDE Surrogates}},
+  author = {Enrique Hernández Noguera and Md Meftahul Ferdaus and Elias Ioup and Mahdi Abdelguerfi and Julian Simeonov},
+  journal = {arXiv preprint arXiv:2605.09096},
+  year = {2026},
+  eprint = {2605.09096},
+  archivePrefix = {arXiv}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="preprint" data-tags="sciml" data-year="2026">
+  <div class="pub-badge">arXiv</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://arxiv.org/abs/2606.06385">Learned Response-Field Inertia Operator for HEC-RAS 2D Water-Surface Elevation Prediction</a></p>
+    <p class="pub-authors">Edward Holmberg, Elias Ioup, <span class="me">Md Meftahul Ferdaus</span>, Mahdi Abdelguerfi, and Julian Simeonov</p>
+    <p class="pub-venue"><em>arXiv preprint arXiv:2606.06385</em>, 2026 <span class="pub-flag">preprint</span></p>
+    <p class="pub-links">
+<a href="https://arxiv.org/abs/2606.06385">arXiv</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{holmberg2026learned,
+  title = {{Learned Response-Field Inertia Operator for HEC-RAS 2D Water-Surface Elevation Prediction}},
+  author = {Edward Holmberg and Elias Ioup and Md Meftahul Ferdaus and Mahdi Abdelguerfi and Julian Simeonov},
+  journal = {arXiv preprint arXiv:2606.06385},
+  year = {2026},
+  eprint = {2606.06385},
+  archivePrefix = {arXiv}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="preprint" data-tags="sciml" data-year="2025">
+  <div class="pub-badge">arXiv</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://arxiv.org/abs/2511.21856">A Comprehensive Review of Phase-Averaged and Phase-Resolving Wave Models for Coastal Modeling Applications</a></p>
+    <p class="pub-authors"><span class="me">Md Meftahul Ferdaus</span>, Nathan Alton Cooper, Austin B. Schmidt, Pujan Pokhrel, Elias Ioup, Mahdi Abdelguerfi, and Julian Simeonov</p>
+    <p class="pub-venue"><em>arXiv preprint arXiv:2511.21856</em>, 2025 <span class="pub-flag">preprint</span></p>
+    <p class="pub-links">
+<a href="https://arxiv.org/abs/2511.21856">arXiv</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{ferdaus2025comprehensive,
+  title = {{A Comprehensive Review of Phase-Averaged and Phase-Resolving Wave Models for Coastal Modeling Applications}},
+  author = {Md Meftahul Ferdaus and Nathan Alton Cooper and Austin B. Schmidt and Pujan Pokhrel and Elias Ioup and Mahdi Abdelguerfi and Julian Simeonov},
+  journal = {arXiv preprint arXiv:2511.21856},
+  year = {2025},
+  eprint = {2511.21856},
+  archivePrefix = {arXiv}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="preprint" data-tags="sciml forecast" data-year="2024">
+  <div class="pub-badge">TechRxiv</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.36227/techrxiv.172556706.60472008/v1">Physics-Regularized Buoy Forecasts: A Multi-Hyperparameter Approach Using Bounded Random Search</a></p>
+    <p class="pub-authors">Austin B. Schmidt, Pujan Pokhrel, <span class="me">Md Meftahul Ferdaus</span>, Mahdi Abdelguerfi, Elias Ioup, and David Dobson</p>
+    <p class="pub-venue"><em>TechRxiv</em>, 2024 <span class="pub-flag">preprint</span></p>
+    <p class="pub-links">
+<a href="https://doi.org/10.36227/techrxiv.172556706.60472008/v1">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{schmidt2024physics,
+  title = {{Physics-Regularized Buoy Forecasts: A Multi-Hyperparameter Approach Using Bounded Random Search}},
+  author = {Austin B. Schmidt and Pujan Pokhrel and Md Meftahul Ferdaus and Mahdi Abdelguerfi and Elias Ioup and David Dobson},
+  journal = {TechRxiv},
+  year = {2024},
+  doi = {10.36227/techrxiv.172556706.60472008/v1}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="preprint" data-tags="sciml forecast" data-year="2025">
+  <div class="pub-badge">Authorea</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.22541/au.175312236.66174762/v1">Multi-source constrained Machine Learning for oceanic parameters forecasting</a></p>
+    <p class="pub-authors">Pujan Pokhrel, Austin B. Schmidt, <span class="me">Md Meftahul Ferdaus</span>, Elias Ioup, Julian Simeonov, and Mahdi Abdelguerfi</p>
+    <p class="pub-venue"><em>Authorea</em>, 2025 <span class="pub-flag">preprint</span></p>
+    <p class="pub-links">
+<a href="https://doi.org/10.22541/au.175312236.66174762/v1">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{pokhrel2025multi,
+  title = {{Multi-source constrained Machine Learning for oceanic parameters forecasting}},
+  author = {Pujan Pokhrel and Austin B. Schmidt and Md Meftahul Ferdaus and Elias Ioup and Julian Simeonov and Mahdi Abdelguerfi},
+  journal = {Authorea},
+  year = {2025},
+  doi = {10.22541/au.175312236.66174762/v1}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="sciml" data-selected="1" data-year="2021">
+  <div class="pub-badge">ACS ANM</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1021/acsanm.1c00960">Transfer Learning-Based Artificial Intelligence-Integrated Physical Modeling to Enable Failure Analysis for 3 Nanometer and Smaller Silicon-Based CMOS Transistors</a></p>
+    <p class="pub-authors">Jieming Pan, Kain Lu Low, Joydeep Ghosh, Senthilnath Jayavelu, <span class="me">Md Meftahul Ferdaus</span>, Shang Yi Lim, Evgeny Zamburg, Yida Li, Baoshan Tang, Xinghua Wang, Jin Feng Leong, Savitha Ramasamy, Tonio Buonassisi, Chen-Khong Tham, and Aaron Voon-Yew Thean</p>
+    <p class="pub-venue"><em>ACS Applied Nano Materials</em>, vol. 4, no. 7, pp. 6903–6915, 2021</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1021/acsanm.1c00960">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{pan2021transfer,
+  title = {{Transfer Learning-Based Artificial Intelligence-Integrated Physical Modeling to Enable Failure Analysis for 3 Nanometer and Smaller Silicon-Based CMOS Transistors}},
+  author = {Jieming Pan and Kain Lu Low and Joydeep Ghosh and Senthilnath Jayavelu and Md Meftahul Ferdaus and Shang Yi Lim and Evgeny Zamburg and Yida Li and Baoshan Tang and Xinghua Wang and Jin Feng Leong and Savitha Ramasamy and Tonio Buonassisi and Chen-Khong Tham and Aaron Voon-Yew Thean},
+  journal = {ACS Applied Nano Materials},
+  volume = {4},
+  number = {7},
+  pages = {6903--6915},
+  year = {2021},
+  doi = {10.1021/acsanm.1c00960}
+}</pre>
+  </div>
+</li>
+    </ol>
+  </div>
+</section>
+<section id="inspection" class="area-full band">
+  <div class="wrap">
+    <h2>Visual inspection of infrastructure</h2>
+    <div class="area-grid">
+      <div class="prose">
+<p>Culverts and storm sewers are inspected by crawlers that record CCTV video. Reviewing this video by hand is slow, and the defects that matter most, such as fine cracks, cover a small share of the pixels in a frame that is often dark, blurred or partly under water.</p><p>With the U.S. Army Engineer Research and Development Center (ERDC), the group assembled the Culvert-Sewer Defect Dataset (CSDD) and developed a series of segmentation models for it, from DAU-Net and an imbalance-aware feature pyramid network to SHARP-Net and FORTRESS. FORTRESS places Kolmogorov&ndash;Arnold layers only in the deep encoder stages. It has 2.9&nbsp;M parameters, runs about three times faster than U-Net and processes 26 frames per second on a Jetson Orin Nano. Newer projects cover few-shot segmentation of rare defect classes and vision-language models small enough to run on inspection hardware.</p>        <h3 class="small-head">Open questions</h3>
+        <ul class="questions">
+<li>How should a model treat defect classes that appear in only a handful of frames?</li><li>Where in a network does extra capacity improve accuracy, and where does it only add latency?</li>        </ul>
+      </div>
+      <figure class="area-fig">
+        <div class="tiles">
+          <picture>
+            <source srcset="../assets/img/csdd-hole.webp" type="image/webp">
+            <img src="../assets/img/csdd-hole.jpg" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with the predicted hole mask shaded." loading="lazy">
+          </picture>
+          <picture>
+            <source srcset="../assets/img/csdd-fracture.webp" type="image/webp">
+            <img src="../assets/img/csdd-fracture.jpg" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with the predicted fracture mask shaded." loading="lazy">
+          </picture>
+          <picture>
+            <source srcset="../assets/img/csdd-joint.webp" type="image/webp">
+            <img src="../assets/img/csdd-joint.jpg" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with the predicted joint mask shaded." loading="lazy">
+          </picture>
+          <picture>
+            <source srcset="../assets/img/csdd-crack.webp" type="image/webp">
+            <img src="../assets/img/csdd-crack.jpg" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with the predicted crack mask shaded." loading="lazy">
+          </picture>
+        </div>
+        <figcaption>FORTRESS predictions on CSDD images. Top row, a hole and a fracture. Bottom row, a pipe joint and a crack. The shaded region is the predicted mask. Images from Thrainer et al., IEEE TSMC 2026.</figcaption>
+      </figure>
+    </div>
+    <h3 class="small-head">Representative papers</h3>
+    <ol class="pubs">
+<li class="pub" data-type="journal" data-tags="vision adaptive" data-selected="1" data-year="2026">
+  <div class="pub-badge">IEEE TSMC</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/TSMC.2026.3732985">FORTRESS: Real-Time Infrastructure Defect Detection via Adaptive Kolmogorov–Arnold Networks With Spatial Attention</a></p>
+    <p class="pub-authors">Christina Thrainer, <span class="me">Md Meftahul Ferdaus</span>, Mahdi Abdelguerfi, Christian Guetl, Steven Sloan, Anton Netchaev, Kendall N. Niles, and Ken Pathak</p>
+    <p class="pub-venue"><em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em>, vol. 56, no. 12, pp. 7843–7856, 2026</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1109/TSMC.2026.3732985">DOI</a><a href="https://arxiv.org/abs/2507.12675">arXiv</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{thrainer2026fortress,
+  title = {{FORTRESS: Real-Time Infrastructure Defect Detection via Adaptive Kolmogorov--Arnold Networks With Spatial Attention}},
+  author = {Christina Thrainer and Md Meftahul Ferdaus and Mahdi Abdelguerfi and Christian Guetl and Steven Sloan and Anton Netchaev and Kendall N. Niles and Ken Pathak},
+  journal = {IEEE Transactions on Systems, Man, and Cybernetics: Systems},
+  volume = {56},
+  number = {12},
+  pages = {7843--7856},
+  year = {2026},
+  doi = {10.1109/TSMC.2026.3732985},
+  eprint = {2507.12675},
+  archivePrefix = {arXiv}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="vision adaptive" data-selected="1" data-year="2025">
+  <div class="pub-badge">IEEE TSMC</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/tsmc.2025.3579706">Imbalance-Aware Culvert-Sewer Defect Segmentation Using an Enhanced Feature Pyramid Network</a></p>
+    <p class="pub-authors">Rasha Alshawi, <span class="me">Md Meftahul Ferdaus</span>, Mahdi Abdelguerfi, Kendall N. Niles, Ken Pathak, and Steven Sloan</p>
+    <p class="pub-venue"><em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em>, vol. 55, no. 10, pp. 6723–6738, 2025</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1109/tsmc.2025.3579706">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{alshawi2025imbalance,
+  title = {{Imbalance-Aware Culvert-Sewer Defect Segmentation Using an Enhanced Feature Pyramid Network}},
+  author = {Rasha Alshawi and Md Meftahul Ferdaus and Mahdi Abdelguerfi and Kendall N. Niles and Ken Pathak and Steven Sloan},
+  journal = {IEEE Transactions on Systems, Man, and Cybernetics: Systems},
+  volume = {55},
+  number = {10},
+  pages = {6723--6738},
+  year = {2025},
+  doi = {10.1109/tsmc.2025.3579706}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="vision" data-year="2025">
+  <div class="pub-badge">IEEE JSTARS</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/jstars.2025.3589893">SHARP-Net: A Refined Pyramid Network for Deficiency Segmentation in Culverts and Sewer Pipes</a></p>
+    <p class="pub-authors">Rasha Alshawi, <span class="me">Md Meftahul Ferdaus</span>, Md Tamjidul Hoque, Kendall N. Niles, Ken Pathak, and Steven Sloan</p>
+    <p class="pub-venue"><em>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</em>, vol. 18, pp. 19223–19235, 2025</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1109/jstars.2025.3589893">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{alshawi2025sharp,
+  title = {{SHARP-Net: A Refined Pyramid Network for Deficiency Segmentation in Culverts and Sewer Pipes}},
+  author = {Rasha Alshawi and Md Meftahul Ferdaus and Md Tamjidul Hoque and Kendall N. Niles and Ken Pathak and Steven Sloan},
+  journal = {IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing},
+  volume = {18},
+  pages = {19223--19235},
+  year = {2025},
+  doi = {10.1109/jstars.2025.3589893}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="vision" data-year="2025">
+  <div class="pub-badge">IEEE Sensors J.</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/jsen.2025.3578282">DAU-Net: A Dual-Attentive U-Net for Enhanced Semantic Segmentation in Underground Infrastructure Inspection</a></p>
+    <p class="pub-authors">Rasha Alshawi, Md Tamjidul Hoque, <span class="me">Md Meftahul Ferdaus</span>, Kendall N. Niles, Ken Pathak, Jordan Klein, and Murtada Mousa</p>
+    <p class="pub-venue"><em>IEEE Sensors Journal</em>, vol. 25, no. 19, pp. 37472–37485, 2025</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1109/jsen.2025.3578282">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{alshawi2025dau,
+  title = {{DAU-Net: A Dual-Attentive U-Net for Enhanced Semantic Segmentation in Underground Infrastructure Inspection}},
+  author = {Rasha Alshawi and Md Tamjidul Hoque and Md Meftahul Ferdaus and Kendall N. Niles and Ken Pathak and Jordan Klein and Murtada Mousa},
+  journal = {IEEE Sensors Journal},
+  volume = {25},
+  number = {19},
+  pages = {37472--37485},
+  year = {2025},
+  doi = {10.1109/jsen.2025.3578282}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="preprint" data-tags="vision" data-year="2026">
+  <div class="pub-badge">arXiv</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://arxiv.org/abs/2604.18745">DeltaSeg: Tiered Attention and Deep Delta Learning for Multi-Class Structural Defect Segmentation</a></p>
+    <p class="pub-authors">Enrique Hernández Noguera, <span class="me">Md Meftahul Ferdaus</span>, Elias Ioup, and Mahdi Abdelguerfi</p>
+    <p class="pub-venue"><em>arXiv preprint arXiv:2604.18745</em>, 2026 <span class="pub-flag">preprint</span></p>
+    <p class="pub-links">
+<a href="https://arxiv.org/abs/2604.18745">arXiv</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{noguera2026deltaseg,
+  title = {{DeltaSeg: Tiered Attention and Deep Delta Learning for Multi-Class Structural Defect Segmentation}},
+  author = {Enrique Hernández Noguera and Md Meftahul Ferdaus and Elias Ioup and Mahdi Abdelguerfi},
+  journal = {arXiv preprint arXiv:2604.18745},
+  year = {2026},
+  eprint = {2604.18745},
+  archivePrefix = {arXiv}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="preprint" data-tags="vision adaptive" data-year="2025">
+  <div class="pub-badge">arXiv</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://arxiv.org/abs/2510.05266">Attention-Enhanced Prototypical Learning for Few-Shot Infrastructure Defect Segmentation</a></p>
+    <p class="pub-authors">Christina Thrainer, <span class="me">Md Meftahul Ferdaus</span>, Mahdi Abdelguerfi, Christian Guetl, Steven Sloan, Kendall N. Niles, and Ken Pathak</p>
+    <p class="pub-venue"><em>arXiv preprint arXiv:2510.05266</em>, 2025 <span class="pub-flag">preprint</span></p>
+    <p class="pub-links">
+<a href="https://arxiv.org/abs/2510.05266">arXiv</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{thrainer2025attention,
+  title = {{Attention-Enhanced Prototypical Learning for Few-Shot Infrastructure Defect Segmentation}},
+  author = {Christina Thrainer and Md Meftahul Ferdaus and Mahdi Abdelguerfi and Christian Guetl and Steven Sloan and Kendall N. Niles and Ken Pathak},
+  journal = {arXiv preprint arXiv:2510.05266},
+  year = {2025},
+  eprint = {2510.05266},
+  archivePrefix = {arXiv}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="preprint" data-tags="vision adaptive" data-year="2026">
+  <div class="pub-badge">arXiv</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://arxiv.org/abs/2602.03742">Edge-Optimized Vision-Language Models for Underground Infrastructure Assessment</a></p>
+    <p class="pub-authors">Johny Javier Lopez, <span class="me">Md Meftahul Ferdaus</span>, and Mahdi Abdelguerfi</p>
+    <p class="pub-venue"><em>arXiv preprint arXiv:2602.03742</em>, 2026 <span class="pub-flag">preprint</span></p>
+    <p class="pub-links">
+<a href="https://arxiv.org/abs/2602.03742">arXiv</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{lopez2026edge,
+  title = {{Edge-Optimized Vision-Language Models for Underground Infrastructure Assessment}},
+  author = {Johny Javier Lopez and Md Meftahul Ferdaus and Mahdi Abdelguerfi},
+  journal = {arXiv preprint arXiv:2602.03742},
+  year = {2026},
+  eprint = {2602.03742},
+  archivePrefix = {arXiv}
+}</pre>
+  </div>
+</li>
+    </ol>
+  </div>
+</section>
+<section id="reliability" class="area-full">
+  <div class="wrap">
+    <h2>Reliable and trustworthy AI</h2>
+    <div class="area-grid no-fig">
+      <div class="prose">
+<p>Test accuracy says little about how a model behaves when the input distribution moves, when inputs are perturbed on purpose, or when the people using it need a reason for a decision. Our review in ACM Computing Surveys covers these problems for large language models, and our survey of joint embedding predictive architectures examines them for autonomous vehicles.</p><p>On the methods side, the group has built few-shot classifiers that hold their accuracy under adversarial and natural corruptions (ANROT-HELANet), explainable few-shot models for remote sensing, and a runway-exit prediction model whose decisions air traffic controllers can inspect. Current work measures how well a model's confidence holds up under distribution shift and re-tests published evaluations of language models under controlled conditions.</p>        <h3 class="small-head">Open questions</h3>
+        <ul class="questions">
+<li>Does a model's confidence still mean anything after the data distribution shifts?</li><li>Which reported results for language models and agents hold up when the evaluation is repeated under controlled conditions?</li>        </ul>
+      </div>
+    </div>
+    <h3 class="small-head">Representative papers</h3>
+    <ol class="pubs">
+<li class="pub" data-type="journal" data-tags="trust" data-selected="1" data-year="2026">
+  <div class="pub-badge">ACM CSUR</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1145/3777382">Towards Trustworthy AI: A Review of Ethical and Robust Large Language Models</a></p>
+    <p class="pub-authors"><span class="me">Md Meftahul Ferdaus</span>, Mahdi Abdelguerfi, Elias Ioup, Kendall N. Niles, Ken Pathak, and Steven Sloan</p>
+    <p class="pub-venue"><em>ACM Computing Surveys</em>, vol. 58, no. 7, pp. 1–43, 2026</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1145/3777382">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{ferdaus2026trustworthy,
+  title = {{Towards Trustworthy AI: A Review of Ethical and Robust Large Language Models}},
+  author = {Md Meftahul Ferdaus and Mahdi Abdelguerfi and Elias Ioup and Kendall N. Niles and Ken Pathak and Steven Sloan},
+  journal = {ACM Computing Surveys},
+  volume = {58},
+  number = {7},
+  pages = {1--43},
+  year = {2026},
+  doi = {10.1145/3777382}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="trust" data-year="2026">
+  <div class="pub-badge">AEI</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1016/j.aei.2026.104598">Joint Embedding Predictive Architecture for autonomous vehicle safety and security: A comprehensive survey</a></p>
+    <p class="pub-authors"><span class="me">Md Meftahul Ferdaus</span>, Tanmoy Dam, Md Rasel Sarkar, and Sreenatha G. Anavatti</p>
+    <p class="pub-venue"><em>Advanced Engineering Informatics</em>, vol. 74, art. 104598, 2026</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1016/j.aei.2026.104598">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{ferdaus2026joint,
+  title = {{Joint Embedding Predictive Architecture for autonomous vehicle safety and security: A comprehensive survey}},
+  author = {Md Meftahul Ferdaus and Tanmoy Dam and Md Rasel Sarkar and Sreenatha G. Anavatti},
+  journal = {Advanced Engineering Informatics},
+  volume = {74},
+  pages = {104598},
+  year = {2026},
+  doi = {10.1016/j.aei.2026.104598}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="trust vision" data-year="2026">
+  <div class="pub-badge">IJMIR</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1007/s13735-025-00390-8">ANROT-HELANet: adverserially and naturally robust attention-based aggregation network via the hellinger distance for few-shot classification</a></p>
+    <p class="pub-authors">Gao Yu Lee, Tanmoy Dam, <span class="me">Md Meftahul Ferdaus</span>, Daniel Puiu Poenar, and Vu N. Duong</p>
+    <p class="pub-venue"><em>International Journal of Multimedia Information Retrieval</em>, vol. 15, no. 1, art. 8, 2026</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1007/s13735-025-00390-8">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{lee2026anrot,
+  title = {{ANROT-HELANet: adverserially and naturally robust attention-based aggregation network via the hellinger distance for few-shot classification}},
+  author = {Gao Yu Lee and Tanmoy Dam and Md Meftahul Ferdaus and Daniel Puiu Poenar and Vu N. Duong},
+  journal = {International Journal of Multimedia Information Retrieval},
+  volume = {15},
+  number = {1},
+  pages = {8},
+  year = {2026},
+  doi = {10.1007/s13735-025-00390-8}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="trust vision" data-year="2024">
+  <div class="pub-badge">AI Review</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1007/s10462-024-10803-5">Unlocking the capabilities of explainable few-shot learning in remote sensing</a></p>
+    <p class="pub-authors">Gao Yu Lee, Tanmoy Dam, <span class="me">Md Meftahul Ferdaus</span>, Daniel Puiu Poenar, and Vu N. Duong</p>
+    <p class="pub-venue"><em>Artificial Intelligence Review</em>, vol. 57, no. 7, art. 169, 2024</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1007/s10462-024-10803-5">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{lee2024unlocking,
+  title = {{Unlocking the capabilities of explainable few-shot learning in remote sensing}},
+  author = {Gao Yu Lee and Tanmoy Dam and Md Meftahul Ferdaus and Daniel Puiu Poenar and Vu N. Duong},
+  journal = {Artificial Intelligence Review},
+  volume = {57},
+  number = {7},
+  pages = {169},
+  year = {2024},
+  doi = {10.1007/s10462-024-10803-5}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="conference" data-tags="trust vision" data-year="2022">
+  <div class="pub-badge">ICIP</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/icip46576.2022.9898059">Improving Self-Supervised Learning for Out-Of-Distribution Task via Auxiliary Classifier</a></p>
+    <p class="pub-authors">Harshita Boonlia, Tanmoy Dam, <span class="me">Md Meftahul Ferdaus</span>, Sreenatha G. Anavatti, and Ankan Mullick</p>
+    <p class="pub-venue"><em>2022 IEEE International Conference on Image Processing (ICIP)</em>, pp. 3036–3040, 2022</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1109/icip46576.2022.9898059">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@inproceedings{boonlia2022improving,
+  title = {{Improving Self-Supervised Learning for Out-Of-Distribution Task via Auxiliary Classifier}},
+  author = {Harshita Boonlia and Tanmoy Dam and Md Meftahul Ferdaus and Sreenatha G. Anavatti and Ankan Mullick},
+  booktitle = {2022 IEEE International Conference on Image Processing (ICIP)},
+  pages = {3036--3040},
+  year = {2022},
+  doi = {10.1109/icip46576.2022.9898059}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="report" data-tags="trust" data-year="2022">
+  <div class="pub-badge" aria-hidden="true"></div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://dr.ntu.edu.sg/entities/publication/6d8b7e75-5285-44bf-af3a-22f8e6c8c4ab">A runway exit prediction model with visually explainable machine decisions</a></p>
+    <p class="pub-authors">Chuan Jie Woo, Sim Kuan Goh, and Sameer Alam</p>
+    <p class="pub-venue"><em>Report, Air Traffic Management Research Institute, Nanyang Technological University (DR-NTU repository)</em>, 2022</p>
+    <p class="pub-links">
+      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@techreport{woo2022runway,
+  title = {{A runway exit prediction model with visually explainable machine decisions}},
+  author = {Chuan Jie Woo and Sim Kuan Goh and Sameer Alam},
+  institution = {Report, Air Traffic Management Research Institute, Nanyang Technological University (DR-NTU repository)},
+  year = {2022}
+}</pre>
+  </div>
+</li>
+    </ol>
+  </div>
+</section>
+<section id="efficient" class="area-full band">
+  <div class="wrap">
+    <h2>Efficient and adaptive learning</h2>
+    <div class="area-grid no-fig">
+      <div class="prose">
+<p>Dr. Ferdaus's doctoral work built evolving neuro-fuzzy systems such as PALM and PAC that add and prune rules online. These systems identified and controlled quadcopters, hexacopters and flapping-wing micro air vehicles directly from flight data.</p><p>The same concern with size and adaptivity shapes our deep models. KANICE adds Kolmogorov&ndash;Arnold layers to convolutional networks, X-Fuzz is an interpretable evolving learner for data streams, and VeloxNet and WACEfNet are compact classifiers for embedded hardware. We also study online continual learning, where a model has to learn new classes from a stream without forgetting the old ones.</p>        <h3 class="small-head">Open questions</h3>
+        <ul class="questions">
+<li>How small can a model become before its accuracy on rare classes drops?</li><li>When should a learner change its own architecture during deployment?</li>        </ul>
+      </div>
+    </div>
+    <h3 class="small-head">Representative papers</h3>
+    <ol class="pubs">
+<li class="pub" data-type="journal" data-tags="trust adaptive" data-selected="1" data-year="2024">
+  <div class="pub-badge">IEEE TAI</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/tai.2024.3363116">X-Fuzz: An Evolving and Interpretable Neuro-Fuzzy Learner for Data Streams</a></p>
+    <p class="pub-authors"><span class="me">Md Meftahul Ferdaus</span>, Tanmoy Dam, Sameer Alam, and Duc-Thinh Pham</p>
+    <p class="pub-venue"><em>IEEE Transactions on Artificial Intelligence</em>, vol. 5, no. 8, pp. 4001–4012, 2024</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1109/tai.2024.3363116">DOI</a><a href="https://github.com/m-ferdaus/X_Fuzz">Code</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{ferdaus2024x,
+  title = {{X-Fuzz: An Evolving and Interpretable Neuro-Fuzzy Learner for Data Streams}},
+  author = {Md Meftahul Ferdaus and Tanmoy Dam and Sameer Alam and Duc-Thinh Pham},
+  journal = {IEEE Transactions on Artificial Intelligence},
+  volume = {5},
+  number = {8},
+  pages = {4001--4012},
+  year = {2024},
+  doi = {10.1109/tai.2024.3363116}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="conference" data-tags="adaptive" data-year="2024">
+  <div class="pub-badge">AIMLSystems</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1145/3703412.3703427">KANICE: Kolmogorov–Arnold Networks with Interactive Convolutional Elements</a></p>
+    <p class="pub-authors"><span class="me">Md Meftahul Ferdaus</span>, Mahdi Abdelguerfi, Elias Ioup, David Dobson, Kendall N. Niles, Ken Pathak, and Steven Sloan</p>
+    <p class="pub-venue"><em>Proceedings of the 4th International Conference on AI-ML Systems</em>, pp. 1–10, 2024</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1145/3703412.3703427">DOI</a><a href="https://github.com/m-ferdaus/kanice">Code</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@inproceedings{ferdaus2024kanice,
+  title = {{KANICE: Kolmogorov--Arnold Networks with Interactive Convolutional Elements}},
+  author = {Md Meftahul Ferdaus and Mahdi Abdelguerfi and Elias Ioup and David Dobson and Kendall N. Niles and Ken Pathak and Steven Sloan},
+  booktitle = {Proceedings of the 4th International Conference on AI-ML Systems},
+  pages = {1--10},
+  year = {2024},
+  doi = {10.1145/3703412.3703427}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="conference" data-tags="vision adaptive" data-selected="1" data-year="2024">
+  <div class="pub-badge">WACV</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/wacv57701.2024.00217">HELA-VFA: A Hellinger Distance-Attention-based Feature Aggregation Network for Few-Shot Classification</a></p>
+    <p class="pub-authors">Gao Yu Lee, Tanmoy Dam, Daniel Puiu Poenar, Vu N. Duong, and <span class="me">Md Meftahul Ferdaus</span></p>
+    <p class="pub-venue"><em>2024 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)</em>, pp. 2162–2172, 2024</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1109/wacv57701.2024.00217">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@inproceedings{lee2024hela,
+  title = {{HELA-VFA: A Hellinger Distance-Attention-based Feature Aggregation Network for Few-Shot Classification}},
+  author = {Gao Yu Lee and Tanmoy Dam and Daniel Puiu Poenar and Vu N. Duong and Md Meftahul Ferdaus},
+  booktitle = {2024 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  pages = {2162--2172},
+  year = {2024},
+  doi = {10.1109/wacv57701.2024.00217}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="vision adaptive" data-year="2025">
+  <div class="pub-badge">Adv. Intell. Syst.</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1002/aisy.202300480">Widened Attention-Enhanced Atrous Convolutional Network for Efficient Embedded Vision Applications under Resource Constraints</a></p>
+    <p class="pub-authors"><span class="me">Md Meftahul Ferdaus</span>, Mahdi Abdelguerfi, Kendall N. Niles, Ken Pathak, and Joe Tom</p>
+    <p class="pub-venue"><em>Advanced Intelligent Systems</em>, vol. 7, no. 10, art. 2300480, 2025</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1002/aisy.202300480">DOI</a><a href="https://github.com/m-ferdaus/WACEfNet">Code</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{ferdaus2025widened,
+  title = {{Widened Attention-Enhanced Atrous Convolutional Network for Efficient Embedded Vision Applications under Resource Constraints}},
+  author = {Md Meftahul Ferdaus and Mahdi Abdelguerfi and Kendall N. Niles and Ken Pathak and Joe Tom},
+  journal = {Advanced Intelligent Systems},
+  volume = {7},
+  number = {10},
+  pages = {2300480},
+  year = {2025},
+  doi = {10.1002/aisy.202300480}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="preprint" data-tags="vision adaptive" data-year="2026">
+  <div class="pub-badge">arXiv</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://arxiv.org/abs/2603.19496">VeloxNet: Efficient Spatial Gating for Lightweight Embedded Image Classification</a></p>
+    <p class="pub-authors"><span class="me">Md Meftahul Ferdaus</span>, Elias Ioup, Mahdi Abdelguerfi, Anton Netchaev, Steven Sloan, Ken Pathak, and Kendall N. Niles</p>
+    <p class="pub-venue"><em>arXiv preprint arXiv:2603.19496</em>, 2026 <span class="pub-flag">preprint</span></p>
+    <p class="pub-links">
+<a href="https://arxiv.org/abs/2603.19496">arXiv</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{ferdaus2026veloxnet,
+  title = {{VeloxNet: Efficient Spatial Gating for Lightweight Embedded Image Classification}},
+  author = {Md Meftahul Ferdaus and Elias Ioup and Mahdi Abdelguerfi and Anton Netchaev and Steven Sloan and Ken Pathak and Kendall N. Niles},
+  journal = {arXiv preprint arXiv:2603.19496},
+  year = {2026},
+  eprint = {2603.19496},
+  archivePrefix = {arXiv}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="conference" data-tags="adaptive" data-year="2023">
+  <div class="pub-badge">ECML PKDD</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1007/978-3-031-26409-2_23">Scalable Adversarial Online Continual Learning</a></p>
+    <p class="pub-authors">Tanmoy Dam, Mahardhika Pratama, <span class="me">Md Meftahul Ferdaus</span>, Sreenatha G. Anavatti, and Hussein A. Abbass</p>
+    <p class="pub-venue"><em>Joint European Conference on Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2022), Lecture Notes in Computer Science</em>, pp. 373–389, 2023</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1007/978-3-031-26409-2_23">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@inproceedings{dam2023scalable,
+  title = {{Scalable Adversarial Online Continual Learning}},
+  author = {Tanmoy Dam and Mahardhika Pratama and Md Meftahul Ferdaus and Sreenatha G. Anavatti and Hussein A. Abbass},
+  booktitle = {Joint European Conference on Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2022), Lecture Notes in Computer Science},
+  pages = {373--389},
+  year = {2023},
+  doi = {10.1007/978-3-031-26409-2_23}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="adaptive" data-year="2019">
+  <div class="pub-badge">IEEE TFS</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1109/tfuzz.2019.2893565">PALM: An Incremental Construction of Hyperplanes for Data Stream Regression</a></p>
+    <p class="pub-authors"><span class="me">Md Meftahul Ferdaus</span>, Mahardhika Pratama, Sreenatha G. Anavatti, and Matthew A. Garratt</p>
+    <p class="pub-venue"><em>IEEE Transactions on Fuzzy Systems</em>, vol. 27, no. 11, pp. 2115–2129, 2019</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1109/tfuzz.2019.2893565">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{ferdaus2019palm,
+  title = {{PALM: An Incremental Construction of Hyperplanes for Data Stream Regression}},
+  author = {Md Meftahul Ferdaus and Mahardhika Pratama and Sreenatha G. Anavatti and Matthew A. Garratt},
+  journal = {IEEE Transactions on Fuzzy Systems},
+  volume = {27},
+  number = {11},
+  pages = {2115--2129},
+  year = {2019},
+  doi = {10.1109/tfuzz.2019.2893565}
+}</pre>
+  </div>
+</li>
+<li class="pub" data-type="journal" data-tags="adaptive control" data-year="2020">
+  <div class="pub-badge">Inf. Sci.</div>
+  <div class="pub-body">
+    <p class="pub-title"><a href="https://doi.org/10.1016/j.ins.2019.10.001">PAC: A novel self-adaptive neuro-fuzzy controller for micro aerial vehicles</a></p>
+    <p class="pub-authors"><span class="me">Md Meftahul Ferdaus</span>, Mahardhika Pratama, Sreenatha G. Anavatti, Matthew A. Garratt, and Edwin Lughofer</p>
+    <p class="pub-venue"><em>Information Sciences</em>, vol. 512, pp. 481–505, 2020</p>
+    <p class="pub-links">
+<a href="https://doi.org/10.1016/j.ins.2019.10.001">DOI</a>      <button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>
+    </p>
+    <pre class="bib" hidden>@article{ferdaus2020pac,
+  title = {{PAC: A novel self-adaptive neuro-fuzzy controller for micro aerial vehicles}},
+  author = {Md Meftahul Ferdaus and Mahardhika Pratama and Sreenatha G. Anavatti and Matthew A. Garratt and Edwin Lughofer},
+  journal = {Information Sciences},
+  volume = {512},
+  pages = {481--505},
+  year = {2020},
+  doi = {10.1016/j.ins.2019.10.001}
+}</pre>
+  </div>
+</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band-plain">
+  <div class="wrap">
+    <h2>Funding and partners</h2>
+    <p class="narrow">Recent work by the lab's members was supported by the U.S. Army Corps of Engineers and the
+    U.S. Naval Research Laboratory through the Canizaro Livingston Gulf States Center for Environmental Informatics
+    (GulfSCEI) at LSU New Orleans. The Austrian Marshall Plan Foundation funded a research visit from Graz University
+    of Technology. Our closest research partners are the U.S. Army Engineer Research and Development Center in
+    Vicksburg, Mississippi, and the Center for Geospatial Sciences of the U.S. Naval Research Laboratory at Stennis
+    Space Center.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="f-name">Machine Intelligence & Neural Discovery Lab</p>
+      <address>
+MIND Lab, Department of Computer Science<br>LSU New Orleans<br>2000 Lakeshore Drive<br>New Orleans, LA 70148, USA<br>      <a href="mailto:mferdaus@lsuneworleans.edu">mferdaus@lsuneworleans.edu</a>
+      </address>
+    </div>
+    <div>
+      <p class="f-head">Lab</p>
+      <ul class="f-links">
+        <li><a href="../research/">Research</a></li>
+        <li><a href="../people/">People</a></li>
+        <li><a href="../publications/">Publications</a></li>
+        <li><a href="../teaching/">Teaching</a></li>
+        <li><a href="../news/">News</a></li>
+        <li><a href="../join/">Join us</a></li>
+      </ul>
+    </div>
+    <div class="f-uni">
+      <a href="https://www.lsuneworleans.edu/" class="uni-logo"><img src="../assets/img/lsu-new-orleans.png" width="132" height="67" alt="LSU New Orleans"></a>
+      <p><a href="https://www.lsuneworleans.edu/academics/cos/computer-science">Department of Computer Science</a></p>
+    </div>
+  </div>
+  <div class="wrap f-bottom">
+    <span>&copy; 2026 MIND Lab, LSU New Orleans</span>
+    <span>Last updated 11 December 2026</span>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
