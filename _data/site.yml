@@ -5,8 +5,8 @@ description: >-
   The MIND Lab at LSU New Orleans develops machine learning for physical and engineered systems:
   neural surrogates for flow and wave models, visual inspection of culverts and sewer pipes,
   reliable AI, and compact models for embedded hardware.
-url: https://m-ferdaus.github.io
-baseurl: /mind-lab/
+url: https://mindlab-lsuno.github.io
+baseurl: /
 
 university: LSU New Orleans
 university_url: https://www.lsuneworleans.edu/
