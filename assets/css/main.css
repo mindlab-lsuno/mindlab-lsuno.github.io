@@ -54,7 +54,9 @@ em { font-style: italic; }
 
 .site-header { border-bottom: 1px solid var(--rule); background: #fff; }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; }
-.wordmark { text-decoration: none; display: flex; flex-direction: column; line-height: 1.1; }
+.wordmark { text-decoration: none; display: flex; align-items: center; gap: 14px; }
+.wm-mark { display: block; flex: none; width: 52px; height: 52px; }
+.wm-text { display: flex; flex-direction: column; line-height: 1.1; }
 .wm-name { font-family: var(--serif); font-weight: 600; font-size: 1.75rem; color: var(--purple); letter-spacing: .01em; }
 .wm-full { font-family: var(--sans); font-size: .8rem; color: var(--muted); margin-top: 4px; letter-spacing: .03em; }
 .site-nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
@@ -175,7 +177,7 @@ figcaption { font-family: var(--sans); font-size: .86rem; line-height: 1.45; col
 /* ---------- people ---------- */
 .pi { padding-top: 16px !important; }
 .pi-grid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
-.pi-photo img { width: 250px; border: 1px solid var(--rule); background: #f1f1f1; }
+.pi-photo img { width: 250px; }
 .pi-text h2 { font-size: 2rem; margin-bottom: .25em; }
 .pi-role { font-family: var(--sans); color: var(--muted); font-size: 1rem; line-height: 1.5; }
 .pi-links { font-family: var(--sans); font-size: .92rem; display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 1.4em; }
@@ -219,6 +221,8 @@ figcaption { font-family: var(--sans); font-size: .86rem; line-height: 1.45; col
   color: var(--muted); margin-top: 24px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-top: 40px; padding-bottom: 28px; }
 .f-name { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--ink); margin-bottom: .5em; }
+.f-name { display: flex; align-items: center; gap: 10px; }
+.f-mark { flex: none; width: 30px; height: 30px; }
 .f-head { font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
 address { font-style: normal; line-height: 1.6; }
 .f-links { list-style: none; padding: 0; margin: 0; columns: 2; }
@@ -264,6 +268,8 @@ address { font-style: normal; line-height: 1.6; }
   .pub-badge:empty { display: none; }
   .news li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .wm-name { font-size: 1.5rem; }
+  .wordmark { gap: 11px; }
+  .wm-mark { width: 44px; height: 44px; }
   .wm-full { font-size: .72rem; }
   .uni-bar { font-size: .76rem; }
 }
