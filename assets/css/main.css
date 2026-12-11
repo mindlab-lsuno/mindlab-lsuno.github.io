@@ -279,7 +279,8 @@ address { font-style: normal; line-height: 1.6; }
   .wm-name { font-size: 1.5rem; }
   .wordmark { gap: 11px; }
   .wm-mark { width: 44px; height: 44px; }
-  .wm-full { font-size: .72rem; }
+  .wm-full { display: none; }
+  .header-row { min-height: 64px; }
   .uni-bar { font-size: .76rem; }
 }
 @media print {
