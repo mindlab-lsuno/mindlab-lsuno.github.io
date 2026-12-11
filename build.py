@@ -53,6 +53,23 @@ def latex_escape(s):
     return s.replace("–", "--").replace("—", "---")
 
 
+def authors_short_html(names, director, keep=4):
+    """Long author lists on the home page: first `keep` authors, the director if later, then 'et al.'."""
+    if len(names) <= keep + 2:
+        return authors_html(names, director)
+    shown = list(names[:keep])
+    gap = False
+    if director in names and director not in shown:
+        gap = names.index(director) > keep
+        shown.append(director)
+    out = []
+    for i, n in enumerate(shown):
+        e = html.escape(n)
+        if gap and i == len(shown) - 1:
+            out.append("&hellip;")
+        out.append(f'<span class="me">{e}</span>' if n == director else e)
+    return Markup(", ".join(out) + ", et al.")
+
 def bibtex(p):
     kind = p["type"]
     entry = {"journal": "article", "preprint": "article", "conference": "inproceedings",
@@ -132,6 +149,7 @@ def main():
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     env.filters["date"] = fmt_date
     env.filters["authors"] = lambda names: authors_html(names, site["director"])
+    env.filters["authors_short"] = lambda names: authors_short_html(names, site["director"])
     env.filters["venue"] = venue_line
     env.filters["e"] = lambda s: Markup(html.escape(html.unescape(str(s))))
 
@@ -140,7 +158,7 @@ def main():
 
     pages = {
         "index.html": ("index.html", dict(news=news[:6], research=research,
-                                          selected=[p for p in pubs if p.get("selected")])),
+                                          selected=[p for p in pubs if p.get("selected")][:site.get("home_selected", 4)])),
         "research/index.html": ("research.html", dict(research=research)),
         "people/index.html": ("people.html", dict(people=people)),
         "publications/index.html": ("publications.html", dict(years=years, pubs=main_pubs, earlier=earlier,
