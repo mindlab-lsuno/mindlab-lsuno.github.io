@@ -16,6 +16,14 @@
       <h2>{{ d.name }}</h2>
       <p class="pi-role">{{ d.role }}<br>{{ site.director_title }}<br>{{ site.department }}, {{ site.university }}</p>
       <p class="pi-links">{% for l in d.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+      {% if d.metrics is defined %}
+      <div class="pi-metrics">
+        <div class="m"><span class="m-num">{{ "{:,}".format(d.metrics.citations) }}</span><span class="m-lab">Citations</span></div>
+        <div class="m"><span class="m-num">{{ d.metrics.h_index }}</span><span class="m-lab">h-index</span></div>
+        <div class="m"><span class="m-num">{{ d.metrics.i10_index }}</span><span class="m-lab">i10-index</span></div>
+        <p class="m-src"><a href="{{ d.metrics.url }}">Google Scholar</a>, {{ d.metrics.as_of }}</p>
+      </div>
+      {% endif %}
       {% for para in d.bio %}<p>{{ para }}</p>{% endfor %}
       <div class="cv-cols">
         <div>
