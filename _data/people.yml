@@ -9,6 +9,13 @@ director:
     - {label: GitHub, url: "https://github.com/m-ferdaus"}
     - {label: LinkedIn, url: "https://www.linkedin.com/in/md-meftahul-ferdaus"}
     - {label: ResearchGate, url: "https://www.researchgate.net/profile/Md-Meftahul-Ferdaus-2/"}
+  # Google Scholar numbers shown on the People page. Copy them from the Scholar profile and update as_of.
+  metrics:
+    citations: 2272
+    h_index: 23
+    i10_index: 44
+    as_of: December 2026
+    url: "https://scholar.google.com/citations?user=1IOdoKAAAAAJ&hl=en"
   bio:
     - >-
       Md Meftahul Ferdaus joins the Department of Computer Science at LSU New Orleans as an Assistant Professor
