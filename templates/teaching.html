@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Teaching{% endblock %}
+{% block canon %}teaching/{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Teaching</h1>
+    <p class="narrow">{{ teaching.intro }}</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <ul class="courses">
+    {% for c in teaching.courses %}
+      <li>
+        <p class="c-code">{{ c.code }}</p>
+        <div>
+          <h2 class="c-title">{{ c.title }}</h2>
+          <p class="c-meta">{{ c.terms }}. Prerequisites: {{ c.prereq }}.</p>
+          <p>{{ c.text }}</p>
+        </div>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

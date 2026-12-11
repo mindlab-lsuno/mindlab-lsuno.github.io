@@ -1,0 +1,2128 @@
+# Lab publications. Edit by hand; build.py renders them.
+# Fields: title, authors, year, type (journal|conference|preprint|thesis|report), venue, short (badge),
+# volume, issue, pages, doi, arxiv, url, code, tags (sciml|vision|trust|adaptive|forecast|control),
+# selected (home page), earlier (pre-AI engineering work, shown collapsed), key (BibTeX key),
+# verified (crossref|arxiv|scholar: where the metadata was checked on 2026-12-11).
+- title: 'Towards Trustworthy AI: A Review of Ethical and Robust Large Language Models'
+  authors:
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  - Elias Ioup
+  - Kendall N. Niles
+  - Ken Pathak
+  - Steven Sloan
+  year: 2026
+  url: https://doi.org/10.1145/3777382
+  type: journal
+  venue: ACM Computing Surveys
+  volume: '58'
+  issue: '7'
+  pages: 1–43
+  doi: 10.1145/3777382
+  short: ACM CSUR
+  tags:
+  - trust
+  earlier: false
+  selected: true
+  key: ferdaus2026trustworthy
+  verified: crossref
+- title: 'Foundation models for clean energy forecasting: A comprehensive review'
+  authors:
+  - Md Meftahul Ferdaus
+  - Tanmoy Dam
+  - Md Rasel Sarkar
+  - Moslem Uddin
+  - Sreenatha G. Anavatti
+  year: 2026
+  url: https://doi.org/10.1016/j.rser.2025.116452
+  type: journal
+  venue: Renewable and Sustainable Energy Reviews
+  volume: '226'
+  pages: '116452'
+  doi: 10.1016/j.rser.2025.116452
+  short: RSER
+  tags:
+  - forecast
+  earlier: false
+  selected: false
+  key: ferdaus2026foundation
+  verified: crossref
+- title: 'Few-Shot Learning in Video and 3D Object Detection: A Survey'
+  authors:
+  - Md Meftahul Ferdaus
+  - Kendall N. Niles
+  - Joe Tom
+  - Mahdi Abdelguerfi
+  - Elias Ioup
+  year: 2026
+  url: https://doi.org/10.1145/3790093
+  type: journal
+  venue: ACM Computing Surveys
+  volume: '58'
+  issue: '9'
+  pages: 1–34
+  doi: 10.1145/3790093
+  short: ACM CSUR
+  tags:
+  - vision
+  earlier: false
+  selected: false
+  key: ferdaus2026few
+  verified: crossref
+- title: 'ANROT-HELANet: adverserially and naturally robust attention-based aggregation network via the hellinger distance for few-shot classification'
+  authors:
+  - Gao Yu Lee
+  - Tanmoy Dam
+  - Md Meftahul Ferdaus
+  - Daniel Puiu Poenar
+  - Vu N. Duong
+  year: 2026
+  url: https://doi.org/10.1007/s13735-025-00390-8
+  type: journal
+  venue: International Journal of Multimedia Information Retrieval
+  volume: '15'
+  issue: '1'
+  pages: '8'
+  doi: 10.1007/s13735-025-00390-8
+  short: IJMIR
+  tags:
+  - trust
+  - vision
+  earlier: false
+  selected: false
+  key: lee2026anrot
+  verified: crossref
+- title: 'Hybrid energy storage-integrated peer-to-peer trading in microgrids and industrial towns: Game theory and decision-making approaches'
+  authors:
+  - Muhammad Meisam Kazmi
+  - Md Momin Hossain
+  - Md Rasel Sarkar
+  - Moslem Uddin
+  - Sk A. Shezan
+  - Innocent Kamwa
+  - Md Meftahul Ferdaus
+  - Runxi Lin
+  - Usha Akter
+  year: 2026
+  url: https://doi.org/10.1016/j.est.2026.120977
+  type: journal
+  venue: Journal of Energy Storage
+  volume: '154'
+  pages: '120977'
+  doi: 10.1016/j.est.2026.120977
+  short: J. Energy Storage
+  tags:
+  - forecast
+  earlier: false
+  selected: false
+  key: kazmi2026hybrid
+  verified: crossref
+- title: Edge-Optimized Vision-Language Models for Underground Infrastructure Assessment
+  authors:
+  - Johny Javier Lopez
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  year: 2026
+  url: https://arxiv.org/abs/2602.03742
+  type: preprint
+  venue: arXiv preprint arXiv:2602.03742
+  arxiv: '2602.03742'
+  short: arXiv
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: false
+  key: lopez2026edge
+  verified: arxiv
+- title: 'Joint Embedding Predictive Architecture for autonomous vehicle safety and security: A comprehensive survey'
+  authors:
+  - Md Meftahul Ferdaus
+  - Tanmoy Dam
+  - Md Rasel Sarkar
+  - Sreenatha G. Anavatti
+  year: 2026
+  url: https://doi.org/10.1016/j.aei.2026.104598
+  type: journal
+  venue: Advanced Engineering Informatics
+  volume: '74'
+  pages: '104598'
+  doi: 10.1016/j.aei.2026.104598
+  short: AEI
+  tags:
+  - trust
+  earlier: false
+  selected: false
+  key: ferdaus2026joint
+  verified: crossref
+- title: 'AI agents in drug discovery: A review of evolution, applications, and future directions'
+  authors:
+  - Sarobi Das
+  - Md Meftahul Ferdaus
+  - Tanmoy Dam
+  year: 2026
+  url: https://doi.org/10.1016/j.cmpb.2026.109539
+  type: journal
+  venue: Computer Methods and Programs in Biomedicine
+  volume: '285'
+  pages: '109539'
+  doi: 10.1016/j.cmpb.2026.109539
+  short: CMPB
+  tags: []
+  earlier: false
+  selected: false
+  key: das2026ai
+  verified: crossref
+- title: Learned Response-Field Inertia Operator for HEC-RAS 2D Water-Surface Elevation Prediction
+  authors:
+  - Edward Holmberg
+  - Elias Ioup
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  - Julian Simeonov
+  year: 2026
+  url: https://arxiv.org/abs/2606.06385
+  type: preprint
+  venue: arXiv preprint arXiv:2606.06385
+  arxiv: '2606.06385'
+  short: arXiv
+  tags:
+  - sciml
+  earlier: false
+  selected: false
+  key: holmberg2026learned
+  verified: arxiv
+- title: 'Bridging Spectral Operator Learning and U-Net Hierarchies: SpectraNet for Stable Autoregressive PDE Surrogates'
+  authors:
+  - Enrique Hernández Noguera
+  - Md Meftahul Ferdaus
+  - Elias Ioup
+  - Mahdi Abdelguerfi
+  - Julian Simeonov
+  year: 2026
+  url: https://arxiv.org/abs/2605.09096
+  type: preprint
+  venue: arXiv preprint arXiv:2605.09096
+  arxiv: '2605.09096'
+  short: arXiv
+  tags:
+  - sciml
+  earlier: false
+  selected: false
+  key: noguera2026bridging
+  verified: arxiv
+- title: 'EfficientPENet: Real-Time Depth Completion from Sparse LiDAR via Lightweight Multi-Modal Fusion'
+  authors:
+  - Johny Javier Lopez
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  - Anton Netchaev
+  - Steven Sloan
+  - Ken Pathak
+  - Kendall N. Niles
+  year: 2026
+  url: https://arxiv.org/abs/2604.18790
+  type: preprint
+  venue: arXiv preprint arXiv:2604.18790
+  arxiv: '2604.18790'
+  short: arXiv
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: false
+  key: lopez2026efficientpenet
+  verified: arxiv
+- title: 'DeltaSeg: Tiered Attention and Deep Delta Learning for Multi-Class Structural Defect Segmentation'
+  authors:
+  - Enrique Hernández Noguera
+  - Md Meftahul Ferdaus
+  - Elias Ioup
+  - Mahdi Abdelguerfi
+  year: 2026
+  url: https://arxiv.org/abs/2604.18745
+  type: preprint
+  venue: arXiv preprint arXiv:2604.18745
+  arxiv: '2604.18745'
+  short: arXiv
+  tags:
+  - vision
+  earlier: false
+  selected: false
+  key: noguera2026deltaseg
+  verified: arxiv
+- title: An Imperical Study on Predicting Golden Beauty of Human Face Appearance
+  authors:
+  - Sharmin Akter Bithi
+  - M. Akhtaruzzaman
+  - Md Golam Rabiul Alam
+  - Aseef Iqbal
+  - Md Meftahul Ferdaus
+  year: 2026
+  url: https://doi.org/10.1109/qpain69676.2026.11545542
+  type: conference
+  venue: 2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN)
+  pages: 1–6
+  doi: 10.1109/qpain69676.2026.11545542
+  short: QPAIN
+  tags:
+  - vision
+  earlier: false
+  selected: false
+  key: bithi2026imperical
+  verified: crossref
+- title: 'VeloxNet: Efficient Spatial Gating for Lightweight Embedded Image Classification'
+  authors:
+  - Md Meftahul Ferdaus
+  - Elias Ioup
+  - Mahdi Abdelguerfi
+  - Anton Netchaev
+  - Steven Sloan
+  - Ken Pathak
+  - Kendall N. Niles
+  year: 2026
+  url: https://arxiv.org/abs/2603.19496
+  type: preprint
+  venue: arXiv preprint arXiv:2603.19496
+  arxiv: '2603.19496'
+  short: arXiv
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: false
+  key: ferdaus2026veloxnet
+  verified: arxiv
+- title: 'U.S. Bank Stock Crashes: Signals, Nonlinearities, and Regime Dependence'
+  authors:
+  - M. Rezoanul Hoque
+  - M. Kabir Hassan
+  - José Antonio Pérez Amuedo
+  - Md Meftahul Ferdaus
+  - Luca Pezzo
+  year: 2026
+  url: https://doi.org/10.2139/ssrn.6462583
+  type: preprint
+  venue: SSRN Electronic Journal
+  doi: 10.2139/ssrn.6462583
+  short: SSRN
+  tags:
+  - forecast
+  earlier: false
+  selected: false
+  key: hoque2026u
+  verified: crossref
+- title: 'Kolmogorov–Arnold Networks for Time Series Forecasting: Architectures, Implementation, and Evaluation'
+  authors:
+  - Md Meftahul Ferdaus
+  - Elias Ioup
+  - Mahdi Abdelguerfi
+  - Steven Sloan
+  - Anton Netchaev
+  - Ken Pathak
+  - Kendall N. Niles
+  year: 2026
+  url: https://doi.org/10.36227/techrxiv.177130591.14244418/v1
+  type: preprint
+  venue: TechRxiv
+  doi: 10.36227/techrxiv.177130591.14244418/v1
+  short: TechRxiv
+  tags:
+  - adaptive
+  - forecast
+  earlier: false
+  selected: false
+  key: ferdaus2026kolmogorov
+  verified: crossref
+- title: 'ASPEN-WIND: Adaptive spectral and self-supervised interactive CNN-LSTM for enhanced wind power forecasting'
+  authors:
+  - Md Rasel Sarkar
+  - Sreenatha G. Anavatti
+  - Md Meftahul Ferdaus
+  - Tanmoy Dam
+  year: 2026
+  url: https://doi.org/10.1016/j.eswa.2025.129171
+  type: journal
+  venue: Expert Systems with Applications
+  volume: '296'
+  pages: '129171'
+  doi: 10.1016/j.eswa.2025.129171
+  short: ESWA
+  tags:
+  - adaptive
+  - forecast
+  earlier: false
+  selected: false
+  key: sarkar2026aspen
+  verified: crossref
+- title: 'FORTRESS: Real-Time Infrastructure Defect Detection via Adaptive Kolmogorov–Arnold Networks With Spatial Attention'
+  authors:
+  - Christina Thrainer
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  - Christian Guetl
+  - Steven Sloan
+  - Anton Netchaev
+  - Kendall N. Niles
+  - Ken Pathak
+  year: 2026
+  url: https://doi.org/10.1109/TSMC.2026.3732985
+  type: journal
+  venue: 'IEEE Transactions on Systems, Man, and Cybernetics: Systems'
+  arxiv: '2507.12675'
+  volume: '56'
+  issue: '12'
+  pages: 7843–7856
+  doi: 10.1109/TSMC.2026.3732985
+  short: IEEE TSMC
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: true
+  key: thrainer2026fortress
+  verified: crossref
+- title: Enhancing Few-Shot Classification of Disaster Imagery with ABHFA-Net
+  authors:
+  - Gao Yu Lee
+  - Tanmoy Dam
+  - Md Meftahul Ferdaus
+  - Daniel Puiu Poenar
+  - Vu N. Duong
+  year: 2026
+  url: https://doi.org/10.1007/s42979-026-05262-4
+  type: journal
+  venue: SN Computer Science
+  arxiv: '2510.18326'
+  volume: '7'
+  pages: '699'
+  doi: 10.1007/s42979-026-05262-4
+  short: SN Comput. Sci.
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: false
+  key: lee2026enhancing
+  verified: crossref
+- title: Bayesian Optimization for Transformer-Based Load Forecasting in Australia
+  authors:
+  - Md Rasel Sarkar
+  - Sreenatha G. Anavatti
+  - Md Meftahul Ferdaus
+  - Tanmoy Dam
+  year: 2026
+  url: https://doi.org/10.1007/978-981-96-9275-0_19
+  type: conference
+  venue: ICT for Intelligent Systems (ICTIS 2025), Lecture Notes in Networks and Systems
+  pages: 215–228
+  doi: 10.1007/978-981-96-9275-0_19
+  short: ICTIS
+  tags:
+  - forecast
+  earlier: false
+  selected: false
+  key: sarkar2026bayesian
+  verified: crossref
+- title: 'XAI-SP: Explainable AI Approach for SPF Using CNN-LSTM-Attention Model'
+  authors:
+  - Md Rasel Sarkar
+  - Sreenatha G. Anavatti
+  - Md Meftahul Ferdaus
+  - Tanmoy Dam
+  year: 2026
+  url: https://doi.org/10.1007/978-981-96-8895-1_39
+  type: conference
+  venue: ICT for Intelligent Systems (ICTIS 2025), Lecture Notes in Networks and Systems
+  pages: 457–470
+  doi: 10.1007/978-981-96-8895-1_39
+  short: ICTIS
+  tags:
+  - trust
+  - forecast
+  earlier: false
+  selected: false
+  key: sarkar2026xai
+  verified: crossref
+- title: Imbalance-Aware Culvert-Sewer Defect Segmentation Using an Enhanced Feature Pyramid Network
+  authors:
+  - Rasha Alshawi
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  - Kendall N. Niles
+  - Ken Pathak
+  - Steven Sloan
+  year: 2025
+  url: https://doi.org/10.1109/tsmc.2025.3579706
+  type: journal
+  venue: 'IEEE Transactions on Systems, Man, and Cybernetics: Systems'
+  volume: '55'
+  issue: '10'
+  pages: 6723–6738
+  doi: 10.1109/tsmc.2025.3579706
+  short: IEEE TSMC
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: true
+  key: alshawi2025imbalance
+  verified: crossref
+- title: Widened Attention-Enhanced Atrous Convolutional Network for Efficient Embedded Vision Applications under Resource Constraints
+  authors:
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  - Kendall N. Niles
+  - Ken Pathak
+  - Joe Tom
+  year: 2025
+  url: https://doi.org/10.1002/aisy.202300480
+  type: journal
+  venue: Advanced Intelligent Systems
+  volume: '7'
+  issue: '10'
+  pages: '2300480'
+  doi: 10.1002/aisy.202300480
+  code: https://github.com/m-ferdaus/WACEfNet
+  short: Adv. Intell. Syst.
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: false
+  key: ferdaus2025widened
+  verified: crossref
+- title: 'SHARP-Net: A Refined Pyramid Network for Deficiency Segmentation in Culverts and Sewer Pipes'
+  authors:
+  - Rasha Alshawi
+  - Md Meftahul Ferdaus
+  - Md Tamjidul Hoque
+  - Kendall N. Niles
+  - Ken Pathak
+  - Steven Sloan
+  year: 2025
+  url: https://doi.org/10.1109/jstars.2025.3589893
+  type: journal
+  venue: IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing
+  volume: '18'
+  pages: 19223–19235
+  doi: 10.1109/jstars.2025.3589893
+  short: IEEE JSTARS
+  tags:
+  - vision
+  earlier: false
+  selected: false
+  key: alshawi2025sharp
+  verified: crossref
+- title: 'Reinforcement Learning in Financial Decision Making: A Systematic Review of Performance, Challenges, and Implementation Strategies'
+  authors:
+  - Mohammad Rezoanul Hoque
+  - Md Meftahul Ferdaus
+  - M. Kabir Hassan
+  year: 2025
+  url: https://arxiv.org/abs/2512.10913
+  type: preprint
+  venue: arXiv preprint arXiv:2512.10913
+  arxiv: '2512.10913'
+  short: arXiv
+  tags:
+  - forecast
+  earlier: false
+  selected: false
+  key: hoque2025reinforcement
+  verified: arxiv
+- title: A Comprehensive Review of Phase-Averaged and Phase-Resolving Wave Models for Coastal Modeling Applications
+  authors:
+  - Md Meftahul Ferdaus
+  - Nathan Alton Cooper
+  - Austin B. Schmidt
+  - Pujan Pokhrel
+  - Elias Ioup
+  - Mahdi Abdelguerfi
+  - Julian Simeonov
+  year: 2025
+  url: https://arxiv.org/abs/2511.21856
+  type: preprint
+  venue: arXiv preprint arXiv:2511.21856
+  arxiv: '2511.21856'
+  short: arXiv
+  tags:
+  - sciml
+  earlier: false
+  selected: false
+  key: ferdaus2025comprehensive
+  verified: arxiv
+- title: Attention-Enhanced Prototypical Learning for Few-Shot Infrastructure Defect Segmentation
+  authors:
+  - Christina Thrainer
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  - Christian Guetl
+  - Steven Sloan
+  - Kendall N. Niles
+  - Ken Pathak
+  year: 2025
+  url: https://arxiv.org/abs/2510.05266
+  type: preprint
+  venue: arXiv preprint arXiv:2510.05266
+  arxiv: '2510.05266'
+  short: arXiv
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: false
+  key: thrainer2025attention
+  verified: arxiv
+- title: 'KARMA: Efficient Structural Defect Segmentation via Kolmogorov–Arnold Representation Learning'
+  authors:
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  - Elias Ioup
+  - Steven Sloan
+  - Kendall N. Niles
+  - Ken Pathak
+  year: 2025
+  url: https://arxiv.org/abs/2508.08186
+  type: preprint
+  venue: arXiv preprint arXiv:2508.08186
+  arxiv: '2508.08186'
+  short: arXiv
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: false
+  key: ferdaus2025karma
+  verified: arxiv
+- title: 'DAU-Net: A Dual-Attentive U-Net for Enhanced Semantic Segmentation in Underground Infrastructure Inspection'
+  authors:
+  - Rasha Alshawi
+  - Md Tamjidul Hoque
+  - Md Meftahul Ferdaus
+  - Kendall N. Niles
+  - Ken Pathak
+  - Jordan Klein
+  - Murtada Mousa
+  year: 2025
+  url: https://doi.org/10.1109/jsen.2025.3578282
+  type: journal
+  venue: IEEE Sensors Journal
+  volume: '25'
+  issue: '19'
+  pages: 37472–37485
+  doi: 10.1109/jsen.2025.3578282
+  short: IEEE Sensors J.
+  tags:
+  - vision
+  earlier: false
+  selected: false
+  key: alshawi2025dau
+  verified: crossref
+- title: Evaluating Hyperparameter Selection Techniques for the Ratio-Coupled Loss Function
+  authors:
+  - Austin B. Schmidt
+  - Austin B. Schmidt
+  - Pujan Pokhrel
+  - Md Meftahul Ferdaus
+  - Elias Ioup
+  - Mahdi Abdelguerfi
+  - Julian Simeonov
+  year: 2025
+  url: https://doi.org/10.36227/techrxiv.174431186.67924583/v1
+  type: preprint
+  venue: TechRxiv
+  doi: 10.36227/techrxiv.174431186.67924583/v1
+  short: TechRxiv
+  tags:
+  - sciml
+  earlier: false
+  selected: false
+  key: schmidt2025evaluating
+  verified: crossref
+- title: Multi-source constrained Machine Learning for oceanic parameters forecasting
+  authors:
+  - Pujan Pokhrel
+  - Austin B. Schmidt
+  - Md Meftahul Ferdaus
+  - Elias Ioup
+  - Julian Simeonov
+  - Mahdi Abdelguerfi
+  year: 2025
+  url: https://doi.org/10.22541/au.175312236.66174762/v1
+  type: preprint
+  venue: Authorea
+  doi: 10.22541/au.175312236.66174762/v1
+  short: Authorea
+  tags:
+  - sciml
+  - forecast
+  earlier: false
+  selected: false
+  key: pokhrel2025multi
+  verified: crossref
+- title: 'Digital technologies for a net-zero energy future: A comprehensive review'
+  authors:
+  - Md Meftahul Ferdaus
+  - Tanmoy Dam
+  - Sreenatha G. Anavatti
+  - Sarobi Das
+  year: 2024
+  url: https://doi.org/10.1016/j.rser.2024.114681
+  type: journal
+  venue: Renewable and Sustainable Energy Reviews
+  volume: '202'
+  pages: '114681'
+  doi: 10.1016/j.rser.2024.114681
+  short: RSER
+  tags:
+  - forecast
+  earlier: false
+  selected: false
+  key: ferdaus2024digital
+  verified: crossref
+- title: Unlocking the capabilities of explainable few-shot learning in remote sensing
+  authors:
+  - Gao Yu Lee
+  - Tanmoy Dam
+  - Md Meftahul Ferdaus
+  - Daniel Puiu Poenar
+  - Vu N. Duong
+  year: 2024
+  url: https://doi.org/10.1007/s10462-024-10803-5
+  type: journal
+  venue: Artificial Intelligence Review
+  volume: '57'
+  issue: '7'
+  pages: '169'
+  doi: 10.1007/s10462-024-10803-5
+  short: AI Review
+  tags:
+  - trust
+  - vision
+  earlier: false
+  selected: false
+  key: lee2024unlocking
+  verified: crossref
+- title: 'KANICE: Kolmogorov–Arnold Networks with Interactive Convolutional Elements'
+  authors:
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  - Elias Ioup
+  - David Dobson
+  - Kendall N. Niles
+  - Ken Pathak
+  - Steven Sloan
+  year: 2024
+  url: https://doi.org/10.1145/3703412.3703427
+  type: conference
+  venue: Proceedings of the 4th International Conference on AI-ML Systems
+  pages: 1–10
+  doi: 10.1145/3703412.3703427
+  code: https://github.com/m-ferdaus/kanice
+  short: AIMLSystems
+  tags:
+  - adaptive
+  earlier: false
+  selected: false
+  key: ferdaus2024kanice
+  verified: crossref
+- title: 'X-Fuzz: An Evolving and Interpretable Neuro-Fuzzy Learner for Data Streams'
+  authors:
+  - Md Meftahul Ferdaus
+  - Tanmoy Dam
+  - Sameer Alam
+  - Duc-Thinh Pham
+  year: 2024
+  url: https://doi.org/10.1109/tai.2024.3363116
+  type: journal
+  venue: IEEE Transactions on Artificial Intelligence
+  volume: '5'
+  issue: '8'
+  pages: 4001–4012
+  doi: 10.1109/tai.2024.3363116
+  code: https://github.com/m-ferdaus/X_Fuzz
+  short: IEEE TAI
+  tags:
+  - trust
+  - adaptive
+  earlier: false
+  selected: true
+  key: ferdaus2024x
+  verified: crossref
+- title: 'GATE: A guided approach for time series ensemble forecasting'
+  authors:
+  - Md Rasel Sarkar
+  - Sreenatha G. Anavatti
+  - Tanmoy Dam
+  - Md Meftahul Ferdaus
+  - Murat Tahtali
+  - Savitha Ramasamy
+  - Mahardhika Pratama
+  year: 2024
+  url: https://doi.org/10.1016/j.eswa.2023.121177
+  type: journal
+  venue: Expert Systems with Applications
+  volume: '235'
+  pages: '121177'
+  doi: 10.1016/j.eswa.2023.121177
+  short: ESWA
+  tags:
+  - forecast
+  earlier: false
+  selected: false
+  key: sarkar2024gate
+  verified: crossref
+- title: 'Dehazing Remote Sensing and UAV Imagery: A Review of Deep Learning, Prior-based, and Hybrid Approaches'
+  authors:
+  - Gao Yu Lee
+  - Jinkuan Chen
+  - Tanmoy Dam
+  - Md Meftahul Ferdaus
+  - Daniel Puiu Poenar
+  - Vu N. Duong
+  year: 2024
+  url: https://arxiv.org/abs/2405.07520
+  type: preprint
+  venue: arXiv preprint arXiv:2405.07520
+  arxiv: '2405.07520'
+  short: arXiv
+  tags:
+  - vision
+  earlier: false
+  selected: false
+  key: lee2024dehazing
+  verified: arxiv
+- title: 'HELA-VFA: A Hellinger Distance-Attention-based Feature Aggregation Network for Few-Shot Classification'
+  authors:
+  - Gao Yu Lee
+  - Tanmoy Dam
+  - Daniel Puiu Poenar
+  - Vu N. Duong
+  - Md Meftahul Ferdaus
+  year: 2024
+  url: https://doi.org/10.1109/wacv57701.2024.00217
+  type: conference
+  venue: 2024 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  pages: 2162–2172
+  doi: 10.1109/wacv57701.2024.00217
+  short: WACV
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: true
+  key: lee2024hela
+  verified: crossref
+- title: 'DRACO-DehazeNet: An Efficient Image Dehazing Network Combining Detail Recovery and a Novel Contrastive Learning Paradigm'
+  authors:
+  - Gao Yu Lee
+  - Tanmoy Dam
+  - Md Meftahul Ferdaus
+  - Daniel Puiu Poenar
+  - Vu N. Duong
+  year: 2024
+  url: https://arxiv.org/abs/2410.14595
+  type: preprint
+  venue: arXiv preprint arXiv:2410.14595
+  arxiv: '2410.14595'
+  short: arXiv
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: false
+  key: lee2024draco
+  verified: arxiv
+- title: Efficient machine learning-assisted failure analysis method for circuit-level defect prediction
+  authors:
+  - Joydeep Ghosh
+  - Ji Wei Yoon
+  - Md Meftahul Ferdaus
+  - Shang Yi Lim
+  - Senthilnath Jayavelu
+  - Aaron Voon-Yew Thean
+  year: 2024
+  url: https://doi.org/10.1016/j.mlwa.2024.100537
+  type: journal
+  venue: Machine Learning with Applications
+  volume: '16'
+  pages: '100537'
+  doi: 10.1016/j.mlwa.2024.100537
+  short: MLWA
+  tags:
+  - sciml
+  - adaptive
+  earlier: false
+  selected: false
+  key: ghosh2024efficient
+  verified: crossref
+- title: A compact meta-learned neuro-fuzzy technique for noise-robust nonlinear control
+  authors:
+  - Md Meftahul Ferdaus
+  - Ahmad Jobran Al-Mahasneh
+  - Sreenatha G. Anavatti
+  - J. Senthilnath
+  year: 2024
+  url: https://doi.org/10.1016/j.asoc.2024.112149
+  type: journal
+  venue: Applied Soft Computing
+  volume: '166'
+  pages: '112149'
+  doi: 10.1016/j.asoc.2024.112149
+  short: ASOC
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2024compact
+  verified: crossref
+- title: Bio-Inspired Adaptive Fuzzy Control Systems for Precise Low-Altitude Hovering of an Unmanned Aerial Vehicle Under Large Uncertainties
+  authors:
+  - Fendy Santoso
+  - Matthew A. Garratt
+  - Sreenatha G. Anavatti
+  - Jiefei Wang
+  - Phi Vu Tran
+  - Md Meftahul Ferdaus
+  year: 2024
+  url: https://doi.org/10.23919/ecc64448.2024.10591274
+  type: conference
+  venue: 2024 European Control Conference (ECC)
+  pages: 3777–3782
+  doi: 10.23919/ecc64448.2024.10591274
+  short: ECC
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: santoso2024bio
+  verified: crossref
+- title: 'Physics-Regularized Buoy Forecasts: A Multi-Hyperparameter Approach Using Bounded Random Search'
+  authors:
+  - Austin B. Schmidt
+  - Pujan Pokhrel
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  - Elias Ioup
+  - David Dobson
+  year: 2024
+  url: https://doi.org/10.36227/techrxiv.172556706.60472008/v1
+  type: preprint
+  venue: TechRxiv
+  doi: 10.36227/techrxiv.172556706.60472008/v1
+  short: TechRxiv
+  tags:
+  - sciml
+  - forecast
+  earlier: false
+  selected: false
+  key: schmidt2024physics
+  verified: crossref
+- title: 'Dual Attention U-Net with Feature Infusion: Pushing the Boundaries of Multiclass Defect Segmentation'
+  authors:
+  - Rasha Alshawi
+  - Md Tamjidul Hoque
+  - Md Meftahul Ferdaus
+  - Mahdi Abdelguerfi
+  - Kendall N. Niles
+  - Ken Pathak
+  - Joe Tom
+  - Jordan Klein
+  - Murtada Mousa
+  - Johny Javier Lopez
+  year: 2023
+  url: https://arxiv.org/abs/2312.14053
+  type: preprint
+  venue: arXiv preprint arXiv:2312.14053
+  arxiv: '2312.14053'
+  short: arXiv
+  tags:
+  - vision
+  earlier: false
+  selected: false
+  key: alshawi2023dual
+  verified: arxiv
+- title: 'WATT-EffNet: A Lightweight and Accurate Model for Classifying Aerial Disaster Images'
+  authors:
+  - Gao Yu Lee
+  - Tanmoy Dam
+  - Md Meftahul Ferdaus
+  - Daniel Puiu Poenar
+  - Vu N. Duong
+  year: 2023
+  url: https://doi.org/10.1109/lgrs.2023.3270227
+  type: journal
+  venue: IEEE Geoscience and Remote Sensing Letters
+  volume: '20'
+  pages: 1–5
+  doi: 10.1109/lgrs.2023.3270227
+  short: IEEE GRSL
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: false
+  key: lee2023watt
+  verified: crossref
+- title: Intelligent Head-bot, towards the Development of an AI Based Cognitive Platform
+  authors:
+  - Ramisha Fariha Baki
+  - M. Akhtaruzzaman
+  - Tahsin Ahmed Refat
+  - Mouneeta Rahman
+  - Md Abdur Razzak
+  - Md Mahfuzul Karim Majumder
+  - Md Adnanul Islam
+  - Md Meftahul Ferdaus
+  - Muhammad Towfiqur Rahman
+  - Quadri Noorulhasan Naveed
+  year: 2023
+  url: https://doi.org/10.47981/j.mijst.11(02)2023.440(01-14)
+  type: journal
+  venue: MIST INTERNATIONAL JOURNAL OF SCIENCE AND TECHNOLOGY
+  volume: '11'
+  pages: 01–14
+  doi: 10.47981/j.mijst.11(02)2023.440(01-14)
+  short: MIJST
+  tags: []
+  earlier: false
+  selected: false
+  key: baki2023intelligent
+  verified: crossref
+- title: 'PASE: An autonomous sequential framework for the state estimation of dynamical systems'
+  authors:
+  - Harikumar Kandath
+  - Md Meftahul Ferdaus
+  - Zhen Wei Ng
+  - Bangjian Zhou
+  - Suresh Sundaram
+  - Xiaoli Li
+  - Senthilnath Jayavelu
+  year: 2023
+  url: https://doi.org/10.1016/j.eswa.2022.119414
+  type: journal
+  venue: Expert Systems with Applications
+  volume: '215'
+  pages: '119414'
+  doi: 10.1016/j.eswa.2022.119414
+  short: ESWA
+  tags:
+  - sciml
+  - adaptive
+  earlier: false
+  selected: false
+  key: kandath2023pase
+  verified: crossref
+- title: Scalable Adversarial Online Continual Learning
+  authors:
+  - Tanmoy Dam
+  - Mahardhika Pratama
+  - Md Meftahul Ferdaus
+  - Sreenatha G. Anavatti
+  - Hussein A. Abbass
+  year: 2023
+  url: https://doi.org/10.1007/978-3-031-26409-2_23
+  type: conference
+  venue: Joint European Conference on Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2022), Lecture Notes in Computer Science
+  pages: 373–389
+  doi: 10.1007/978-3-031-26409-2_23
+  short: ECML PKDD
+  tags:
+  - adaptive
+  earlier: false
+  selected: false
+  key: dam2023scalable
+  verified: crossref
+- title: Latent Preserving Generative Adversarial Network for Imbalance Classification
+  authors:
+  - Tanmoy Dam
+  - Md Meftahul Ferdaus
+  - Mahardhika Pratama
+  - Sreenatha G. Anavatti
+  - Senthilnath Jayavelu
+  - Hussein A. Abbass
+  year: 2022
+  url: https://doi.org/10.1109/icip46576.2022.9897874
+  type: conference
+  venue: 2022 IEEE International Conference on Image Processing (ICIP)
+  pages: 3712–3716
+  doi: 10.1109/icip46576.2022.9897874
+  short: ICIP
+  tags:
+  - adaptive
+  earlier: false
+  selected: false
+  key: dam2022latent
+  verified: crossref
+- title: Significance of activation functions in developing an online classifier for semiconductor defect detection
+  authors:
+  - Md Meftahul Ferdaus
+  - Bangjian Zhou
+  - Ji Wei Yoon
+  - Kain Lu Low
+  - Jieming Pan
+  - Joydeep Ghosh
+  - Min Wu
+  - Xiaoli Li
+  - Aaron Voon-Yew Thean
+  - J. Senthilnath
+  year: 2022
+  url: https://doi.org/10.1016/j.knosys.2022.108818
+  type: journal
+  venue: Knowledge-Based Systems
+  volume: '248'
+  pages: '108818'
+  doi: 10.1016/j.knosys.2022.108818
+  code: https://github.com/m-ferdaus/LREC
+  short: KBS
+  tags:
+  - adaptive
+  earlier: false
+  selected: false
+  key: ferdaus2022significance
+  verified: crossref
+- title: A runway exit prediction model with visually explainable machine decisions
+  authors:
+  - Chuan Jie Woo
+  - Sim Kuan Goh
+  - Sameer Alam
+  year: 2022
+  url: https://dr.ntu.edu.sg/entities/publication/6d8b7e75-5285-44bf-af3a-22f8e6c8c4ab
+  type: report
+  venue: Report, Air Traffic Management Research Institute, Nanyang Technological University (DR-NTU repository)
+  tags:
+  - trust
+  earlier: false
+  selected: false
+  key: woo2022runway
+  verified: scholar
+- title: Improving Self-Supervised Learning for Out-Of-Distribution Task via Auxiliary Classifier
+  authors:
+  - Harshita Boonlia
+  - Tanmoy Dam
+  - Md Meftahul Ferdaus
+  - Sreenatha G. Anavatti
+  - Ankan Mullick
+  year: 2022
+  url: https://doi.org/10.1109/icip46576.2022.9898059
+  type: conference
+  venue: 2022 IEEE International Conference on Image Processing (ICIP)
+  pages: 3036–3040
+  doi: 10.1109/icip46576.2022.9898059
+  short: ICIP
+  tags:
+  - trust
+  - vision
+  earlier: false
+  selected: false
+  key: boonlia2022improving
+  verified: crossref
+- title: Data Oversampling with Structure Preserving Variational Learning
+  authors:
+  - Indu Solomon
+  - Senthilnath Jayavelu
+  - Md Meftahul Ferdaus
+  - Uttam Kumar
+  year: 2022
+  url: https://doi.org/10.1145/3511808.3557575
+  type: conference
+  venue: Proceedings of the 31st ACM International Conference on Information & Knowledge Management
+  pages: 4490–4494
+  doi: 10.1145/3511808.3557575
+  short: CIKM
+  tags:
+  - adaptive
+  earlier: false
+  selected: false
+  key: solomon2022data
+  verified: crossref
+- title: A Simulation Approach to Analyze Bridge-Defects in a 6T-SRAM Bit Cell
+  authors:
+  - Joydeep Ghosh
+  - Shang Yi Lim
+  - Md Meftahul Ferdaus
+  - Senthilnath Jayavelu
+  - Aaron Voon-Yew Thean
+  year: 2022
+  url: https://doi.org/10.1109/edtm53872.2022.9798365
+  type: conference
+  venue: 2022 6th IEEE Electron Devices Technology & Manufacturing Conference (EDTM)
+  pages: 235–237
+  doi: 10.1109/edtm53872.2022.9798365
+  short: EDTM
+  tags:
+  - sciml
+  earlier: false
+  selected: false
+  key: ghosh2022simulation
+  verified: crossref
+- title: Multiobjective Automated Type-2 Parsimonious Learning Machine to Forecast Time-Varying Stock Indices Online
+  authors:
+  - Md Meftahul Ferdaus
+  - Ripon K. Chakrabortty
+  - Michael J. Ryan
+  year: 2022
+  url: https://doi.org/10.1109/tsmc.2021.3061389
+  type: journal
+  venue: 'IEEE Transactions on Systems, Man, and Cybernetics: Systems'
+  volume: '52'
+  issue: '5'
+  pages: 2874–2887
+  doi: 10.1109/tsmc.2021.3061389
+  short: IEEE TSMC
+  tags:
+  - adaptive
+  - forecast
+  earlier: false
+  selected: false
+  key: ferdaus2022multiobjective
+  verified: crossref
+- title: Performance Improvement of a Parsimonious Learning Machine Using Metaheuristic Approaches
+  authors:
+  - Md Meftahul Ferdaus
+  - Forhad Zaman
+  - Ripon K. Chakrabortty
+  year: 2022
+  url: https://doi.org/10.1109/tcyb.2021.3051242
+  type: journal
+  venue: IEEE Transactions on Cybernetics
+  volume: '52'
+  issue: '8'
+  pages: 7277–7290
+  doi: 10.1109/tcyb.2021.3051242
+  short: IEEE TCYB
+  tags:
+  - adaptive
+  earlier: false
+  selected: false
+  key: ferdaus2022performance
+  verified: crossref
+- title: Transfer Learning-Based Artificial Intelligence-Integrated Physical Modeling to Enable Failure Analysis for 3 Nanometer and Smaller Silicon-Based CMOS Transistors
+  authors:
+  - Jieming Pan
+  - Kain Lu Low
+  - Joydeep Ghosh
+  - Senthilnath Jayavelu
+  - Md Meftahul Ferdaus
+  - Shang Yi Lim
+  - Evgeny Zamburg
+  - Yida Li
+  - Baoshan Tang
+  - Xinghua Wang
+  - Jin Feng Leong
+  - Savitha Ramasamy
+  - Tonio Buonassisi
+  - Chen-Khong Tham
+  - Aaron Voon-Yew Thean
+  year: 2021
+  url: https://doi.org/10.1021/acsanm.1c00960
+  type: journal
+  venue: ACS Applied Nano Materials
+  volume: '4'
+  issue: '7'
+  pages: 6903–6915
+  doi: 10.1021/acsanm.1c00960
+  short: ACS ANM
+  tags:
+  - sciml
+  earlier: false
+  selected: true
+  key: pan2021transfer
+  verified: crossref
+- title: Does Adversarial Oversampling Help us?
+  authors:
+  - Tanmoy Dam
+  - Md Meftahul Ferdaus
+  - Sreenatha G. Anavatti
+  - Senthilnath Jayavelu
+  - Hussein A. Abbass
+  year: 2021
+  url: https://doi.org/10.1145/3459637.3482091
+  type: conference
+  venue: Proceedings of the 30th ACM International Conference on Information & Knowledge Management
+  pages: 2970–2973
+  doi: 10.1145/3459637.3482091
+  short: CIKM
+  tags:
+  - adaptive
+  earlier: false
+  selected: false
+  key: dam2021does
+  verified: crossref
+- title: 'SGDOL: Self-evolving Generative and Discriminative Online Learning for Data Stream Classification'
+  authors:
+  - Deeksha Aggarwal
+  - J. Senthilnath
+  - Uttam Kumar
+  - Vivek Yadav
+  - Sushant Kulkarni
+  - Md Meftahul Ferdaus
+  - Xiaoli Li
+  year: 2021
+  url: https://doi.org/10.1109/icdmw53433.2021.00047
+  type: conference
+  venue: 2021 International Conference on Data Mining Workshops (ICDMW)
+  pages: 322–330
+  doi: 10.1109/icdmw53433.2021.00047
+  short: ICDMW
+  tags:
+  - adaptive
+  earlier: false
+  selected: false
+  key: aggarwal2021sgdol
+  verified: crossref
+- title: 'PAC: A novel self-adaptive neuro-fuzzy controller for micro aerial vehicles'
+  authors:
+  - Md Meftahul Ferdaus
+  - Mahardhika Pratama
+  - Sreenatha G. Anavatti
+  - Matthew A. Garratt
+  - Edwin Lughofer
+  year: 2020
+  url: https://doi.org/10.1016/j.ins.2019.10.001
+  type: journal
+  venue: Information Sciences
+  volume: '512'
+  pages: 481–505
+  doi: 10.1016/j.ins.2019.10.001
+  short: Inf. Sci.
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2020pac
+  verified: crossref
+- title: 'Towards the use of fuzzy logic systems in rotary wing unmanned aerial vehicle: a review'
+  authors:
+  - Md Meftahul Ferdaus
+  - Sreenatha G. Anavatti
+  - Mahardhika Pratama
+  - Matthew A. Garratt
+  year: 2020
+  url: https://doi.org/10.1007/s10462-018-9653-z
+  type: journal
+  venue: Artificial Intelligence Review
+  volume: '53'
+  issue: '1'
+  pages: 257–290
+  doi: 10.1007/s10462-018-9653-z
+  short: AI Review
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2020use
+  verified: crossref
+- title: Generic Evolving Self-Organizing Neuro-Fuzzy Control of Bio-Inspired Unmanned Aerial Vehicles
+  authors:
+  - Md Meftahul Ferdaus
+  - Mahardhika Pratama
+  - Sreenatha G. Anavatti
+  - Matthew A. Garratt
+  - Yongping Pan
+  year: 2020
+  url: https://doi.org/10.1109/tfuzz.2019.2917808
+  type: journal
+  venue: IEEE Transactions on Fuzzy Systems
+  volume: '28'
+  issue: '8'
+  pages: 1542–1556
+  doi: 10.1109/tfuzz.2019.2917808
+  short: IEEE TFS
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2020generic
+  verified: crossref
+- title: 'PALM: An Incremental Construction of Hyperplanes for Data Stream Regression'
+  authors:
+  - Md Meftahul Ferdaus
+  - Mahardhika Pratama
+  - Sreenatha G. Anavatti
+  - Matthew A. Garratt
+  year: 2019
+  url: https://doi.org/10.1109/tfuzz.2019.2893565
+  type: journal
+  venue: IEEE Transactions on Fuzzy Systems
+  volume: '27'
+  issue: '11'
+  pages: 2115–2129
+  doi: 10.1109/tfuzz.2019.2893565
+  short: IEEE TFS
+  tags:
+  - adaptive
+  earlier: false
+  selected: false
+  key: ferdaus2019palm
+  verified: crossref
+- title: Development of C-Means Clustering Based Adaptive Fuzzy Controller for a Flapping Wing Micro Air Vehicle
+  authors:
+  - Md Meftahul Ferdaus
+  - Sreenatha G. Anavatti
+  - Matthew A. Garratt
+  - Mahardhika Pratama
+  year: 2019
+  url: https://doi.org/10.2478/jaiscr-2018-0027
+  type: journal
+  venue: Journal of Artificial Intelligence and Soft Computing Research
+  volume: '9'
+  issue: '2'
+  pages: 99–109
+  doi: 10.2478/jaiscr-2018-0027
+  short: JAISCR
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2019development
+  verified: crossref
+- title: Online identification of a rotary wing Unmanned Aerial Vehicle from data streams
+  authors:
+  - Md Meftahul Ferdaus
+  - Mahardhika Pratama
+  - Sreenatha G. Anavatti
+  - Matthew A. Garratt
+  year: 2019
+  url: https://doi.org/10.1016/j.asoc.2018.12.013
+  type: journal
+  venue: Applied Soft Computing
+  volume: '76'
+  pages: 313–325
+  doi: 10.1016/j.asoc.2018.12.013
+  short: ASOC
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2019online
+  verified: crossref
+- title: Adaptive Neural Altitude Control and Attitude Stabilization of a Hexacopter with Uncertain Dynamics
+  authors:
+  - Ahmad Jobran Al-Mahasneh
+  - Sreenatha G. Anavatti
+  - Md Meftahul Ferdaus
+  - Matthew A. Garratt
+  year: 2019
+  url: https://doi.org/10.1109/iciaict.2019.8784844
+  type: conference
+  venue: 2019 IEEE International Conference on Industry 4.0, Artificial Intelligence, and Communications Technology (IAICT)
+  pages: 44–49
+  doi: 10.1109/iciaict.2019.8784844
+  short: IAICT
+  tags:
+  - control
+  earlier: false
+  selected: false
+  key: al-mahasneh2019adaptive
+  verified: crossref
+- title: 'RedPAC: A Simple Evolving Neuro-Fuzzy-based Intelligent Control Framework for Quadcopter'
+  authors:
+  - Md Meftahul Ferdaus
+  - Mohamad Abdul Hady
+  - Mahardhika Pratama
+  - Harikumar Kandath
+  - Sreenatha G. Anavatti
+  year: 2019
+  url: https://doi.org/10.1109/fuzz-ieee.2019.8858991
+  type: conference
+  venue: 2019 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)
+  pages: 1–7
+  doi: 10.1109/fuzz-ieee.2019.8858991
+  short: FUZZ-IEEE
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2019redpac
+  verified: crossref
+- title: Online Takagi-Sugeno Fuzzy Identification of a Quadcopter Using Experimental Input-Output Data
+  authors:
+  - Ayad Al-Mahturi
+  - Fendy Santoso
+  - Matthew A. Garratt
+  - Sreenatha G. Anavatti
+  - Md Meftahul Ferdaus
+  year: 2019
+  url: https://doi.org/10.1109/ssci44817.2019.9003012
+  type: conference
+  venue: 2019 IEEE Symposium Series on Computational Intelligence (SSCI)
+  pages: 527–533
+  doi: 10.1109/ssci44817.2019.9003012
+  short: IEEE SSCI
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: al-mahturi2019online
+  verified: crossref
+- title: Development of Hyperplane-based Adaptive T-S Fuzzy Controller for Micro Aerial Robots
+  authors:
+  - Md Meftahul Ferdaus
+  - Sreenatha G. Anavatti
+  - Ahmad Jobran Al-Mahasneh
+  - Mahardhika Pratama
+  - Matthew A. Garratt
+  year: 2019
+  url: https://doi.org/10.1109/iciaict.2019.8784726
+  type: conference
+  venue: 2019 IEEE International Conference on Industry 4.0, Artificial Intelligence, and Communications Technology (IAICT)
+  doi: 10.1109/iciaict.2019.8784726
+  short: IAICT
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2019developmenta
+  verified: crossref
+- title: 'Recent Advancements in Autonomous Intelligent Control Techniques: Design and Implementation'
+  authors:
+  - Md Meftahul Ferdaus
+  year: 2019
+  url: https://doi.org/10.1109/icdmw.2019.00026
+  type: conference
+  venue: 2019 International Conference on Data Mining Workshops (ICDMW)
+  pages: 107–113
+  doi: 10.1109/icdmw.2019.00026
+  short: ICDMW
+  tags:
+  - control
+  - adaptive
+  earlier: false
+  selected: false
+  key: ferdaus2019recent
+  verified: crossref
+- title: Development of advanced autonomous learning algorithms for nonlinear system identification and control
+  authors:
+  - Md Meftahul Ferdaus
+  year: 2019
+  url: https://unsworks.unsw.edu.au/entities/publication/750e312c-dc00-4d9f-a44b-17ce20d25dd9
+  type: thesis
+  venue: Ph.D. thesis, The University of New South Wales, Canberra
+  thesis: phd
+  short: Thesis
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2019developmentb
+  verified: scholar
+- title: 'Red-FLC: an Adaptive Fuzzy Logic Controller with Reduced Learning Parameters'
+  authors:
+  - Md Meftahul Ferdaus
+  - Sreenatha G. Anavatti
+  - Matthew A. Garratt
+  - Mahardhika Pratama
+  year: 2019
+  url: https://doi.org/10.1109/ssci44817.2019.9003080
+  type: conference
+  venue: 2019 IEEE Symposium Series on Computational Intelligence (SSCI)
+  pages: 513–518
+  doi: 10.1109/ssci44817.2019.9003080
+  short: IEEE SSCI
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2019red
+  verified: crossref
+- title: A state of art on magneto-rheological materials and their potential applications
+  authors:
+  - Raju Ahamed
+  - Seung-Bok Choi
+  - Md Meftahul Ferdaus
+  year: 2018
+  url: https://doi.org/10.1177/1045389x18754350
+  type: journal
+  venue: Journal of Intelligent Material Systems and Structures
+  volume: '29'
+  issue: '10'
+  pages: 2051–2095
+  doi: 10.1177/1045389x18754350
+  short: JIMSS
+  tags: []
+  earlier: true
+  selected: false
+  key: ahamed2018state
+  verified: crossref
+- title: A Generic Self-Evolving Neuro-Fuzzy Controller Based High-Performance Hexacopter Altitude Control System
+  authors:
+  - Md Meftahul Ferdaus
+  - Mahardhika Pratama
+  - Sreenatha G. Anavatti
+  - Matthew A. Garratt
+  year: 2018
+  url: https://doi.org/10.1109/smc.2018.00475
+  type: conference
+  venue: 2018 IEEE International Conference on Systems, Man, and Cybernetics (SMC)
+  pages: 2784–2791
+  doi: 10.1109/smc.2018.00475
+  short: IEEE SMC
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2018generic
+  verified: crossref
+- title: Big Data Analytics based on PANFIS MapReduce
+  authors:
+  - Choiru Za’in
+  - Mahardhika Pratama
+  - Edwin Lughofer
+  - Md Meftahul Ferdaus
+  - Qing Cai
+  - Mukesh Prasad
+  year: 2018
+  url: https://doi.org/10.1016/j.procs.2018.10.514
+  type: journal
+  venue: Procedia Computer Science
+  volume: '144'
+  pages: 140–152
+  doi: 10.1016/j.procs.2018.10.514
+  short: Procedia CS
+  tags:
+  - adaptive
+  earlier: false
+  selected: false
+  key: zain2018big
+  verified: crossref
+- title: A Novel Self-Organizing Neuro-Fuzzy based Intelligent Control System for a AR.Drone Quadcopter
+  authors:
+  - Md Meftahul Ferdaus
+  - Sreenatha G. Anavatti
+  - Mahardhika Pratama
+  - Matthew A. Garratt
+  year: 2018
+  url: https://doi.org/10.1109/ssci.2018.8628815
+  type: conference
+  venue: 2018 IEEE Symposium Series on Computational Intelligence (SSCI)
+  pages: 2026–2032
+  doi: 10.1109/ssci.2018.8628815
+  short: IEEE SSCI
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2018novel
+  verified: crossref
+- title: 'A review of advances in magnetorheological dampers: their design optimization and applications'
+  authors:
+  - Mahmudur Rahman
+  - Zhi Chao Ong
+  - Sabariah Julai
+  - Md Meftahul Ferdaus
+  - Raju Ahamed
+  year: 2017
+  url: https://doi.org/10.1631/jzus.a1600721
+  type: journal
+  venue: Journal of Zhejiang University-SCIENCE A
+  volume: '18'
+  issue: '12'
+  pages: 991–1010
+  doi: 10.1631/jzus.a1600721
+  short: JZUS-A
+  tags: []
+  earlier: true
+  selected: false
+  key: rahman2017review
+  verified: crossref
+- title: Fuzzy clustering based nonlinear system identification and controller development of Pixhawk based quadcopter
+  authors:
+  - Md Meftahul Ferdaus
+  - Sreenatha G. Anavatti
+  - Matthew A. Garratt
+  - Mahardhika Pratama
+  year: 2017
+  url: https://doi.org/10.1109/icaci.2017.7974513
+  type: conference
+  venue: 2017 Ninth International Conference on Advanced Computational Intelligence (ICACI)
+  pages: 223–230
+  doi: 10.1109/icaci.2017.7974513
+  short: ICACI
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2017fuzzy
+  verified: crossref
+- title: Modelling and performance evaluation of energy harvesting linear magnetorheological (MR) damper
+  authors:
+  - Raju Ahamed
+  - MM Rashid
+  - Md Meftahul Ferdaus
+  - Hazlina B. Yusuf
+  year: 2017
+  url: https://doi.org/10.1177/0263092317711993
+  type: journal
+  venue: Journal of Low Frequency Noise, Vibration and Active Control
+  volume: '36'
+  issue: '2'
+  pages: 177–192
+  doi: 10.1177/0263092317711993
+  short: JLFNVAC
+  tags: []
+  earlier: true
+  selected: false
+  key: ahamed2017modelling
+  verified: crossref
+- title: Fuzzy clustering based modelling and adaptive controlling of a flapping wing micro air vehicle
+  authors:
+  - Md Meftahul Ferdaus
+  - Sreenatha G. Anavatti
+  - Matthew A. Garratt
+  - Mahardhika Pratama
+  year: 2017
+  url: https://doi.org/10.1109/ssci.2017.8280969
+  type: conference
+  venue: 2017 IEEE Symposium Series on Computational Intelligence (SSCI)
+  pages: 1–6
+  doi: 10.1109/ssci.2017.8280969
+  short: IEEE SSCI
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2017fuzzya
+  verified: crossref
+- title: Evolving fuzzy inference system based online identification and control of a quadcopter unmanned aerial vehicle
+  authors:
+  - Md Meftahul Ferdaus
+  - Sreenatha G. Anavatti
+  - Matthew A. Garratt
+  - Mahardhika Pratama
+  year: 2017
+  url: https://doi.org/10.1109/icamimia.2017.8387591
+  type: conference
+  venue: 2017 International Conference on Advanced Mechatronics, Intelligent Manufacture, and Industrial Automation (ICAMIMIA)
+  pages: 223–228
+  doi: 10.1109/icamimia.2017.8387591
+  short: ICAMIMIA
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2017evolving
+  verified: crossref
+- title: Evolving neuro-fuzzy system based online identification of a bio-inspired flapping wing micro aerial vehicle
+  authors:
+  - Md Meftahul Ferdaus
+  - Mahardhika Pratama
+  - Sreenatha G. Anavatti
+  - Matthew A. Garratt
+  year: 2017
+  url: https://doi.org/10.1109/ssci.2017.8285226
+  type: conference
+  venue: 2017 IEEE Symposium Series on Computational Intelligence (SSCI)
+  pages: 1–8
+  doi: 10.1109/ssci.2017.8285226
+  short: IEEE SSCI
+  tags:
+  - adaptive
+  - control
+  earlier: false
+  selected: false
+  key: ferdaus2017evolvinga
+  verified: crossref
+- title: 'Advancement in energy harvesting magneto-rheological fluid damper: A review'
+  authors:
+  - Raju Ahamed
+  - Md Meftahul Ferdaus
+  - Yancheng Li
+  year: 2016
+  url: https://doi.org/10.1007/s13367-016-0035-2
+  type: journal
+  venue: Korea-Australia Rheology Journal
+  volume: '28'
+  issue: '4'
+  pages: 355–379
+  doi: 10.1007/s13367-016-0035-2
+  short: KARJ
+  tags: []
+  earlier: true
+  selected: false
+  key: ahamed2016advancement
+  verified: crossref
+- title: Design and modeling of energy generated magneto rheological damper
+  authors:
+  - Raju Ahamed
+  - Muhammad Mahbubur Rashid
+  - Md Meftahul Ferdaus
+  - Hazlina Md Yusof
+  year: 2016
+  url: https://doi.org/10.1007/s13367-016-0007-6
+  type: journal
+  venue: Korea-Australia Rheology Journal
+  volume: '28'
+  issue: '1'
+  pages: 67–74
+  doi: 10.1007/s13367-016-0007-6
+  short: KARJ
+  tags: []
+  earlier: true
+  selected: false
+  key: ahamed2016design
+  verified: crossref
+- title: ANSYS finite element design of an energy saving magneto-rheological damper with improved dispersion stability
+  authors:
+  - MM Rashid
+  - Md Meftahul Ferdaus
+  - Muhammad Hasibul Hasan
+  - Ataur Rahman
+  year: 2015
+  url: https://doi.org/10.1007/s12206-015-0608-x
+  type: journal
+  venue: Journal of Mechanical Science and Technology
+  volume: '29'
+  issue: '7'
+  pages: 2793–2802
+  doi: 10.1007/s12206-015-0608-x
+  short: JMST
+  tags: []
+  earlier: true
+  selected: false
+  key: rashid2015ansys
+  verified: crossref
+- title: Experimental Investigation on Magnetorheological Damper’s Characterization
+  authors:
+  - Md Meftahul Ferdaus
+  - Muhammad Mahbubur Rashid
+  - Mst Nafisa Tamanna Shanta
+  - Muhammad Hasibul Hasan
+  year: 2015
+  url: https://doi.org/10.4028/www.scientific.net/amr.1115.476
+  type: journal
+  venue: Advanced Materials Research
+  volume: '1115'
+  pages: 476–479
+  doi: 10.4028/www.scientific.net/amr.1115.476
+  short: AMR
+  tags: []
+  earlier: true
+  selected: false
+  key: ferdaus2015experimental
+  verified: crossref
+- title: Development of an simplified modeling control system for maximization of polymerization in a pilot plant
+  authors:
+  - MJH Khan
+  - Muhammad Mahbubur Rashid
+  - Md Meftahul Ferdaus
+  year: 2015
+  url: https://doi.org/10.1109/ascc.2015.7244398
+  type: conference
+  venue: 2015 10th Asian Control Conference (ASCC)
+  pages: 1–4
+  doi: 10.1109/ascc.2015.7244398
+  short: ASCC
+  tags: []
+  earlier: true
+  selected: false
+  key: khan2015development
+  verified: crossref
+- title: Design Optimization of Magneto-rheological Damper with Improved Dispersion Stability
+  authors:
+  - Md Meftahul Ferdaus
+  year: 2015
+  type: thesis
+  venue: M.Sc. thesis, International Islamic University Malaysia
+  thesis: msc
+  short: Thesis
+  tags: []
+  earlier: true
+  selected: false
+  key: ferdaus2015design
+  verified: scholar
+- title: Development of Electronic Rain Gauge System
+  authors:
+  - MM Rashid
+  - M. Rabani bin M. Romlay
+  - Md Meftahul Ferdaus
+  - Abdullah Al-Mamun
+  year: 2014
+  url: https://doi.org/10.12720/ijeee.3.4.245-249
+  type: journal
+  venue: International Journal of Electronics and Electrical Engineering
+  volume: '3'
+  issue: '4'
+  doi: 10.12720/ijeee.3.4.245-249
+  short: IJEEE
+  tags: []
+  earlier: true
+  selected: false
+  key: rashid2014development
+  verified: crossref
+- title: Optimal design of Magneto-Rheological damper comparing different configurations by finite element analysis
+  authors:
+  - Md Meftahul Ferdaus
+  - Muhammad Mahbubur Rashid
+  - Muhammad Hasibul Hasan
+  - Mohammad Ataur Rahman
+  year: 2014
+  url: https://doi.org/10.1007/s12206-014-0828-5
+  type: journal
+  venue: Journal of Mechanical Science and Technology
+  volume: '28'
+  issue: '9'
+  pages: 3667–3677
+  doi: 10.1007/s12206-014-0828-5
+  short: JMST
+  tags: []
+  earlier: true
+  selected: false
+  key: ferdaus2014optimal
+  verified: crossref
+- title: Design and fabrication of a simple cost effective spin coater for deposition of thin film
+  authors:
+  - Md Meftahul Ferdaus
+  - MM Rashid
+  - Mohammad Ataur Rahman
+  year: 2014
+  url: https://www.academia.edu/download/34582344/Design_and_Fabrication_of_a_Simple_Cost_Effective_Spin_Coater_for_Deposition_of_Thin_Film.pdf
+  type: journal
+  venue: Adv. Environ. Biol
+  short: AEB
+  tags: []
+  earlier: true
+  selected: false
+  key: ferdaus2014design
+  verified: scholar
+- title: Temperature Effect Analysis on Magneto-Rheological Damper’s Performance
+  authors:
+  - Md Meftahul Ferdaus
+  - M. Rashid
+  - Muhammad Hasibul Hasan
+  - Hazlina Bt Md Yosuf
+  - M. Bhuiyan
+  - Abdulaziz Alraddadi
+  year: 2014
+  url: https://doi.org/10.12720/joace.2.4.392-396
+  type: journal
+  venue: Journal of Automation and Control Engineering
+  volume: '2'
+  issue: '4'
+  pages: 392–396
+  doi: 10.12720/joace.2.4.392-396
+  short: JOACE
+  tags: []
+  earlier: true
+  selected: false
+  key: ferdaus2014temperature
+  verified: crossref
+- title: Development of an Advanced Semi-Active Damper Using Smart Fluid
+  authors:
+  - Md Meftahul Ferdaus
+  - Muhammad Mahbubur Rashid
+  - Moinul Bhuiyan
+  year: 2014
+  url: https://doi.org/10.4028/www.scientific.net/amr.939.615
+  type: journal
+  venue: Advanced Materials Research
+  volume: '939'
+  pages: 615–622
+  doi: 10.4028/www.scientific.net/amr.939.615
+  short: AMR
+  tags: []
+  earlier: true
+  selected: false
+  key: ferdaus2014development
+  verified: crossref
+- title: Development and Performance Testing of a Light Weight Portable Solar Rice Cooker in Rural Areas of Bangladesh
+  authors:
+  - R. Ahamed
+  - MA Kader
+  - Muhammad Mahbubur Rashid
+  - Md Meftahul Ferdaus
+  year: 2014
+  type: journal
+  venue: International Journal of Renewable Energy Resources
+  short: IJRER
+  tags: []
+  earlier: true
+  selected: false
+  key: ahamed2014development
+  verified: scholar
+- title: A Battery Charge Balancing system with reducing inrush high spike current for electric vehicle
+  authors:
+  - R. Mizanur
+  - Sheroz Khan
+  - A. Rahman
+  - Mefta Hrairi
+  - Md Meftahul Ferdaus
+  - Zeeshan Shahid
+  year: 2014
+  url: https://doi.org/10.1109/icsima.2014.7047434
+  type: conference
+  venue: 2014 IEEE International Conference on Smart Instrumentation, Measurement and Applications (ICSIMA)
+  pages: 1–6
+  doi: 10.1109/icsima.2014.7047434
+  short: ICSIMA
+  tags: []
+  earlier: true
+  selected: false
+  key: mizanur2014battery
+  verified: crossref
+- title: ENERGY AND ENVIRONMENTAL IMPACT FOR DEVELOPMENT OF MULTIPURPOSE PADMA BRIDGE
+  authors:
+  - R. Sharmin
+  - MM Rashid
+  - Md Meftahul Ferdaus
+  - R. Ahamed
+  year: 2014
+  url: https://borneojournal.um.edu.my/index.php/IJRER/article/download/8031/5550
+  type: journal
+  venue: International Journal of Renewable Energy Resources
+  short: IJRER
+  tags: []
+  earlier: true
+  selected: false
+  key: sharmin2014energy
+  verified: scholar
+- title: Design and Performance Evaluation of a Self-Controlled Magneto-Rheological Damper
+  authors:
+  - Md Meftahul Ferdaus
+  - M.M. Rashid
+  - M.M.I. Bhuiyan
+  - Asan Gani Bin Abdul Muthalif
+  year: 2014
+  url: https://doi.org/10.21535/ijrm.v1i2.87
+  type: journal
+  venue: International Journal of Robotics and Mechatronics
+  volume: '1'
+  issue: '2'
+  pages: 74–80
+  doi: 10.21535/ijrm.v1i2.87
+  short: IJRM
+  tags: []
+  earlier: true
+  selected: false
+  key: ferdaus2014designa
+  verified: crossref
+- title: Modeling and performance analysis of electric rice cooker
+  authors:
+  - Raju Ahamed
+  - Md Zahidul Islam
+  - MM Rashid
+  - Md Meftahul Ferdaus
+  - MA Razzak
+  year: 2014
+  url: https://www.academia.edu/download/51190635/MODELING_AND_PERFORMANCE_ANALYSIS_OF_ELE20170104-26252-14qfwzm.pdf
+  type: conference
+  venue: 'Proceedings of the Conference: 3rd International Conference on Mathematical Applications in Engineering'
+  short: ICMAE
+  tags: []
+  earlier: true
+  selected: false
+  key: ahamed2014modeling
+  verified: scholar
+- title: New Mathematical modeling and controlling of Power Saving Magnetorheological Damper
+  authors:
+  - Md Meftahul Ferdaus
+  - MM Rashid
+  - Mst Nafisa Tamanna
+  year: 2014
+  url: https://www.academia.edu/download/37321337/New_Mathematical_modeling_and_controlling_of_Power_Saving_Magnetorheological_Damper.pdf
+  type: report
+  venue: Manuscript
+  tags: []
+  earlier: true
+  selected: false
+  key: ferdaus2014new
+  verified: scholar
+- title: Novel design of a self powered and self sensing magneto-rheological damper
+  authors:
+  - Md Meftahul Ferdaus
+  - MM Rashid
+  - MMI Bhuiyan
+  - Asan Gani Bin Abdul Muthalif
+  - MR Hasan
+  year: 2013
+  url: https://doi.org/10.1088/1757-899x/53/1/012048
+  type: journal
+  venue: 'IOP Conference Series: Materials Science and Engineering'
+  volume: '53'
+  pages: 012048
+  doi: 10.1088/1757-899x/53/1/012048
+  short: IOP MSE
+  tags: []
+  earlier: true
+  selected: false
+  key: ferdaus2013novel
+  verified: crossref
+- title: Comparative data compression techniques and multi-compression results
+  authors:
+  - MR Hasan
+  - MI Ibrahimy
+  - SMA Motakabber
+  - Md Meftahul Ferdaus
+  - MNH Khan
+  year: 2013
+  url: https://doi.org/10.1088/1757-899x/53/1/012081
+  type: journal
+  venue: 'IOP Conference Series: Materials Science and Engineering'
+  volume: '53'
+  pages: 012081
+  doi: 10.1088/1757-899x/53/1/012081
+  short: IOP MSE
+  tags: []
+  earlier: true
+  selected: false
+  key: hasan2013comparative
+  verified: crossref
+- title: Development of a Web-based financial application System
+  authors:
+  - MR Hasan
+  - M. Ibn Ibrahimy
+  - SMA Motakabber
+  - Md Meftahul Ferdaus
+  - MNH Khan
+  - MG Mostafa
+  year: 2013
+  url: https://doi.org/10.1088/1757-899x/53/1/012080
+  type: journal
+  venue: 'IOP Conference Series: Materials Science and Engineering'
+  volume: '53'
+  pages: 012080
+  doi: 10.1088/1757-899x/53/1/012080
+  short: IOP MSE
+  tags: []
+  earlier: true
+  selected: false
+  key: hasan2013development
+  verified: crossref
+- title: Design field controller for level, flow, temperature and networking using YOKOGAWA DCS
+  authors:
+  - MM Rashid
+  - MMI Bhuiyan
+  - Imaliana Bt Muzni
+  - Mas Ernani Binti Mustafa
+  - Md Meftahul Ferdaus
+  year: 2013
+  url: https://doi.org/10.1088/1757-899x/53/1/012094
+  type: journal
+  venue: 'IOP Conference Series: Materials Science and Engineering'
+  volume: '53'
+  pages: 012094
+  doi: 10.1088/1757-899x/53/1/012094
+  short: IOP MSE
+  tags: []
+  earlier: true
+  selected: false
+  key: rashid2013design
+  verified: crossref

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}News{% endblock %}
+{% block canon %}news/{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap"><h1>News</h1></div>
+</section>
+<section>
+  <div class="wrap">
+    <ul class="news news-full">
+    {% for n in news %}
+      <li><span class="news-date">{{ n.date | date }}</span><span class="news-text">{{ n.text }}</span></li>
+    {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

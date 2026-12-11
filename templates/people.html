@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}People{% endblock %}
+{% block canon %}people/{% endblock %}
+{% block content %}
+{% set d = people.director %}
+<section class="page-head">
+  <div class="wrap"><h1>People</h1></div>
+</section>
+
+<section class="pi">
+  <div class="wrap pi-grid">
+    <div class="pi-photo">
+      <img src="{{ root }}assets/img/{{ d.photo }}" width="400" height="514" alt="Portrait of {{ d.name }}">
+    </div>
+    <div class="pi-text">
+      <h2>{{ d.name }}</h2>
+      <p class="pi-role">{{ d.role }}<br>{{ site.director_title }}<br>{{ site.department }}, {{ site.university }}</p>
+      <p class="pi-links">{% for l in d.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+      {% for para in d.bio %}<p>{{ para }}</p>{% endfor %}
+      <div class="cv-cols">
+        <div>
+          <h3 class="small-head">Appointments</h3>
+          <dl class="cv">{% for a in d.appointments %}<dt>{{ a.years }}</dt><dd>{{ a.text }}</dd>{% endfor %}</dl>
+        </div>
+        <div>
+          <h3 class="small-head">Education</h3>
+          <dl class="cv">{% for a in d.education %}<dt>{{ a.years }}</dt><dd>{{ a.text }}</dd>{% endfor %}</dl>
+        </div>
+      </div>
+      <h3 class="small-head">Service</h3>
+      <p>{{ d.service }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Students</h2>
+    {% if people.members %}
+    <h3 class="small-head">Current members</h3>
+    <ul class="people-list">
+    {% for m in people.members %}<li><span class="p-name">{{ m.name }}</span><span class="p-role">{{ m.role }}</span><span class="p-topic">{{ m.topic }}</span></li>{% endfor %}
+    </ul>
+    {% else %}
+    <p class="narrow">The MIND Lab takes its first students in 2027 (see <a href="{{ root }}join/">Join us</a>). Before the
+    lab opened, Dr. Ferdaus supervised and co-supervised students at GulfSCEI, Nanyang Technological University and
+    UNSW Canberra.</p>
+    {% endif %}
+    <h3 class="small-head">Ph.D. alumni</h3>
+    <ul class="people-list">
+    {% for m in people.alumni %}<li><span class="p-name">{{ m.name }}</span><span class="p-role">{{ m.role }}</span><span class="p-topic">{{ m.topic }}</span></li>{% endfor %}
+    </ul>
+    <h3 class="small-head">Students and visitors mentored by Dr. Ferdaus</h3>
+    <ul class="people-list">
+    {% for m in people.mentees %}<li><span class="p-name">{{ m.name }}</span><span class="p-role">{{ m.role }}</span><span class="p-topic">{{ m.topic }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Collaborators</h2>
+    <ul class="collab">
+    {% for c in people.collaborators %}<li><span class="p-name">{{ c.name }}</span> <span class="p-org">{{ c.org }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

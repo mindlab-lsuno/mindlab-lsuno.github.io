@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Build the MIND Lab website.
+
+    python3 build.py            # writes the site to _site/
+    python3 -m http.server -d _site 8000
+
+Content lives in _data/*.yml, page layout in templates/, styles and scripts in assets/.
+GitHub Actions runs this script on every push to main and publishes _site/ to GitHub Pages.
+"""
+import datetime as dt
+import html
+import re
+import shutil
+from pathlib import Path
+
+import yaml
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "_site"
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def load(name):
+    with open(ROOT / "_data" / f"{name}.yml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def fmt_date(value):
+    """'2026-03' -> 'Mar 2026', '2025' -> '2025'."""
+    s = str(value)
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})", s)
+    return f"{MONTHS[int(m.group(2)) - 1]} {m.group(1)}" if m else s
+
+
+def authors_html(names, director):
+    out = []
+    for n in names:
+        e = html.escape(n)
+        out.append(f'<span class="me">{e}</span>' if n == director else e)
+    if len(out) > 2:
+        s = ", ".join(out[:-1]) + ", and " + out[-1]
+    else:
+        s = " and ".join(out)
+    return Markup(s)
+
+
+def latex_escape(s):
+    s = html.unescape(s)
+    for a, b in (("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#")):
+        s = s.replace(a, b)
+    return s.replace("–", "--").replace("—", "---")
+
+
+def bibtex(p):
+    kind = p["type"]
+    entry = {"journal": "article", "preprint": "article", "conference": "inproceedings",
+             "report": "techreport", "thesis": "phdthesis" if p.get("thesis") == "phd" else "mastersthesis"}[kind]
+    fields = [("title", "{" + latex_escape(p["title"]) + "}"), ("author", " and ".join(latex_escape(a) for a in p["authors"]))]
+    venue = latex_escape(p["venue"])
+    if kind in ("journal", "preprint"):
+        fields.append(("journal", venue))
+    elif kind == "conference":
+        fields.append(("booktitle", venue))
+    elif kind == "thesis":
+        fields.append(("school", venue.split(", ", 1)[-1]))
+    else:
+        fields.append(("institution", venue))
+    for k in ("volume", "issue", "pages"):
+        if p.get(k):
+            fields.append(("number" if k == "issue" else k, latex_escape(str(p[k]))))
+    fields.append(("year", str(p["year"])))
+    if p.get("doi"):
+        fields.append(("doi", p["doi"]))
+    if p.get("arxiv"):
+        fields.append(("eprint", p["arxiv"]))
+        fields.append(("archivePrefix", "arXiv"))
+    body = ",\n".join(f"  {k} = {{{v}}}" for k, v in fields)
+    return f"@{entry}{{{p['key']},\n{body}\n}}"
+
+
+def venue_line(p):
+    parts = [f"<em>{html.escape(html.unescape(p['venue']))}</em>"]
+    vol = p.get("volume")
+    if vol:
+        v = f"vol. {vol}"
+        if p.get("issue"):
+            v += f", no. {p['issue']}"
+        parts.append(v)
+    if p.get("pages"):
+        pg = str(p["pages"])
+        parts.append(("pp. " if "–" in pg else "art. ") + pg)
+    parts.append(str(p["year"]))
+    return Markup(", ".join(parts))
+
+
+def main():
+    site = load("site")
+    pubs = load("publications")
+    news = load("news")
+    research = load("research")
+    people = load("people")
+    teaching = load("teaching")
+
+    by_key = {p["key"]: p for p in pubs}
+    for p in pubs:
+        for k in ("doi", "arxiv", "code", "short", "volume", "issue", "pages", "url"):
+            p.setdefault(k, "")
+        p.setdefault("tags", [])
+        p.setdefault("selected", False)
+        p.setdefault("earlier", False)
+        p["bibtex"] = bibtex(p)
+    for area in research:
+        area.setdefault("figure", None)
+        missing = [k for k in area["papers"] if k not in by_key]
+        if missing:
+            raise SystemExit(f"research.yml: unknown publication keys {missing}")
+        area["paper_list"] = [by_key[k] for k in area["papers"]]
+
+    years = sorted({p["year"] for p in pubs if not p.get("earlier")}, reverse=True)
+    main_pubs = [p for p in pubs if not p.get("earlier")]
+    earlier = [p for p in pubs if p.get("earlier")]
+    counts = {
+        "all": len(pubs),
+        "journal": sum(p["type"] == "journal" for p in pubs),
+        "conference": sum(p["type"] == "conference" for p in pubs),
+        "preprint": sum(p["type"] == "preprint" for p in pubs),
+    }
+
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=False,
+                      undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+    env.filters["date"] = fmt_date
+    env.filters["authors"] = lambda names: authors_html(names, site["director"])
+    env.filters["venue"] = venue_line
+    env.filters["e"] = lambda s: Markup(html.escape(html.unescape(str(s))))
+
+    built = dt.date.today()
+    common = dict(site=site, built=built, built_str=built.strftime("%-d %B %Y"), year=built.year)
+
+    pages = {
+        "index.html": ("index.html", dict(news=news[:6], research=research,
+                                          selected=[p for p in pubs if p.get("selected")])),
+        "research/index.html": ("research.html", dict(research=research)),
+        "people/index.html": ("people.html", dict(people=people)),
+        "publications/index.html": ("publications.html", dict(years=years, pubs=main_pubs, earlier=earlier,
+                                                               counts=counts)),
+        "teaching/index.html": ("teaching.html", dict(teaching=teaching)),
+        "news/index.html": ("news.html", dict(news=news)),
+        "join/index.html": ("join.html", dict()),
+        "404.html": ("404.html", dict()),
+    }
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    for out_path, (tpl, ctx) in pages.items():
+        depth = out_path.count("/")
+        root = site["baseurl"] if out_path == "404.html" else "../" * depth
+        page = out_path.split("/")[0].replace(".html", "") if depth else "home"
+        text = env.get_template(tpl).render(root=root, page=page, **common, **ctx)
+        text = text.replace("{root}", root)          # placeholder usable inside YAML text
+        dest = OUT / out_path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(text, encoding="utf-8")
+
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+    (OUT / ".nojekyll").write_text("")
+    base = site["url"].rstrip("/") + site["baseurl"]
+    urls = [base] + [base + p.split("index.html")[0] for p in pages if p.endswith("/index.html")]
+    sm = "\n".join(f"  <url><loc>{u}</loc><lastmod>{built.isoformat()}</lastmod></url>" for u in urls)
+    (OUT / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
+    print(f"Built {len(pages)} pages, {len(pubs)} publications -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()

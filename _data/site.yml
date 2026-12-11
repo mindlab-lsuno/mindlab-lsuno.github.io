@@ -1,0 +1,42 @@
+# Site-wide settings. Change baseurl if the repository is renamed or moved to a custom domain.
+name: MIND Lab
+full_name: Machine Intelligence & Neural Discovery Lab
+description: >-
+  The MIND Lab at LSU New Orleans develops machine learning for physical and engineered systems:
+  neural surrogates for flow and wave models, visual inspection of culverts and sewer pipes,
+  reliable AI, and compact models for embedded hardware.
+url: https://m-ferdaus.github.io
+baseurl: /mind-lab/
+
+university: LSU New Orleans
+university_url: https://www.lsuneworleans.edu/
+department: Department of Computer Science
+department_url: https://www.lsuneworleans.edu/academics/cos/computer-science
+graduate_admissions_url: https://www.lsuneworleans.edu/admissions/graduate
+
+director: Md Meftahul Ferdaus
+# Edit this line after 1 January 2027 to "Assistant Professor of Computer Science".
+director_title: Assistant Professor of Computer Science (from January 2027)
+email: mferdaus@lsuneworleans.edu
+
+address:
+  - MIND Lab, Department of Computer Science
+  - LSU New Orleans
+  - 2000 Lakeshore Drive
+  - New Orleans, LA 70148, USA
+
+nav:
+  - {title: Research, path: research/}
+  - {title: People, path: people/}
+  - {title: Publications, path: publications/}
+  - {title: Teaching, path: teaching/}
+  - {title: News, path: news/}
+  - {title: Join us, path: join/}
+
+topics:
+  sciml: Neural surrogates
+  vision: Infrastructure vision
+  trust: Reliable AI
+  adaptive: Efficient and adaptive learning
+  forecast: Forecasting and energy
+  control: Learning-based control

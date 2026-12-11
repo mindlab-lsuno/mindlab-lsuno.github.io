@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pub %}
+{% block title %}Research{% endblock %}
+{% block canon %}research/{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Research</h1>
+    <p class="lead narrow">We work in four connected areas. The first two start from engineering problems in the Gulf
+    region. The other two study whether a deployed model can be trusted and how to make it small enough for the
+    hardware it runs on.</p>
+    <ul class="toc">
+    {% for a in research %}<li><a href="#{{ a.id }}">{{ a.title }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% for a in research %}
+<section id="{{ a.id }}" class="area-full{% if loop.index is even %} band{% endif %}">
+  <div class="wrap">
+    <h2>{{ a.title }}</h2>
+    <div class="area-grid{% if not a.figure %} no-fig{% endif %}">
+      <div class="prose">
+        {% for para in a.body %}<p>{{ para }}</p>{% endfor %}
+        <h3 class="small-head">Open questions</h3>
+        <ul class="questions">
+        {% for q in a.questions %}<li>{{ q }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% if a.figure %}
+      <figure class="area-fig">
+        {% if a.figure.src == 'vorticity' %}
+        <picture>
+          <source srcset="{{ root }}assets/img/vorticity-sm.webp 600w, {{ root }}assets/img/vorticity.webp 1200w" sizes="(max-width: 860px) 100vw, 420px" type="image/webp">
+          <img src="{{ root }}assets/img/vorticity.jpg" width="1200" height="900" alt="{{ a.figure.alt }}" loading="lazy">
+        </picture>
+        {% else %}
+        <div class="tiles">
+          {% for name in ['hole', 'fracture', 'joint', 'crack'] %}
+          <picture>
+            <source srcset="{{ root }}assets/img/csdd-{{ name }}.webp" type="image/webp">
+            <img src="{{ root }}assets/img/csdd-{{ name }}.jpg" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with the predicted {{ name }} mask shaded." loading="lazy">
+          </picture>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <figcaption>{{ a.figure.caption }}</figcaption>
+      </figure>
+      {% endif %}
+    </div>
+    <h3 class="small-head">Representative papers</h3>
+    <ol class="pubs">
+    {% for p in a.paper_list %}{{ pub(p, root) }}{% endfor %}
+    </ol>
+  </div>
+</section>
+{% endfor %}
+
+<section class="band-plain">
+  <div class="wrap">
+    <h2>Funding and partners</h2>
+    <p class="narrow">Recent work by the lab's members was supported by the U.S. Army Corps of Engineers and the
+    U.S. Naval Research Laboratory through the Canizaro Livingston Gulf States Center for Environmental Informatics
+    (GulfSCEI) at LSU New Orleans. The Austrian Marshall Plan Foundation funded a research visit from Graz University
+    of Technology. Our closest research partners are the U.S. Army Engineer Research and Development Center in
+    Vicksburg, Mississippi, and the Center for Geospatial Sciences of the U.S. Naval Research Laboratory at Stennis
+    Space Center.</p>
+  </div>
+</section>
+{% endblock %}

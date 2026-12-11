@@ -1,0 +1,48 @@
+# Newest first. date: YYYY-MM or YYYY. text may contain HTML links.
+- date: 2026-12
+  text: >-
+    Md Meftahul Ferdaus joins the <a href="https://www.lsuneworleans.edu/academics/cos/computer-science">Department
+    of Computer Science at LSU New Orleans</a> as an Assistant Professor in January 2027 and opens the MIND Lab.
+    We are recruiting Ph.D., M.S. and undergraduate students (<a href="{root}join/">how to apply</a>).
+- date: 2026-12
+  text: >-
+    FORTRESS appears in <em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em> (vol. 56, no. 12).
+    It segments culvert and sewer defects with 2.9&nbsp;M parameters at 26 frames per second on a Jetson Orin Nano.
+    Joint work with Graz University of Technology and ERDC.
+    <a href="https://doi.org/10.1109/TSMC.2026.3732985">Paper</a>
+- date: 2026-10
+  text: >-
+    Our review of AI agents in drug discovery is published in <em>Computer Methods and Programs in Biomedicine</em>.
+    <a href="https://doi.org/10.1016/j.cmpb.2026.109539">Paper</a>
+- date: 2026-09
+  text: >-
+    Our survey of joint embedding predictive architectures for autonomous-vehicle safety and security is published
+    in <em>Advanced Engineering Informatics</em>. <a href="https://doi.org/10.1016/j.aei.2026.104598">Paper</a>
+- date: 2026-08
+  text: >-
+    ABHFA-Net, for few-shot classification of disaster imagery, is published in <em>SN Computer Science</em>.
+    <a href="https://doi.org/10.1007/s42979-026-05262-4">Paper</a>
+- date: 2026-05
+  text: >-
+    Enrique Hern&aacute;ndez Noguera releases SpectraNet, a spectral operator network with a U-Net hierarchy for
+    stable autoregressive PDE forecasting. <a href="https://arxiv.org/abs/2605.09096">arXiv</a>
+- date: 2026-03
+  text: >-
+    Our survey of few-shot learning in video and 3D object detection is published in <em>ACM Computing Surveys</em>.
+    <a href="https://doi.org/10.1145/3790093">Paper</a>
+- date: 2026-01
+  text: >-
+    Our review of ethical and robust large language models is published in <em>ACM Computing Surveys</em>.
+    <a href="https://doi.org/10.1145/3777382">Paper</a>
+- date: 2026-01
+  text: >-
+    Our review of foundation models for clean energy forecasting is published in <em>Renewable and Sustainable
+    Energy Reviews</em>. <a href="https://doi.org/10.1016/j.rser.2025.116452">Paper</a>
+- date: 2025-10
+  text: >-
+    Our imbalance-aware feature pyramid network for culvert and sewer defects appears in <em>IEEE Transactions on
+    Systems, Man, and Cybernetics: Systems</em>. DAU-Net, for the same task, appears in <em>IEEE Sensors Journal</em>.
+- date: 2025
+  text: >-
+    Rasha Alshawi completes the Ph.D. in Computer Science with the dissertation <em>Advanced Deep Learning
+    Techniques for Infrastructure Defect Detection and Segmentation</em>. Dr. Ferdaus served as major professor.

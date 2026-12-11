@@ -1,0 +1,22 @@
+intro: >-
+  Dr. Ferdaus teaches the two-course machine learning sequence in the Department of Computer Science at
+  LSU New Orleans. Both courses are open to senior undergraduates (4000 level) and graduate students (5000 level).
+courses:
+  - code: CSCI 4587/5587
+    title: Machine Learning I
+    terms: Fall 2025
+    text: >-
+      An introduction to machine learning that moves from linear models to convolutional and recurrent
+      networks. Students implement each model in PyTorch and write backpropagation by hand before relying
+      on automatic differentiation. Topics include statistical learning, neural networks, CNNs, RNNs and
+      LSTMs, sequence-to-sequence models, and applications in computer vision and natural language processing.
+    prereq: Data Structures and Linear Algebra
+  - code: CSCI 4588/5588
+    title: Machine Learning II
+    terms: Spring 2024
+    text: >-
+      A second course on machine learning for high-dimensional and structured data. It covers regression and
+      classification, support vector machines, and encoder-decoder and decoder-only transformers, with
+      programming projects on applications such as search, robotics, medical diagnosis and computer vision.
+      Students can earn extra credit for course projects that lead to a paper.
+    prereq: Data Structures or Algorithms

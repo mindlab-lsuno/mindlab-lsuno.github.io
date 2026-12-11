@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Join us{% endblock %}
+{% block canon %}join/{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Join the lab</h1>
+    <p class="lead narrow">I am looking for Ph.D. students, M.S. thesis students and undergraduate researchers to start
+    in 2027. Good preparation is solid programming in Python, linear algebra and probability, and some experience
+    training neural networks. A background in civil engineering, ocean science or physics is welcome alongside
+    computer science.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap join-grid">
+    <div class="prose">
+      <h2>Ph.D. applicants</h2>
+      <p>Doctoral students join through the <a href="{{ site.department_url }}">Engineering and Applied Science Ph.D.
+      program</a>, an interdisciplinary doctorate run jointly by the College of Sciences and the College of Engineering.
+      Applications go through the <a href="{{ site.graduate_admissions_url }}">Graduate School</a>. Name me as a
+      possible advisor in your statement of purpose and email me when you apply. Funding comes from research and
+      teaching assistantships, and we will discuss it before you accept any offer.</p>
+
+      <h2>M.S. students</h2>
+      <p>If you are in the M.S. in Computer Science at LSU New Orleans and want to write a thesis with the lab, first
+      take Machine Learning I (CSCI 4587/5587) or an equivalent course. Then email me with a short description of the
+      problem you would like to work on.</p>
+
+      <h2>Undergraduates</h2>
+      <p>Undergraduates at LSU New Orleans can join for a semester-long research project. Email me with your transcript and a sentence or two about a course or project you enjoyed.</p>
+
+      <h2>Visitors</h2>
+      <p>Visiting students and researchers are welcome for stays of three months or more. A recent visitor from Graz
+      University of Technology, funded by the Austrian Marshall Plan Foundation, is the first author of FORTRESS.</p>
+    </div>
+
+    <aside class="apply-box">
+      <h2>How to contact me</h2>
+      <p>Email <a href="mailto:{{ site.email }}?subject=MIND%20Lab%20application">{{ site.email }}</a> with the subject
+      line <em>MIND Lab application: your name</em> and attach:</p>
+      <ol>
+        <li>a CV,</li>
+        <li>transcripts (unofficial copies are fine),</li>
+        <li>a link to code you wrote, such as a GitHub repository, and</li>
+        <li>one paragraph about a paper from our <a href="{{ root }}publications/">publication list</a>, saying what
+        it does and one thing you would change.</li>
+      </ol>
+      <p>I read every message. I usually reply only to those that refer to the lab's work.</p>
+      <p class="addr">{% for line in site.address %}{{ line }}<br>{% endfor %}</p>
+      <p class="sig">Md Meftahul Ferdaus</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

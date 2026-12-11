@@ -1,0 +1,57 @@
+# MIND Lab website
+
+Source for the website of the Machine Intelligence & Neural Discovery Lab (MIND Lab),
+Department of Computer Science, LSU New Orleans.
+
+Live site: https://m-ferdaus.github.io/mind-lab/
+
+## Editing content
+
+All text lives in `_data/`. Edit a file, commit it to `main`, then run `./deploy.sh`. The
+script builds the site and pushes the result to the `gh-pages` branch, which GitHub Pages serves.
+
+| File | What it holds |
+| --- | --- |
+| `_data/news.yml` | News items, newest first. `date` is `YYYY-MM` or `YYYY`. The home page shows the first six. |
+| `_data/people.yml` | Director profile, current members, alumni, mentees and collaborators. Add new students under `members`. |
+| `_data/publications.yml` | One entry per paper. Set `selected: true` to show a paper on the home page. |
+| `_data/research.yml` | The four research areas. `papers` lists BibTeX keys from `publications.yml`. |
+| `_data/teaching.yml` | Courses. |
+| `_data/site.yml` | Lab name, address, navigation, topic labels, and the director's title line. |
+
+Adding a publication: copy an existing entry in `publications.yml` and fill in `title`, `authors`,
+`year`, `type` (`journal`, `conference`, `preprint`, `thesis` or `report`), `venue`, a short `short`
+badge such as `IEEE TSMC`, a unique `key`, and whichever of `doi`, `arxiv`, `url` and `code` apply.
+Take the title, venue and pages from the publisher or Crossref record, not from Google Scholar.
+BibTeX is generated from these fields.
+
+## Building locally
+
+```bash
+pip install -r requirements.txt
+python3 build.py                     # writes _site/
+python3 -m http.server -d _site 8000 # open http://localhost:8000
+```
+
+## Layout and images
+
+* `templates/` holds the Jinja2 page templates and `assets/css/main.css` the styles. Colours follow the
+  LSU New Orleans brand guide.
+* The vorticity field on the home and research pages is a real simulation of decaying two-dimensional
+  turbulence produced by `tools/ns_vorticity.py`.
+* The four CCTV frames on the research page are FORTRESS predictions on the Culvert-Sewer Defect Dataset,
+  from Thrainer et al., *IEEE Transactions on Systems, Man, and Cybernetics: Systems*, 2026.
+
+## Automatic deploys (optional)
+
+`tools/github-pages-workflow.yml` is a GitHub Actions workflow that rebuilds the site on every
+push, so edits made on github.com go live without running `deploy.sh`. To use it:
+
+1. Move it to `.github/workflows/pages.yml` and push. Pushing workflow files needs a token with the
+   `workflow` scope (`gh auth refresh -h github.com -s workflow`), or create the file in the GitHub web editor.
+2. In the repository settings under Pages, set the source to "GitHub Actions".
+
+## Moving the site
+
+If the repository is renamed, transferred to a lab organization, or given a custom domain, update
+`url` and `baseurl` in `_data/site.yml`.

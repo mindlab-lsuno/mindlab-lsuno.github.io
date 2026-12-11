@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pub %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div class="intro-text">
+      <p class="kicker">{{ site.department }}, {{ site.university }}</p>
+      <h1>{{ site.full_name }}</h1>
+      <p class="lead">The MIND Lab develops machine learning for physical and engineered systems. Current projects
+      learn surrogate models of river, coastal and ocean flow from simulations and field data. Others segment defects
+      in CCTV video of culverts and sewer pipes, or test when such models can be trusted outside their training data.</p>
+      <p>Many projects start from a problem posed by a partner agency, such as inspecting buried drainage
+      structures for the U.S. Army Corps of Engineers or forecasting ocean conditions with the U.S. Naval Research
+      Laboratory. The lab is directed by <a href="{{ root }}people/">{{ site.director }}</a>, {{ site.director_title }}.</p>
+      <p class="notice"><strong>Openings for 2027.</strong> We are looking for Ph.D. and M.S. students and
+      undergraduate researchers. <a href="{{ root }}join/">How to apply</a></p>
+    </div>
+    <figure class="intro-fig">
+      <picture>
+        <source srcset="{{ root }}assets/img/vorticity-sm.webp 600w, {{ root }}assets/img/vorticity.webp 1200w" sizes="(max-width: 860px) 100vw, 460px" type="image/webp">
+        <img src="{{ root }}assets/img/vorticity.jpg" width="1200" height="900" alt="Vorticity field of two-dimensional turbulence with purple and gold vortices of opposite sign.">
+      </picture>
+      <figcaption>Vorticity in decaying two-dimensional turbulence from a pseudo-spectral Navier&ndash;Stokes solver.
+      Forecasting fields like this is a standard test for neural PDE surrogates.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Research</h2><a class="more" href="{{ root }}research/">Research overview</a></div>
+    <div class="areas">
+    {% for a in research %}
+      <article class="area">
+        <h3><a href="{{ root }}research/#{{ a.id }}">{{ a.title }}</a></h3>
+        <p>{{ a.summary }}</p>
+        <p class="area-eg">Recent paper: <a href="{{ a.paper_list[0].url }}">{{ a.paper_list[0].title.split(':')[0] | e }}</a>
+          ({{ a.paper_list[0].short }} {{ a.paper_list[0].year }})</p>
+      </article>
+    {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two-col">
+    <div>
+      <div class="sec-head"><h2>News</h2><a class="more" href="{{ root }}news/">All news</a></div>
+      <ul class="news">
+      {% for n in news %}
+        <li><span class="news-date">{{ n.date | date }}</span><span class="news-text">{{ n.text }}</span></li>
+      {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head"><h2>Selected publications</h2><a class="more" href="{{ root }}publications/">All publications</a></div>
+      <ol class="pubs compact">
+      {% for p in selected %}{{ pub(p, root, full=false) }}{% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+{% endblock %}

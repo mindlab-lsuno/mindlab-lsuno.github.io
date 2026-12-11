@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pub %}
+{% block title %}Publications{% endblock %}
+{% block canon %}publications/{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Publications</h1>
+    <p class="narrow">{{ counts.journal }} journal articles, {{ counts.conference }} conference papers and {{ counts.preprint }} preprints,
+    newest first. Citation counts are on <a href="https://scholar.google.com/citations?user=1IOdoKAAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+  </div>
+</section>
+
+<section class="pub-section">
+  <div class="wrap">
+    <div class="filters" role="search" hidden>
+      <label class="search"><span class="vh">Search publications</span>
+        <input type="search" id="pub-q" placeholder="Search title, author or venue" autocomplete="off"></label>
+      <div class="chips" role="group" aria-label="Type">
+        <button type="button" class="chip" data-filter="type" data-value="" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="type" data-value="journal" aria-pressed="false">Journal</button>
+        <button type="button" class="chip" data-filter="type" data-value="conference" aria-pressed="false">Conference</button>
+        <button type="button" class="chip" data-filter="type" data-value="preprint" aria-pressed="false">Preprint</button>
+        <button type="button" class="chip" data-filter="selected" data-value="1" aria-pressed="false">Selected</button>
+      </div>
+      <div class="chips" role="group" aria-label="Topic">
+        <button type="button" class="chip" data-filter="tag" data-value="" aria-pressed="true">All topics</button>
+        {% for k, label in site.topics.items() %}
+        <button type="button" class="chip" data-filter="tag" data-value="{{ k }}" aria-pressed="false">{{ label }}</button>
+        {% endfor %}
+      </div>
+      <p class="pub-count" id="pub-count" aria-live="polite"></p>
+    </div>
+
+    {% for y in years %}
+    <div class="year-group" data-year="{{ y }}">
+      <h2 class="year">{{ y }}</h2>
+      <ol class="pubs">
+      {% for p in pubs if p.year == y %}{{ pub(p, root) }}{% endfor %}
+      </ol>
+    </div>
+    {% endfor %}
+
+    <details class="earlier">
+      <summary>Earlier work in mechatronics and electrical engineering, {{ earlier | map(attribute='year') | min }}&ndash;{{ earlier | map(attribute='year') | max }} ({{ earlier | length }} papers)</summary>
+      <ol class="pubs">
+      {% for p in earlier %}{{ pub(p, root) }}{% endfor %}
+      </ol>
+    </details>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/publications.js" defer></script>{% endblock %}
