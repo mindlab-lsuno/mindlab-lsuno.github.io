@@ -3,7 +3,7 @@
   <div class="pub-badge"{% if not p.short %} aria-hidden="true"{% endif %}>{{ p.short | e if p.short else '' }}</div>
   <div class="pub-body">
     <p class="pub-title">{% if p.url %}<a href="{{ p.url }}">{{ p.title | e }}</a>{% else %}{{ p.title | e }}{% endif %}</p>
-    <p class="pub-authors">{{ p.authors | authors }}</p>
+    <p class="pub-authors">{{ p.authors | authors if full else p.authors | authors_short }}</p>
     <p class="pub-venue">{{ p | venue }}{% if p.type == 'preprint' %} <span class="pub-flag">preprint</span>{% endif %}</p>
     {% if full %}
     <p class="pub-links">
