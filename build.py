@@ -121,6 +121,7 @@ def main():
     people = load("people")
     teaching = load("teaching")
     code = load("code")
+    projects = load("projects")
 
     by_key = {p["key"]: p for p in pubs}
     for p in pubs:
@@ -136,6 +137,23 @@ def main():
         if missing:
             raise SystemExit(f"research.yml: unknown publication keys {missing}")
         area["paper_list"] = [by_key[k] for k in area["papers"]]
+        area.setdefault("projects", [])
+        area.setdefault("resources", [])
+    areas = {a["id"]: a for a in research}
+    for pr in projects:
+        if pr["paper"] not in by_key:
+            raise SystemExit(f"projects.yml: unknown publication key {pr['paper']}")
+        if pr["area"] not in areas:
+            raise SystemExit(f"projects.yml: unknown research area {pr['area']}")
+        pr["pub"] = by_key[pr["paper"]]
+        pr["area_obj"] = areas[pr["area"]]
+        for k in ("featured", "figure", "figure_note", "data", "links"):
+            pr.setdefault(k, [] if k in ("figure", "data", "links") else None)
+    proj_ids = {pr["id"] for pr in projects}
+    for area in research:
+        for item in area["projects"]:
+            if item.get("project") and item["project"] not in proj_ids:
+                raise SystemExit(f"research.yml: unknown project {item['project']}")
     for item in code["software"] + code["datasets"]:
         missing = [k for k in item.get("papers", []) if k not in by_key]
         if missing:
@@ -150,6 +168,8 @@ def main():
         "journal": sum(p["type"] == "journal" for p in pubs),
         "conference": sum(p["type"] == "conference" for p in pubs),
         "preprint": sum(p["type"] == "preprint" for p in pubs),
+        "thesis": sum(p["type"] == "thesis" for p in pubs),
+        "report": sum(p["type"] == "report" for p in pubs),
     }
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=False,
@@ -172,9 +192,11 @@ def main():
                   asset_v=asset_v)
 
     pages = {
-        "index.html": ("index.html", dict(news=news[:6], research=research,
-                                          selected=[p for p in pubs if p.get("selected")][:site.get("home_selected", 4)])),
+        "index.html": ("index.html", dict(news=news[:4], research=research,
+                                          featured=[pr for pr in projects if pr["featured"]][:3],
+                                          selected=[p for p in pubs if p.get("selected")][:site.get("home_selected", 5)])),
         "research/index.html": ("research.html", dict(research=research)),
+        "projects/index.html": ("projects.html", dict(projects=projects)),
         "people/index.html": ("people.html", dict(people=people)),
         "publications/index.html": ("publications.html", dict(years=years, pubs=main_pubs, earlier=earlier,
                                                                counts=counts)),
@@ -184,6 +206,8 @@ def main():
         "join/index.html": ("join.html", dict()),
         "404.html": ("404.html", dict()),
     }
+    for pr in projects:
+        pages[f"projects/{pr['id']}/index.html"] = ("project.html", dict(pr=pr))
 
     if OUT.exists():
         shutil.rmtree(OUT)
