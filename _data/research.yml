@@ -77,14 +77,14 @@
       embedding predictive architectures examines them for autonomous vehicles.
     - >-
       On the methods side, the group has built few-shot classifiers that hold their accuracy under
-      adversarial and natural corruptions (ANROT-HELANet), explainable few-shot models for remote
-      sensing, and a runway-exit prediction model whose decisions air traffic controllers can inspect.
+      adversarial and natural corruptions (ANROT-HELANet) and explainable few-shot models for remote
+      sensing.
       Current work measures how well a model's confidence holds up under distribution shift and
       re-tests published evaluations of language models under controlled conditions.
   questions:
     - Does a model's confidence still mean anything after the data distribution shifts?
     - Which reported results for language models and agents hold up when the evaluation is repeated under controlled conditions?
-  papers: [ferdaus2026trustworthy, ferdaus2026joint, lee2026anrot, lee2024unlocking, boonlia2022improving, woo2022runway]
+  papers: [ferdaus2026trustworthy, ferdaus2026joint, lee2026anrot, lee2024unlocking, boonlia2022improving]
 
 - id: efficient
   tag: adaptive

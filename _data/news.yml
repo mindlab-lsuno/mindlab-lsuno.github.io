@@ -38,6 +38,11 @@
   text: >-
     Our review of foundation models for clean energy forecasting is published in <em>Renewable and Sustainable
     Energy Reviews</em>. <a href="https://doi.org/10.1016/j.rser.2025.116452">Paper</a>
+- date: 2026
+  text: >-
+    Johny Javier Lopez and David Pace complete their M.S. degrees in Computer Science with Dr. Ferdaus as major
+    professor. David Pace's thesis benchmarks zero-shot transfer of foundation time-series forecasters to datacenter
+    operational telemetry.
 - date: 2025-10
   text: >-
     Our imbalance-aware feature pyramid network for culvert and sewer defects appears in <em>IEEE Transactions on
@@ -45,4 +50,8 @@
 - date: 2025
   text: >-
     Rasha Alshawi completes the Ph.D. in Computer Science with the dissertation <em>Advanced Deep Learning
-    Techniques for Infrastructure Defect Detection and Segmentation</em>. Dr. Ferdaus served as major professor.
+    Techniques for Infrastructure Defect Detection and Segmentation</em>. Dr. Ferdaus and Dr. Mahdi Abdelguerfi served as co-major professors.
+- date: 2024
+  text: >-
+    Christina Thrainer joins GulfSCEI as a visiting scholar from Graz University of Technology, supported by the
+    Austrian Marshall Plan Foundation. The visit led to FORTRESS.

@@ -1084,21 +1084,6 @@
   selected: false
   key: ferdaus2022significance
   verified: crossref
-- title: A runway exit prediction model with visually explainable machine decisions
-  authors:
-  - Chuan Jie Woo
-  - Sim Kuan Goh
-  - Sameer Alam
-  year: 2022
-  url: https://dr.ntu.edu.sg/entities/publication/6d8b7e75-5285-44bf-af3a-22f8e6c8c4ab
-  type: report
-  venue: Report, Air Traffic Management Research Institute, Nanyang Technological University (DR-NTU repository)
-  tags:
-  - trust
-  earlier: false
-  selected: false
-  key: woo2022runway
-  verified: scholar
 - title: Improving Self-Supervised Learning for Out-Of-Distribution Task via Auxiliary Classifier
   authors:
   - Harshita Boonlia

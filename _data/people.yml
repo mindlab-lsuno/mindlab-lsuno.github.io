@@ -1,9 +1,10 @@
 director:
   name: Md Meftahul Ferdaus
-  photo: ferdaus.png
+  photo: ferdaus.jpg
   role: Lab Director
   links:
     - {label: Email, url: "mailto:mferdaus@lsuneworleans.edu"}
+    - {label: Personal website, url: "https://mferdaus.com"}
     - {label: Google Scholar, url: "https://scholar.google.com/citations?user=1IOdoKAAAAAJ&hl=en"}
     - {label: ORCID, url: "https://orcid.org/0000-0002-8833-2274"}
     - {label: GitHub, url: "https://github.com/m-ferdaus"}
@@ -28,8 +29,9 @@ director:
       Institute of Nanyang Technological University (2022&ndash;2023) and built explainable models for air traffic
       controllers. From 2020 to 2022 Dr. Ferdaus was a research scientist at the Institute for Infocomm Research (I2R),
       A*STAR, in Singapore, combining physics-based device modeling with machine learning to locate failures in
-      nanoscale transistors. The Ph.D. from the University of New South Wales, Canberra (2019)
-      developed evolving learning algorithms for the identification and control of unmanned aerial vehicles.
+      nanoscale transistors. Dr. Ferdaus received a Ph.D. from the University of New South Wales,
+      Canberra, in 2019 for work on evolving learning algorithms for the identification and control of unmanned
+      aerial vehicles.
   appointments:
     - {years: "2027&ndash;", text: "Assistant Professor, Department of Computer Science, LSU New Orleans"}
     - {years: "2023&ndash;2026", text: "Postdoctoral Research Scientist, GulfSCEI, Department of Computer Science, LSU New Orleans"}
