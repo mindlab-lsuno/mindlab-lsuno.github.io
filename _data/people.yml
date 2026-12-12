@@ -33,6 +33,12 @@ mentored:     # Ph.D. students Dr. Ferdaus mentored (not as supervisor) in resea
   - name: Gao Yu Lee
     role: Ph.D. graduate, Nanyang Technological University. Dr. Ferdaus was an external mentor
     topic: Explainable and robust few-shot learning for remote sensing (HELA-VFA, ANROT-HELANet).
+  - name: Tanmoy Dam
+    role: Ph.D. graduate. Now at the Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University
+    topic: Adversarial learning for class imbalance and online continual learning (CIKM 2021, ICIP 2022, ECML PKDD 2023).
+  - name: Md Rasel Sarkar
+    role: Ph.D. graduate. Now a part-time postdoctoral research associate at UNSW Canberra
+    topic: Time-series forecasting for wind power and electricity load (GATE, ASPEN-WIND).
 visitors:
   - name: Christina Thrainer
     role: Visiting scholar from Graz University of Technology, 2024
@@ -59,6 +65,4 @@ collaborators:
   - {name: Elias Ioup, org: "Center for Geospatial Sciences, U.S. Naval Research Laboratory"}
   - {name: "Steven Sloan, Kendall N. Niles, Ken Pathak and Anton Netchaev", org: "U.S. Army Engineer Research and Development Center"}
   - {name: Christian Guetl, org: "Institute of Interactive Systems and Data Science, Graz University of Technology"}
-  - {name: Tanmoy Dam, org: "Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University"}
   - {name: Sreenatha G. Anavatti, org: "School of Engineering and Technology, UNSW Canberra"}
-  - {name: Md Rasel Sarkar, org: "UNSW Canberra"}

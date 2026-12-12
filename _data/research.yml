@@ -146,7 +146,7 @@
       Forecasts drive decisions in energy markets, grid operation and coastal planning, but the data drift
       with seasons, weather and changes in the systems being measured. Dr. Ferdaus's work here began with
       learners that update online, such as a type-2 parsimonious learning machine for stock indices, and
-      now includes deep models for wind power and electricity load built with colleagues at UNSW Canberra.
+      now includes deep models for wind power and electricity load.
     - >-
       Pretrained time-series foundation models promise forecasts without task-specific training. Our review
       in Renewable and Sustainable Energy Reviews examines them for clean energy forecasting, and a 2026
