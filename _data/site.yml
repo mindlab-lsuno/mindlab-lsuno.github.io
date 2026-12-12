@@ -32,6 +32,7 @@ nav:
   - {title: Research, path: research/}
   - {title: People, path: people/}
   - {title: Publications, path: publications/}
+  - {title: Code and data, path: code/}
   - {title: Teaching, path: teaching/}
   - {title: News, path: news/}
   - {title: Join us, path: join/}

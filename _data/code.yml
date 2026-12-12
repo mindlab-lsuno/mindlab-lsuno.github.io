@@ -1,0 +1,26 @@
+# Code and data released with lab papers. "papers" are BibTeX keys from publications.yml.
+# Add an entry only when the repository or dataset page is public.
+software:
+  - name: KANICE
+    url: https://github.com/m-ferdaus/kanice
+    text: Kolmogorov&ndash;Arnold layers combined with interactive convolutional elements for image classification.
+    papers: [ferdaus2024kanice]
+  - name: X-Fuzz
+    url: https://github.com/m-ferdaus/X_Fuzz
+    text: An evolving, interpretable neuro-fuzzy learner that adds and prunes rules as a data stream arrives.
+    papers: [ferdaus2024x]
+  - name: WACEfNet
+    url: https://github.com/m-ferdaus/WACEfNet
+    text: A widened attention-enhanced atrous convolutional network for vision on embedded hardware with limited resources.
+    papers: [ferdaus2025widened]
+  - name: Online defect classifier (LREC)
+    url: https://github.com/m-ferdaus/LREC
+    text: Experiments on how the choice of activation function affects an online classifier for semiconductor defects.
+    papers: [ferdaus2022significance]
+
+datasets:
+  - name: Culvert-Sewer Defect Dataset (CSDD)
+    text: >-
+      Pixel-level annotations of defects (cracks, holes, roots, deformation, fractures, erosion, joints and loose
+      gaskets) in CCTV frames from culvert and sewer inspections.
+    papers: [alshawi2023dual, alshawi2025dau]

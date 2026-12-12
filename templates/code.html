@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Code and data{% endblock %}
+{% block canon %}code/{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Code and data</h1>
+    <p class="narrow">Public code released with our papers, and the datasets the lab has built. Each entry links to
+    the paper that describes it.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2 class="small-head">Software</h2>
+    <ul class="releases">
+    {% for s in code.software %}
+      <li>
+        <p class="r-name"><a href="{{ s.url }}">{{ s.name }}</a></p>
+        <p class="r-text">{{ s.text }}</p>
+        {% for p in s.paper_list %}<p class="r-paper">{{ p.title | e }}. <em>{{ p.short }}</em> {{ p.year }}.{% if p.url %} <a href="{{ p.url }}">Paper</a>{% endif %}</p>{% endfor %}
+      </li>
+    {% endfor %}
+    </ul>
+    <h2 class="small-head">Datasets</h2>
+    <ul class="releases">
+    {% for s in code.datasets %}
+      <li>
+        <p class="r-name">{% if s.url is defined %}<a href="{{ s.url }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</p>
+        <p class="r-text">{{ s.text }} For access, write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+        {% for p in s.paper_list %}<p class="r-paper">{{ p.title | e }}. <em>{{ p.short }}</em> {{ p.year }}.{% if p.url %} <a href="{{ p.url }}">Paper</a>{% endif %}</p>{% endfor %}
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
