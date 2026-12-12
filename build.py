@@ -7,6 +7,7 @@
 Content lives in _data/*.yml, page layout in templates/, styles and scripts in assets/.
 GitHub Actions runs this script on every push to main and publishes _site/ to GitHub Pages.
 """
+import hashlib
 import datetime as dt
 import html
 import re
@@ -164,7 +165,11 @@ def main():
     footer_order = ["Google Scholar", "ORCID", "LinkedIn", "ResearchGate", "GitHub", "Personal website", "Email"]
     links = people["director"]["links"]
     connect = sorted(links, key=lambda l: footer_order.index(l["label"]) if l["label"] in footer_order else len(footer_order))
-    common = dict(site=site, built=built, built_str=built.strftime("%-d %B %Y"), year=built.year, connect=connect)
+    # Short content hashes added to the CSS and JS links, so a page never mixes a new script with a cached old stylesheet.
+    asset_v = {k: hashlib.sha1((ROOT / p).read_bytes()).hexdigest()[:8]
+               for k, p in (("css", "assets/css/main.css"), ("js", "assets/js/site.js"))}
+    common = dict(site=site, built=built, built_str=built.strftime("%-d %B %Y"), year=built.year, connect=connect,
+                  asset_v=asset_v)
 
     pages = {
         "index.html": ("index.html", dict(news=news[:6], research=research,
