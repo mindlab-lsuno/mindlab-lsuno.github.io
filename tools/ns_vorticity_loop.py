@@ -6,7 +6,8 @@ with real FFTs. After the spin-up to t = 16 the field keeps evolving and each vi
 from the spectral state. The clip loops without a jump: its last second and a half cross-fades into
 the opening frames.
 
-Writes vorticity-loop.mp4 and the matching still (vorticity.jpg, vorticity.webp, vorticity-sm.webp),
+Writes vorticity-loop.mp4 (1152x864) and the matching still (vorticity.jpg, vorticity.webp, vorticity-md.webp,
+vorticity-sm.webp),
 which is the first frame of the loop and serves as the poster and the reduced-motion image.
 
     pip install numpy scipy pillow     # and ffmpeg with libx264 on the PATH
@@ -24,8 +25,8 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 N, T0, DT, NU4, SEED = 384, 16.0, 4e-3, 3e-8, 7
 FPS, SECONDS, FADE = 24, 12, 36          # loop length and cross-fade length in frames
 STEPS_PER_FRAME = 2
-M, H = 768, 576                          # rendered frame: one period wide, three quarters tall
-X0, Y0 = 280, 173                        # same window as the still image
+M, H = 1152, 864                         # rendered frame: one period wide, three quarters tall
+X0, Y0 = 420, 260                        # same window as the original still image
 W = 2                                    # FFT worker threads
 
 ky = np.fft.fftfreq(N, 1.0 / N)[:, None]
@@ -124,4 +125,5 @@ enc.wait()
 still.save(os.path.join(OUT, "vorticity.jpg"), quality=88, optimize=True, progressive=True)
 still.save(os.path.join(OUT, "vorticity.webp"), quality=84, method=6)
 still.resize((600, 450), Image.LANCZOS).save(os.path.join(OUT, "vorticity-sm.webp"), quality=84, method=6)
+still.resize((768, 576), Image.LANCZOS).save(os.path.join(OUT, "vorticity-md.webp"), quality=84, method=6)
 print("wrote", mp4, f"({os.path.getsize(mp4) // 1024} KB) and the poster images")
