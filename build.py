@@ -160,7 +160,11 @@ def main():
     env.filters["e"] = lambda s: Markup(html.escape(html.unescape(str(s))))
 
     built = dt.date.today()
-    common = dict(site=site, built=built, built_str=built.strftime("%-d %B %Y"), year=built.year)
+    # Footer "Connect with Us" icons come from the director's links in people.yml, in this order.
+    footer_order = ["Google Scholar", "ORCID", "LinkedIn", "ResearchGate", "GitHub", "Personal website", "Email"]
+    links = people["director"]["links"]
+    connect = sorted(links, key=lambda l: footer_order.index(l["label"]) if l["label"] in footer_order else len(footer_order))
+    common = dict(site=site, built=built, built_str=built.strftime("%-d %B %Y"), year=built.year, connect=connect)
 
     pages = {
         "index.html": ("index.html", dict(news=news[:6], research=research,
