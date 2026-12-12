@@ -170,6 +170,13 @@ figcaption { font-family: var(--sans); font-size: .86rem; line-height: 1.45; col
 .questions { margin: 0; padding-left: 1.1em; }
 .questions li { margin-bottom: .45em; }
 .area-fig { margin: 4px 0 0; }
+.media { position: relative; }
+.media video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; box-sizing: border-box;
+  border: 1px solid var(--rule); background: #fff; opacity: 0; transition: opacity .8s ease; }
+.media.playing video { opacity: 1; }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .tiles img { border: 1px solid var(--rule); }
 .area-full .pubs { max-width: 60rem; }
@@ -278,6 +285,8 @@ address { font-style: normal; line-height: 1.6; }
   .uni-bar { font-size: .76rem; }
 }
 @media print {
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .media video { display: none; }
   .uni-bar, .site-nav, .nav-toggle, .filters, .pub-links, .site-footer { display: none !important; }
   body { font-size: 11pt; }
 }
