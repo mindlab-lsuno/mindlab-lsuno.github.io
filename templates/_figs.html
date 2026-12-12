@@ -1,5 +1,5 @@
 {#- Figures shared by the home, research and project pages. -#}
-{% macro fig(src, root, alt='', lazy=true) -%}
+{% macro fig(src, root, alt='', lazy=true, tile_sizes='(max-width: 600px) 45vw, (max-width: 980px) 48vw, 245px') -%}
 {% if src == 'vorticity' -%}
 <div class="media" data-loop="{{ root }}assets/img/vorticity-loop.mp4">
   <picture>
@@ -11,8 +11,8 @@
 <div class="tiles">
   {% for name, what in [('hole', 'a hole'), ('fracture', 'a fracture'), ('joint', 'a pipe joint'), ('crack', 'a crack')] %}
   <picture>
-    <source srcset="{{ root }}assets/img/csdd-{{ name }}-240.webp 240w, {{ root }}assets/img/csdd-{{ name }}.webp 480w" sizes="(max-width: 600px) 50vw, 300px" type="image/webp">
-    <img src="{{ root }}assets/img/csdd-{{ name }}-240.jpg" srcset="{{ root }}assets/img/csdd-{{ name }}-240.jpg 240w, {{ root }}assets/img/csdd-{{ name }}.jpg 480w" sizes="(max-width: 600px) 50vw, 300px" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with {{ what }} shaded where FORTRESS predicts it."{% if lazy %} loading="lazy"{% endif %}>
+    <source srcset="{{ root }}assets/img/csdd-{{ name }}-240.webp 240w, {{ root }}assets/img/csdd-{{ name }}-360.webp 360w, {{ root }}assets/img/csdd-{{ name }}.webp 480w" sizes="{{ tile_sizes }}" type="image/webp">
+    <img src="{{ root }}assets/img/csdd-{{ name }}-240.jpg" srcset="{{ root }}assets/img/csdd-{{ name }}-240.jpg 240w, {{ root }}assets/img/csdd-{{ name }}-360.jpg 360w, {{ root }}assets/img/csdd-{{ name }}.jpg 480w" sizes="{{ tile_sizes }}" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with {{ what }} shaded where FORTRESS predicts it."{% if lazy %} loading="lazy"{% endif %}>
   </picture>
   {% endfor %}
 </div>
