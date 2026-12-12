@@ -1,3 +1,4 @@
+{% from "_icons.html" import icon %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -54,29 +55,26 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
-      <p class="f-name"><img class="f-mark" src="{{ root }}assets/img/mind-lab-mark-outline.svg" width="36" height="36" alt="">{{ site.full_name }}</p>
+    <div class="f-lab">
+      <a class="f-logo" href="{{ root }}"><img src="{{ root }}assets/img/mind-lab-logo-reverse.svg" width="428" height="96" alt="{{ site.name }}, {{ site.full_name }}"></a>
       <address>
       {% for line in site.address %}{{ line }}<br>{% endfor %}
       <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       </address>
     </div>
-    <div>
-      <p class="f-head">Lab</p>
-      <ul class="f-links">
-      {% for item in site.nav %}
-        <li><a href="{{ root }}{{ item.path }}">{{ item.title }}</a></li>
+    <div class="f-connect">
+      <p class="f-head">Connect with Us</p>
+      <ul class="f-icons">
+      {% for l in connect %}
+        <li><a href="{{ l.url }}" aria-label="{{ l.label }}" title="{{ l.label }}">{{ icon(l.label) }}</a></li>
       {% endfor %}
       </ul>
     </div>
     <div class="f-uni">
-      <a href="{{ site.university_url }}" class="uni-logo"><img src="{{ root }}assets/img/lsu-new-orleans.png" width="132" height="67" alt="LSU New Orleans"></a>
+      <a href="{{ site.university_url }}" class="uni-logo"><img src="{{ root }}assets/img/lsu-new-orleans-reverse.png" width="154" height="89" alt="LSU New Orleans"></a>
       <p><a href="{{ site.department_url }}">{{ site.department }}</a></p>
+      <p class="f-copy">&copy; {{ year }} MiND Lab. Last updated {{ built_str }}.</p>
     </div>
-  </div>
-  <div class="wrap f-bottom">
-    <span>&copy; {{ year }} MiND Lab, {{ site.university }}</span>
-    <span>Last updated {{ built_str }}</span>
   </div>
 </footer>
 <script src="{{ root }}assets/js/site.js" defer></script>
