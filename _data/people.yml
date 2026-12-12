@@ -26,12 +26,12 @@ director:
   cv_url: "https://mferdaus.com"
 # Students. Move people between lists as they join or graduate.
 members: []   # MiND Lab students from 2027 onward: {name, role, topic}
-mentored:     # students Dr. Ferdaus currently mentors or co-supervises outside the lab
+mentored:     # Ph.D. students Dr. Ferdaus mentored (not as supervisor) in research that led to joint publications
   - name: Austin B. Schmidt
-    role: Graduate research assistant, LSU New Orleans, since 2024
+    role: Ph.D. graduate. Mentored by Dr. Ferdaus at LSU New Orleans
     topic: Physics-regularized forecasting of ocean buoy measurements.
   - name: Gao Yu Lee
-    role: Ph.D. student, Nanyang Technological University (co-supervised)
+    role: Ph.D. graduate, Nanyang Technological University. Dr. Ferdaus was an external mentor
     topic: Explainable and robust few-shot learning for remote sensing (HELA-VFA, ANROT-HELANet).
 visitors:
   - name: Christina Thrainer
