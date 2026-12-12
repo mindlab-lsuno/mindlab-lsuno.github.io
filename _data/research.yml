@@ -25,10 +25,10 @@
     - Can an equation learned from noisy data come with a guarantee that it matches the true dynamics?
   figure:
     src: vorticity
-    alt: Vorticity field of two-dimensional turbulence, with purple and gold vortices of opposite sign.
+    alt: Vorticity field of two-dimensional turbulence, with violet and cyan vortices of opposite sign.
     caption: >-
       Vorticity in decaying two-dimensional turbulence, computed with a pseudo-spectral Navier&ndash;Stokes
-      solver at 384&times;384 resolution (purple and gold mark opposite rotation). Learning to forecast
+      solver at 384&times;384 resolution (violet and cyan mark opposite rotation). Learning to forecast
       fields like this is a standard test for neural PDE surrogates. The script is in the site repository.
   papers: [noguera2026bridging, holmberg2026learned, ferdaus2025comprehensive, schmidt2024physics, pokhrel2025multi, pan2021transfer]
 
