@@ -50,8 +50,13 @@ em { font-style: italic; }
 .skip:focus { left: 8px; top: 8px; }
 
 /* ---------- header: one dark gradient bar with the logo and the page links ---------- */
-.site-header { background: var(--grad) bottom / 100% 3px no-repeat border-box, var(--grad-deep) padding-box;
-  border-bottom: 3px solid transparent; }
+.site-header { background: var(--grad) bottom / 100% 3px no-repeat border-box, var(--grad-deep) 0% 50% / 200% 100% padding-box;
+  border-bottom: 3px solid transparent; position: relative; isolation: isolate; animation: hdr-shift 22s ease-in-out infinite alternate; }
+@keyframes hdr-shift { to { background-position: 50% 100%, 100% 50%; } }
+/* drifting node network drawn by site.js behind the logo and links */
+.hdr-fx { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none;
+  opacity: 0; transition: opacity 1.2s ease; }
+.hdr-fx.on { opacity: 1; }
 .site-header a:focus-visible, .nav-toggle:focus-visible { outline-color: var(--spark); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.75rem; }
 .wordmark { text-decoration: none; display: flex; align-items: center; gap: 8px; }
@@ -178,7 +183,10 @@ figcaption { font-family: var(--sans); font-size: .86rem; line-height: 1.45; col
 .media.playing video { opacity: 1; }
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .site-header { animation: none; }
+}
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .tiles img { border: 1px solid var(--rule); }
 .area-full .pubs { max-width: 60rem; }
@@ -324,7 +332,7 @@ address { font-style: normal; line-height: 1.6; }
 @media print {
   .reveal { opacity: 1 !important; transform: none !important; }
   .media video { display: none; }
-  .site-nav, .nav-toggle, .filters, .pub-links, .site-footer, .wm-mark { display: none !important; }
+  .site-nav, .nav-toggle, .filters, .pub-links, .site-footer, .wm-mark, .hdr-fx { display: none !important; }
   .site-header { background: none !important; border-bottom: 1px solid #999 !important; }
   .wm-name { color: #000 !important; }
   .wm-full { color: #333 !important; }
