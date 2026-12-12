@@ -15,7 +15,10 @@
     <h2 class="small-head" style="margin-top: 0">Principal investigator</h2>
     <div class="pi-grid">
       <div class="pi-photo">
-        <img src="{{ root }}assets/img/{{ d.photo }}" width="400" height="514" alt="Portrait of {{ d.name }}">
+        <picture>
+          <source srcset="{{ root }}assets/img/ferdaus-250.webp 250w, {{ root }}assets/img/ferdaus.webp 400w" sizes="250px" type="image/webp">
+          <img src="{{ root }}assets/img/{{ d.photo }}" width="400" height="514" alt="Portrait of {{ d.name }}">
+        </picture>
       </div>
       <div class="pi-text">
         <h2>{{ d.name }}</h2>

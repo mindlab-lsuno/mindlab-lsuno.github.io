@@ -11,8 +11,8 @@
 <div class="tiles">
   {% for name, what in [('hole', 'a hole'), ('fracture', 'a fracture'), ('joint', 'a pipe joint'), ('crack', 'a crack')] %}
   <picture>
-    <source srcset="{{ root }}assets/img/csdd-{{ name }}.webp" type="image/webp">
-    <img src="{{ root }}assets/img/csdd-{{ name }}.jpg" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with {{ what }} shaded where FORTRESS predicts it."{% if lazy %} loading="lazy"{% endif %}>
+    <source srcset="{{ root }}assets/img/csdd-{{ name }}-240.webp 240w, {{ root }}assets/img/csdd-{{ name }}.webp 480w" sizes="(max-width: 600px) 50vw, 300px" type="image/webp">
+    <img src="{{ root }}assets/img/csdd-{{ name }}-240.jpg" srcset="{{ root }}assets/img/csdd-{{ name }}-240.jpg 240w, {{ root }}assets/img/csdd-{{ name }}.jpg 480w" sizes="(max-width: 600px) 50vw, 300px" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with {{ what }} shaded where FORTRESS predicts it."{% if lazy %} loading="lazy"{% endif %}>
   </picture>
   {% endfor %}
 </div>
