@@ -50,14 +50,18 @@ em { font-style: italic; }
 .site-header { background: var(--purple); border-bottom: 3px solid var(--gold); }
 .site-header a:focus-visible, .nav-toggle:focus-visible { outline-color: var(--gold); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5.25rem; }
-.wordmark { text-decoration: none; display: flex; align-items: center; gap: 10px; color: #fff; }
-.wm-mark { display: block; flex: none; width: 3.9rem; height: 3.9rem; margin-left: -.75rem; }  /* glyph has inner padding */
-.wm-text { display: flex; flex-direction: column; line-height: 1.1; }
-.wm-top { display: flex; align-items: baseline; gap: 12px; }
-.wm-name { font-family: var(--serif); font-weight: 600; font-size: 1.85rem; color: #fff; letter-spacing: .01em; }
-.wm-uni { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; color: #fff; padding-left: 12px;
+.wordmark { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; line-height: 1.1; }
+.wm-name { font-family: var(--serif); font-weight: 600; font-size: 2rem; letter-spacing: .01em; white-space: nowrap; }
+/* The M occupies 36.2 of the SVG's 64 units. Match the surrounding capitals
+   and keep the text initial for print, forced colors and older browsers. */
+@media screen and (forced-colors: none) {
+  @supports (height: 1cap) {
+    .wm-initial { display: inline-block; width: 1.18cap; height: 1.06cap; vertical-align: 0;
+      overflow: hidden; color: transparent; background: url(../img/mind-lab-mark-reverse.svg) center / auto 168% no-repeat; }
+  }
+}
+.wm-uni { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; color: #fff; padding-left: 14px;
   border-left: 1px solid rgba(255, 255, 255, .45); letter-spacing: .01em; }
-.wm-full { font-family: var(--sans); font-size: .8rem; color: rgba(255, 255, 255, .78); margin-top: 5px; letter-spacing: .03em; }
 .site-nav ul { list-style: none; display: flex; align-items: center; gap: 1.4rem; margin: 0; padding: 0; }
 .site-nav a { font-family: var(--sans); font-size: .98rem; font-weight: 600; color: rgba(255, 255, 255, .9); text-decoration: none;
   padding: 6px 0; border-bottom: 2px solid transparent; }
@@ -319,8 +323,8 @@ table.data thead th { color: var(--muted); font-weight: 700; }
 .site-footer a { color: #fff; text-decoration-color: rgba(255, 255, 255, .35); }
 .site-footer a:hover { color: var(--gold); text-decoration-color: currentColor; }
 .site-footer a:focus-visible { outline-color: var(--gold); }
-.f-logo { display: inline-block; margin-bottom: 1rem; }
-.f-logo img { display: block; width: 15rem; height: auto; }
+.f-logo { display: inline-block; margin-bottom: 1rem; line-height: 1.1; text-decoration: none; }
+.wm-full { display: block; font-size: .84rem; line-height: 1.35; margin-top: .35rem; }
 address { font-style: normal; line-height: 1.6; }
 .f-connect { text-align: center; }
 .f-head { font-weight: 600; font-size: 1.15rem; color: #fff; margin: 0 0 .6rem; }
@@ -338,7 +342,6 @@ address { font-style: normal; line-height: 1.6; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1120px) {
-  .wm-uni { display: none; }
   .site-nav ul { gap: 1.05rem; }
   .areas, .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -354,7 +357,6 @@ address { font-style: normal; line-height: 1.6; }
   .site-nav li a { display: block; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .2); }
   .site-nav a[aria-current="page"] { border-bottom-color: var(--gold); }
   .site-nav a.nav-join { display: inline-block; margin: 12px 0 6px; }
-  .wm-uni { display: inline; }
   .recruit-box { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
@@ -371,26 +373,24 @@ address { font-style: normal; line-height: 1.6; }
   .f-uni { text-align: center; }
   .courses li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
+@media (min-width: 981px) and (max-width: 1120px), (max-width: 520px) {
+  .wordmark { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .wm-uni { border-left: 0; padding-left: 0; font-size: .875rem; }
+}
 @media (max-width: 520px) {
   .pub, .compact .pub { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .pub-badge { justify-self: start; padding: 2px 8px; }
   .pub-badge:empty { display: none; }
   .news li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .wm-top { flex-direction: column; align-items: flex-start; gap: 3px; }
-  .wm-name { font-size: 1.5rem; }
-  .wm-uni { border-left: 0; padding-left: 0; font-size: .82rem; color: rgba(255, 255, 255, .85); }
-  .wordmark { gap: 9px; }
-  .wm-mark { width: 50px; height: 50px; }
-  .wm-full { display: none; }
+  .wm-name { font-size: 1.625rem; }
   .header-row { min-height: 66px; }
   .btn { flex: 1 1 auto; text-align: center; }
 }
 @media print {
   .reveal { opacity: 1 !important; transform: none !important; }
   .media video, .show-ctl { display: none; }
-  .site-nav, .nav-toggle, .filters, .pub-links, .site-footer, .wm-mark { display: none !important; }
+  .site-nav, .nav-toggle, .filters, .pub-links, .site-footer { display: none !important; }
   .site-header { background: none !important; border-bottom: 1px solid #999 !important; }
   .wm-name, .wm-uni { color: #000 !important; }
-  .wm-full { color: #333 !important; }
   body { font-size: 11pt; }
 }

@@ -1,4 +1,7 @@
 {% from "_icons.html" import icon %}
+{% macro lab_name() -%}
+  <span class="wm-name"><span class="wm-initial">{{ site.name[0] }}</span>{{ site.name[1:] }}</span>
+{%- endmacro %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -25,12 +28,9 @@
 
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="wordmark" href="{{ root }}">
-      <img class="wm-mark" src="{{ root }}assets/img/mind-lab-mark-reverse.svg" width="62" height="62" alt="">
-      <span class="wm-text">
-        <span class="wm-top"><span class="wm-name">MiND Lab</span><span class="wm-uni">{{ site.university }}</span></span>
-        <span class="wm-full">{{ site.full_name }}</span>
-      </span>
+    <a class="wordmark" href="{{ root }}" aria-label="{{ site.name }}, {{ site.university }}">
+      {{ lab_name() }}
+      <span class="wm-uni">{{ site.university }}</span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
@@ -50,7 +50,10 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="f-lab">
-      <a class="f-logo" href="{{ root }}"><img src="{{ root }}assets/img/mind-lab-logo-reverse.svg" width="428" height="96" alt="{{ site.name }}, {{ site.full_name }}"></a>
+      <a class="f-logo" href="{{ root }}" aria-label="{{ site.name }}, {{ site.full_name }}">
+        {{ lab_name() }}
+        <span class="wm-full">{{ site.full_name }}</span>
+      </a>
       <address>
       {% for line in site.address %}{{ line }}<br>{% endfor %}
       <a href="mailto:{{ site.email }}">{{ site.email }}</a>
