@@ -1,6 +1,6 @@
-# MIND Lab website
+# MiND Lab website
 
-Source for the website of the Machine Intelligence & Neural Discovery Lab (MIND Lab),
+Source for the website of the Machine Intelligence & Neural Discovery Lab (MiND Lab),
 Department of Computer Science, LSU New Orleans.
 
 Live site: https://mindlab-lsuno.github.io/
