@@ -38,10 +38,6 @@
     <p class="narrow">The MiND Lab opens in January 2027 and takes its first students in Fall 2027. New members will be
     listed here as they join. See <a href="{{ root }}join/">Join us</a> to apply.</p>
     {% endif %}
-    {% if people.mentored %}
-    <h3 class="small-head">Students currently mentored by Dr. Ferdaus</h3>
-    {{ plist(people.mentored) }}
-    {% endif %}
 
     <h2 style="margin-top: 2.2rem">Visiting researchers</h2>
     {{ plist(people.visitors) }}
@@ -49,6 +45,13 @@
     <h2 style="margin-top: 2.2rem">Previously supervised students</h2>
     <p class="narrow">Students Dr. Ferdaus supervised or co-supervised before the lab opened.</p>
     {{ plist(people.previous) }}
+
+    {% if people.mentored %}
+    <h2 style="margin-top: 2.2rem">Mentored students</h2>
+    <p class="narrow">Ph.D. students for whom Dr. Ferdaus was a mentor, not a supervisor, helping with research
+    projects that led to joint publications.</p>
+    {{ plist(people.mentored) }}
+    {% endif %}
   </div>
 </section>
 
