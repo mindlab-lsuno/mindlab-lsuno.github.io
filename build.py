@@ -113,6 +113,43 @@ def venue_line(p):
     return Markup(", ".join(parts))
 
 
+def structured_data(site, people, built):
+    """JSON-LD for search engines: the lab (home page) and the director (People page)."""
+    import json
+    base = site["url"].rstrip("/") + site["baseurl"]
+    d = people["director"]
+    same_as = [l["url"] for l in d.get("links", []) if l["url"].startswith("http")]
+    dept = {"@type": "EducationalOrganization", "name": f'{site["department"]}, {site["university"]}',
+            "url": site["department_url"],
+            "parentOrganization": {"@type": "CollegeOrUniversity", "name": site["university"],
+                                   "url": site["university_url"]}}
+    person = {"@type": "Person", "@id": base + "people/#director", "name": d["name"],
+              "jobTitle": [d.get("role", "Lab Director"), html.unescape(site["director_title"])],
+              "url": base + "people/", "image": base + "assets/img/" + d["photo"],
+              "email": "mailto:" + site["email"], "affiliation": dept, "worksFor": {"@id": base + "#lab"},
+              "sameAs": same_as}
+    street, city_line = site["address"][2], site["address"][3]            # "2000 Lakeshore Drive", "New Orleans, LA 70148, USA"
+    city, rest = city_line.split(",", 1)
+    region, postcode = rest.strip().split(",")[0].split()
+    lab = {"@type": "ResearchOrganization", "@id": base + "#lab", "name": site["name"],
+           "alternateName": [html.unescape(site["full_name"]), f'{site["name"]}, {site["university"]}'],
+           "url": base, "logo": base + "assets/img/mind-lab-mark-512.png", "image": base + "assets/img/og-image.jpg",
+           "description": " ".join(site["description"].split()), "email": site["email"],
+           "address": {"@type": "PostalAddress", "streetAddress": street, "addressLocality": city.strip(),
+                       "addressRegion": region, "postalCode": postcode, "addressCountry": "US"},
+           "parentOrganization": dept, "employee": {"@id": person["@id"]},
+           "sameAs": ["https://github.com/mindlab-lsuno"]}
+    website = {"@type": "WebSite", "@id": base + "#website", "name": site["name"],
+               "alternateName": html.unescape(site["full_name"]), "url": base, "publisher": {"@id": base + "#lab"}}
+    profile = {"@type": "ProfilePage", "url": base + "people/", "dateModified": built.isoformat(),
+               "mainEntity": person, "isPartOf": {"@id": base + "#website"}}
+    dump = lambda graph: json.dumps({"@context": "https://schema.org", "@graph": graph},
+                                    ensure_ascii=False, indent=1).replace("</", "<\\/")
+    return {"home": dump([lab, website, dict(person, **{"@id": person["@id"]})]),
+            "people": dump([profile, {"@type": "ResearchOrganization", "@id": base + "#lab", "name": site["name"],
+                                      "url": base}])}
+
+
 def main():
     site = load("site")
     pubs = load("publications")
@@ -191,6 +228,7 @@ def main():
     common = dict(site=site, built=built, built_str=built.strftime("%-d %B %Y"), year=built.year, connect=connect,
                   asset_v=asset_v)
 
+    ld = structured_data(site, people, built)
     pages = {
         "index.html": ("index.html", dict(news=news[:4], research=research,
                                           featured=[pr for pr in projects if pr["featured"]][:3],
@@ -208,6 +246,9 @@ def main():
     }
     for pr in projects:
         pages[f"projects/{pr['id']}/index.html"] = ("project.html", dict(pr=pr))
+
+    pages["index.html"][1]["jsonld"] = ld["home"]
+    pages["people/index.html"][1]["jsonld"] = ld["people"]
 
     if OUT.exists():
         shutil.rmtree(OUT)
