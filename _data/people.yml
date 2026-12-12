@@ -76,9 +76,6 @@ mentees:
   - name: Gao Yu Lee
     role: Ph.D. student, Nanyang Technological University (co-supervised)
     topic: Explainable and robust few-shot learning for remote sensing (HELA-VFA, ANROT-HELANet).
-  - name: Md Rasel Sarkar
-    role: Ph.D. student, UNSW Canberra (co-supervised)
-    topic: Wind power and load forecasting (ASPEN-WIND, GATE).
 
 collaborators:
   - {name: Mahdi Abdelguerfi, org: "Canizaro Livingston Gulf States Center for Environmental Informatics, LSU New Orleans"}
@@ -87,3 +84,4 @@ collaborators:
   - {name: Christian Guetl, org: "Institute of Interactive Systems and Data Science, Graz University of Technology"}
   - {name: Tanmoy Dam, org: "Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University"}
   - {name: Sreenatha G. Anavatti, org: "School of Engineering and Technology, UNSW Canberra"}
+  - {name: Md Rasel Sarkar, org: "UNSW Canberra"}
