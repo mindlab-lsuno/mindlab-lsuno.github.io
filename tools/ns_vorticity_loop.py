@@ -1,6 +1,6 @@
 """Looping vorticity animation for the research page.
 
-Same solver and colour map as tools/ns_vorticity.py (decaying two-dimensional turbulence on a periodic
+Same solver as tools/ns_vorticity.py, with the site's violet-white-cyan map (decaying two-dimensional turbulence on a periodic
 2*pi box, pseudo-spectral with 2/3 dealiasing, RK4 with an integrating factor for hyperviscosity), run
 with real FFTs. After the spin-up to t = 16 the field keeps evolving and each video frame is rendered
 from the spectral state. The clip loops without a jump: its last second and a half cross-fades into
@@ -71,7 +71,7 @@ h = N // 2
 qy = np.fft.fftfreq(M, 1.0 / M)[:, None]
 qx = np.fft.rfftfreq(M, 1.0 / M)[None, :]
 lowpass = np.exp(-(np.sqrt(qx**2 + qy**2) / 70.0) ** 2)
-neg, mid, pos = np.array([0x46, 0x1D, 0x7C]) / 255, np.ones(3), np.array([0xB8, 0x8A, 0x00]) / 255
+neg, mid, pos = np.array([0x6D, 0x28, 0xD9]) / 255, np.ones(3), np.array([0x08, 0x91, 0xB2]) / 255  # violet / cyan
 scale = None
 
 
