@@ -1,5 +1,6 @@
-# Code and data released with lab papers. "papers" are BibTeX keys from publications.yml.
-# Add an entry only when the repository or dataset page is public.
+# Code released with lab papers, and public datasets used in lab papers.
+# "papers" are BibTeX keys from publications.yml. Add an entry only when the repository or dataset page is public.
+# For a dataset made by another group, give its original paper under "source"; "papers" then lists our work that uses it.
 software:
   - name: KANICE
     url: https://github.com/m-ferdaus/kanice
@@ -19,8 +20,15 @@ software:
     papers: [ferdaus2022significance]
 
 datasets:
-  - name: Culvert-Sewer Defect Dataset (CSDD)
+  - name: "S2DS: Structural Defects Dataset"
+    url: https://github.com/ben-z-original/s2ds
     text: >-
-      Pixel-level annotations of defects (cracks, holes, roots, deformation, fractures, erosion, joints and loose
-      gaskets) in CCTV frames from culvert and sewer inspections.
-    papers: [alshawi2023dual, alshawi2025dau]
+      743 images of concrete surfaces with pixel-level labels for cracks, spalling, corrosion, efflorescence,
+      vegetation and control points. Created by Christian Benz and Volker Rodehorst at Bauhaus-Universit&auml;t Weimar
+      and freely available.
+    source:
+      title: Image-Based Detection of Structural Defects Using Hierarchical Multi-scale Attention
+      venue: DAGM GCPR
+      year: 2022
+      url: https://doi.org/10.1007/978-3-031-16788-1_21
+    papers: [noguera2026deltaseg]
