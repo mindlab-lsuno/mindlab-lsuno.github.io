@@ -42,9 +42,10 @@
       <figure class="area-fig"{% if not loop.first %} style="margin-top: 2rem"{% endif %}>
         {{ fig(f, root) }}
         {% if f == 'csdd' %}<figcaption>FORTRESS predictions on CSDD images: a hole, a fracture, a pipe joint and a crack. The shaded region is the predicted mask.</figcaption>
-        {% elif f == 'chart_fortress' %}<figcaption>Accuracy against model size for the 17 models in Table I of the paper (CSDD). Point to a marker for its numbers.</figcaption>{{ chart_table(f) }}
+        {% elif f == 'chart_fortress' %}<figcaption>Accuracy against model size for the 17 models in Table I of the paper (CSDD). Point to a marker for its numbers.</figcaption>
         {% elif f == 'vorticity' %}<figcaption>{{ pr.figure_note }}</figcaption>{% endif %}
       </figure>
+      {% if f == 'chart_fortress' %}{{ chart_table(f) }}{% endif %}
       {% endfor %}
     </div>
     {% endif %}

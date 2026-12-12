@@ -35,11 +35,13 @@
         </ul>
       </div>
       {% if a.figure %}
-      <figure class="area-fig">
-        {{ fig(a.figure.src, root, alt=a.figure.alt if a.figure.alt is defined else '') }}
-        <figcaption>{{ a.figure.caption }}</figcaption>
+      <div class="fig-col">
+        <figure class="area-fig">
+          {{ fig(a.figure.src, root, alt=a.figure.alt if a.figure.alt is defined else '') }}
+          <figcaption>{{ a.figure.caption }}</figcaption>
+        </figure>
         {{ chart_table(a.figure.src) }}
-      </figure>
+      </div>
       {% endif %}
     </div>
     <h3 class="small-head">Representative publications</h3>

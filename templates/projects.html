@@ -15,7 +15,7 @@
     {% for pr in projects %}
       <li class="proj">
         <p class="proj-area">{{ pr.area_obj.title }}</p>
-        <h3><a href="{{ root }}projects/{{ pr.id }}/">{{ pr.name }}</a></h3>
+        <h2><a href="{{ root }}projects/{{ pr.id }}/">{{ pr.name }}</a></h2>
         <p>{{ pr.card }}</p>
         <p class="proj-key">{{ pr.key }}</p>
         <p class="proj-status">{{ pr.status }}</p>
