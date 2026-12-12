@@ -19,7 +19,7 @@
   });
 })();
 
-// Motion: a looping flow video on the research page and a gentle fade-in as content scrolls into view.
+// Motion: a looping flow video wherever the flow figure appears and a gentle fade-in as content scrolls into view.
 // Both are skipped when the visitor asks for reduced motion, and nothing is hidden without JavaScript.
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,14 +28,13 @@
 
   // looping video over the still image; plays only while on screen
   if (!saveData) {
-    document.querySelectorAll('figure[data-loop]').forEach(function (fig) {
-      var media = fig.querySelector('.media');
-      var img = media && media.querySelector('img');
+    document.querySelectorAll('.media[data-loop]').forEach(function (media) {
+      var img = media.querySelector('img');
       if (!img) return;
       var v = document.createElement('video');
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-      v.src = fig.getAttribute('data-loop');
+      v.src = media.getAttribute('data-loop');
       v.addEventListener('playing', function () { media.classList.add('playing'); });
       media.appendChild(v);
       new IntersectionObserver(function (entries) {
@@ -77,103 +76,55 @@
   items.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
 })();
 
-/* Header background: a faint network of slowly drifting nodes, with an occasional cyan signal running along a link.
-   It echoes the nodes of the logo. Pauses when the header is off screen or the tab is hidden; reduced motion gets a still frame. */
+// Research showcase on the home page: previous and next buttons, dots and a counter over a scroll-snap strip.
+// Without JavaScript the slides still scroll sideways.
 (function () {
-  var header = document.querySelector('.site-header');
-  if (!header || !window.requestAnimationFrame) return;
-  var cv = document.createElement('canvas');
-  var ctx = cv.getContext && cv.getContext('2d');
-  if (!ctx) return;
-  cv.className = 'hdr-fx';
-  cv.style.cssText = 'position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;pointer-events:none';
-  header.style.position = 'relative'; header.style.isolation = 'isolate';
-  cv.setAttribute('aria-hidden', 'true');
-  header.insertBefore(cv, header.firstChild);
-
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = 0, H = 0, LINK = 115, nodes = [], pulses = [];
-  var running = false, onScreen = true, raf = 0, last = 0, lastDraw = 0, nextPulse = 0;
-
-  function rand(a, b) { return a + Math.random() * (b - a); }
-  function node() {
-    var cyan = Math.random() < 0.25;
-    return { x: rand(0, W), y: rand(0, H), vx: rand(-8, 8), vy: rand(-4, 4), r: cyan ? rand(1.6, 2.3) : rand(1, 1.8), cyan: cyan };
+  var box = document.querySelector('.showcase');
+  if (!box) return;
+  var strip = box.querySelector('.slides');
+  var slides = Array.prototype.slice.call(strip.querySelectorAll('.slide'));
+  if (slides.length < 2) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 0, timer = 0;
+  function btn(text, label) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = text; b.setAttribute('aria-label', label);
+    return b;
   }
-  function resize() {
-    W = header.clientWidth; H = header.clientHeight;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var target = Math.max(10, Math.min(100, Math.round(W * H / 3800)));
-    while (nodes.length < target) nodes.push(node());
-    nodes.length = target;
-    nodes.forEach(function (n) { if (n.x > W) n.x = rand(0, W); if (n.y > H) n.y = rand(0, H); });
-    if (!running) draw();
+  var ctl = document.createElement('div'); ctl.className = 'show-ctl';
+  var prev = btn('‹', 'Previous slide'), next = btn('›', 'Next slide');
+  var dots = document.createElement('div'); dots.className = 'dots';
+  var count = document.createElement('span'); count.className = 'show-count'; count.setAttribute('aria-live', 'polite');
+  slides.forEach(function (s, i) {
+    var d = btn('', 'Show slide ' + (i + 1) + ' of ' + slides.length);
+    d.addEventListener('click', function () { go(i); });
+    dots.appendChild(d);
+  });
+  ctl.appendChild(prev); ctl.appendChild(dots); ctl.appendChild(next); ctl.appendChild(count);
+  box.appendChild(ctl);
+  function step() { return slides[1].offsetLeft - slides[0].offsetLeft; }
+  function set(i) {
+    cur = i;
+    Array.prototype.forEach.call(dots.children, function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    count.textContent = (i + 1) + ' / ' + slides.length;
   }
-  function move(dt) {
-    nodes.forEach(function (n) {
-      n.x += n.vx * dt; n.y += n.vy * dt;
-      if (n.x < -30) n.x = W + 30; else if (n.x > W + 30) n.x = -30;
-      if (n.y < -20) n.y = H + 20; else if (n.y > H + 20) n.y = -20;
-    });
-    pulses = pulses.filter(function (p) { p.t += dt / p.dur; return p.t < 1; });
+  function go(i) {
+    i = (i + slides.length) % slides.length;
+    strip.scrollTo({ left: i * step(), behavior: reduce ? 'auto' : 'smooth' });
+    set(i);
   }
-  function firePulse() {
-    var a = nodes[Math.floor(Math.random() * nodes.length)], best = null, bd = LINK;
-    nodes.forEach(function (b) {
-      var d = Math.hypot(b.x - a.x, b.y - a.y);
-      if (b !== a && d < bd && d > 25 && Math.random() < 0.6) { best = b; bd = d; }
-    });
-    if (best && pulses.length < 6) pulses.push({ a: a, b: best, t: 0, dur: bd / 70 });
-  }
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineWidth = 1;
-    for (var i = 0; i < nodes.length; i++) {
-      for (var k = i + 1; k < nodes.length; k++) {
-        var p = nodes[i], q = nodes[k], dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
-        if (d2 < LINK * LINK) {
-          ctx.strokeStyle = 'rgba(165, 180, 252, ' + ((1 - Math.sqrt(d2) / LINK) * 0.2).toFixed(3) + ')';
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-        }
-      }
-    }
-    pulses.forEach(function (s) {
-      var x = s.a.x + (s.b.x - s.a.x) * s.t, y = s.a.y + (s.b.y - s.a.y) * s.t, f = Math.sin(Math.PI * s.t);
-      ctx.fillStyle = 'rgba(34, 211, 238, ' + (0.18 * f).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(x, y, 6, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = 'rgba(165, 243, 252, ' + (0.9 * f).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(x, y, 1.9, 0, 6.2832); ctx.fill();
-    });
-    nodes.forEach(function (n) {
-      ctx.fillStyle = n.cyan ? 'rgba(34, 211, 238, 0.7)' : 'rgba(224, 231, 255, 0.5)';
-      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.2832); ctx.fill();
-    });
-  }
-  function frame(ts) {
-    if (!running) return;
-    raf = requestAnimationFrame(frame);
-    if (ts - lastDraw < 32) return;                     // about 30 frames a second is plenty for slow drift
-    var dt = Math.min(0.1, (ts - last) / 1000);
-    last = lastDraw = ts;
-    if (ts > nextPulse) { firePulse(); nextPulse = ts + rand(700, 1600); }
-    move(dt); draw();
-  }
-  function start() {
-    if (running || still || !onScreen || document.hidden) return;
-    running = true; last = lastDraw = performance.now(); raf = requestAnimationFrame(frame);
-  }
-  function stop() { running = false; cancelAnimationFrame(raf); }
-
-  resize();
-  cv.classList.add('on');
-  if (window.ResizeObserver) new ResizeObserver(resize).observe(header);
-  else window.addEventListener('resize', resize);
-  if (still) return;
-  if (window.IntersectionObserver) {
-    new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; onScreen ? start() : stop(); }).observe(header);
-  }
-  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-  start();
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  strip.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var i = Math.round(strip.scrollLeft / step());
+      if (i !== cur && i >= 0 && i < slides.length) set(i);
+    }, 80);
+  });
+  strip.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  set(0);
 })();
