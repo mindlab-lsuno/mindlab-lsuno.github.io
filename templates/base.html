@@ -23,16 +23,10 @@
 <body class="page-{{ page }}">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="uni-bar">
-  <div class="wrap">
-    <a href="{{ site.university_url }}">{{ site.university }}</a><span class="sep" aria-hidden="true">/</span><a href="{{ site.department_url }}">{{ site.department }}</a>
-  </div>
-</div>
-
 <header class="site-header">
   <div class="wrap header-row">
     <a class="wordmark" href="{{ root }}">
-      <img class="wm-mark" src="{{ root }}assets/img/mind-lab-mark-outline.svg" width="52" height="52" alt="">
+      <img class="wm-mark" src="{{ root }}assets/img/mind-lab-mark-reverse.svg" width="52" height="52" alt="">
       <span class="wm-text">
         <span class="wm-name">MiND Lab</span>
         <span class="wm-full">{{ site.full_name }}</span>
@@ -72,7 +66,7 @@
     </div>
     <div class="f-uni">
       <a href="{{ site.university_url }}" class="uni-logo"><img src="{{ root }}assets/img/lsu-new-orleans-reverse.png" width="154" height="89" alt="LSU New Orleans"></a>
-      <p><a href="{{ site.department_url }}">{{ site.department }}</a></p>
+      <p class="f-crumb"><a href="{{ site.university_url }}">{{ site.university }}</a><span class="sep" aria-hidden="true">/</span><a href="{{ site.department_url }}">{{ site.department }}</a></p>
       <p class="f-copy">&copy; {{ year }} MiND Lab. Last updated {{ built_str }}.</p>
     </div>
   </div>
