@@ -16,6 +16,7 @@
   --grad: linear-gradient(90deg, #7c3aed 0%, #4f46e5 50%, #0891b2 100%);
   --grad-ui: linear-gradient(90deg, #6d28d9 0%, #4338ca 50%, #0e7490 100%);
   --grad-deep: linear-gradient(90deg, #2e1065 0%, #312e81 50%, #164e63 100%);
+  --grad-light: linear-gradient(90deg, #a78bfa 0%, #818cf8 50%, #22d3ee 100%);
   --serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --sans: "Source Sans 3", "Source Sans Pro", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -48,31 +49,23 @@ em { font-style: italic; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: #fff; padding: 8px 12px; z-index: 10; }
 .skip:focus { left: 8px; top: 8px; }
 
-/* ---------- university bar and header ---------- */
-.uni-bar { background: var(--grad) bottom / 100% 3px no-repeat border-box, var(--grad-deep) padding-box;
-  border-bottom: 3px solid transparent; font-family: var(--sans);
-  font-size: .82rem; letter-spacing: .02em; }
-.uni-bar .wrap { padding-top: 7px; padding-bottom: 6px; }
-.uni-bar a { color: #fff; text-decoration: none; }
-.uni-bar a:hover { text-decoration: underline; }
-.uni-bar .sep { color: rgba(255, 255, 255, .6); margin: 0 .6em; }
-
-.site-header { border-bottom: 1px solid var(--rule); background: #fff; }
-.header-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5.25rem; }
+/* ---------- header: one dark gradient bar with the logo and the page links ---------- */
+.site-header { background: var(--grad) bottom / 100% 3px no-repeat border-box, var(--grad-deep) padding-box;
+  border-bottom: 3px solid transparent; }
+.site-header a:focus-visible, .nav-toggle:focus-visible { outline-color: var(--spark); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.75rem; }
 .wordmark { text-decoration: none; display: flex; align-items: center; gap: 8px; }
 .wm-mark { display: block; flex: none; width: 3.25rem; height: 3.25rem; margin-left: -.625rem; }  /* glyph has ~10px inner padding */
 .wm-text { display: flex; flex-direction: column; line-height: 1.1; }
-.wm-name { font-family: var(--serif); font-weight: 600; font-size: 1.75rem; color: var(--accent); letter-spacing: .01em;
-  align-self: flex-start; background: var(--grad-ui); -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; }
-.wm-full { font-family: var(--sans); font-size: .8rem; color: var(--muted); margin-top: 4px; letter-spacing: .03em; }
+.wm-name { font-family: var(--serif); font-weight: 600; font-size: 1.75rem; color: #fff; letter-spacing: .01em; }
+.wm-full { font-family: var(--sans); font-size: .8rem; color: rgba(255, 255, 255, .72); margin-top: 4px; letter-spacing: .03em; }
 .site-nav ul { list-style: none; display: flex; gap: 1.625rem; margin: 0; padding: 0; }
-.site-nav a { font-family: var(--sans); font-size: .98rem; font-weight: 600; color: var(--ink); text-decoration: none;
+.site-nav a { font-family: var(--sans); font-size: .98rem; font-weight: 600; color: rgba(255, 255, 255, .86); text-decoration: none;
   padding: 6px 0; border-bottom: 2px solid transparent; }
-.site-nav a:hover { color: var(--accent); }
-.site-nav a[aria-current="page"] { color: var(--accent); background: var(--grad) bottom / 100% 2px no-repeat border-box; }
+.site-nav a:hover { color: #fff; }
+.site-nav a[aria-current="page"] { color: #fff; background: var(--grad-light) bottom / 100% 2px no-repeat border-box; }
 .nav-toggle { display: none; font-family: var(--sans); font-weight: 600; font-size: .95rem; background: none;
-  border: 1px solid var(--rule); border-radius: 3px; padding: 6px 12px; color: var(--ink); cursor: pointer; }
+  border: 1px solid rgba(255, 255, 255, .4); border-radius: 3px; padding: 6px 12px; color: #fff; cursor: pointer; }
 
 /* ---------- sections ---------- */
 main section { padding: 3.5rem 0; }
@@ -259,6 +252,7 @@ address { font-style: normal; line-height: 1.6; }
 .f-uni p { margin: 0 0 .3rem; }
 .uni-logo { display: inline-block; margin-bottom: .9rem; }
 .uni-logo img { display: block; width: 9.625rem; height: auto; }
+.f-crumb .sep { color: #64748b; margin: 0 .5em; }
 .f-copy { font-size: .84rem; color: #94a3b8; }
 
 /* ---------- responsive ---------- */
@@ -275,9 +269,9 @@ address { font-style: normal; line-height: 1.6; }
   .header-row { flex-wrap: wrap; min-height: 72px; padding-top: 10px; padding-bottom: 10px; }
   .site-nav { display: none; width: 100%; }
   .site-nav.open { display: block; }
-  .site-nav ul { flex-direction: column; gap: 0; border-top: 1px solid var(--rule); margin-top: 6px; }
-  .site-nav li a { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); }
-  .site-nav a[aria-current="page"] { border-bottom-color: var(--rule); }
+  .site-nav ul { flex-direction: column; gap: 0; border-top: 1px solid rgba(255, 255, 255, .16); margin-top: 6px; }
+  .site-nav li a { display: block; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .16); }
+  .site-nav a[aria-current="page"] { border-bottom-color: rgba(255, 255, 255, .16); }
   h1, .intro h1 { font-size: 2.05rem; }
   .lead { font-size: 1.1rem; }
   main section { padding: 40px 0; }
@@ -301,7 +295,6 @@ address { font-style: normal; line-height: 1.6; }
   .wm-mark { width: 44px; height: 44px; }
   .wm-full { display: none; }
   .header-row { min-height: 64px; }
-  .uni-bar { font-size: .76rem; }
 }
 /* ---------- wide screens ----------
    From 1440px the content area grows with the window (86% of it), and from 1600px the root size grows
@@ -331,7 +324,10 @@ address { font-style: normal; line-height: 1.6; }
 @media print {
   .reveal { opacity: 1 !important; transform: none !important; }
   .media video { display: none; }
-  .uni-bar, .site-nav, .nav-toggle, .filters, .pub-links, .site-footer { display: none !important; }
+  .site-nav, .nav-toggle, .filters, .pub-links, .site-footer, .wm-mark { display: none !important; }
+  .site-header { background: none !important; border-bottom: 1px solid #999 !important; }
+  .wm-name { color: #000 !important; }
+  .wm-full { color: #333 !important; }
   body { font-size: 11pt; }
 }
 
