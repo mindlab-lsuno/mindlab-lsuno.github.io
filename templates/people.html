@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% block title %}People{% endblock %}
 {% block canon %}people/{% endblock %}
+{% macro plist(items) %}<ul class="people-list">
+{% for m in items %}<li><span class="p-name">{{ m.name }}</span><span class="p-role">{{ m.role }}</span><span class="p-topic">{{ m.topic }}</span></li>{% endfor %}
+</ul>{% endmacro %}
 {% block content %}
 {% set d = people.director %}
 <section class="page-head">
@@ -8,62 +11,50 @@
 </section>
 
 <section class="pi">
-  <div class="wrap pi-grid">
-    <div class="pi-photo">
-      <img src="{{ root }}assets/img/{{ d.photo }}" width="400" height="514" alt="Portrait of {{ d.name }}">
-    </div>
-    <div class="pi-text">
-      <h2>{{ d.name }}</h2>
-      <p class="pi-role">{{ d.role }}<br>{{ site.director_title }}<br>{{ site.department }}, {{ site.university }}</p>
-      <p class="pi-links">{% for l in d.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
-      {% if d.metrics is defined %}
-      <p class="pi-cite"><a href="{{ d.metrics.url }}">Google Scholar</a> ({{ d.metrics.as_of }}) lists {{ "{:,}".format(d.metrics.citations) }} citations,
-      an h-index of {{ d.metrics.h_index }} and an i10-index of {{ d.metrics.i10_index }}.</p>
-      {% endif %}
-      {% for para in d.bio %}<p>{{ para }}</p>{% endfor %}
-      <div class="cv-cols">
-        <div>
-          <h3 class="small-head">Appointments</h3>
-          <dl class="cv">{% for a in d.appointments %}<dt>{{ a.years }}</dt><dd>{{ a.text }}</dd>{% endfor %}</dl>
-        </div>
-        <div>
-          <h3 class="small-head">Education</h3>
-          <dl class="cv">{% for a in d.education %}<dt>{{ a.years }}</dt><dd>{{ a.text }}</dd>{% endfor %}</dl>
-        </div>
+  <div class="wrap">
+    <h2 class="small-head" style="margin-top: 0">Principal investigator</h2>
+    <div class="pi-grid">
+      <div class="pi-photo">
+        <img src="{{ root }}assets/img/{{ d.photo }}" width="400" height="514" alt="Portrait of {{ d.name }}">
       </div>
-      <h3 class="small-head">Service</h3>
-      <p>{{ d.service }}</p>
+      <div class="pi-text">
+        <h2>{{ d.name }}</h2>
+        <p class="pi-role">{{ d.role }}<br>{{ site.director_title }}<br>{{ site.department }}, {{ site.university }}</p>
+        <p class="pi-links">{% for l in d.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+        <h3 class="small-head">Research interests</h3>
+        <ul class="interests">{% for i in d.interests %}<li>{{ i }}</li>{% endfor %}</ul>
+        {% for para in d.bio %}<p>{{ para }}</p>{% endfor %}
+        <p>Appointments, education and service are listed in the full CV on <a href="{{ d.cv_url }}">Dr. Ferdaus's personal website</a>.
+        Citation counts are on <a href="https://scholar.google.com/citations?user=1IOdoKAAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>Students</h2>
-    {% if people.members %}
-    <h3 class="small-head">Current members</h3>
-    <ul class="people-list">
-    {% for m in people.members %}<li><span class="p-name">{{ m.name }}</span><span class="p-role">{{ m.role }}</span><span class="p-topic">{{ m.topic }}</span></li>{% endfor %}
-    </ul>
-    {% else %}
-    <p class="narrow">The MiND Lab takes its first students in 2027 (see <a href="{{ root }}join/">Join us</a>). Before the
-    lab opened, Dr. Ferdaus supervised and co-supervised students at GulfSCEI, Nanyang Technological University and
-    UNSW Canberra.</p>
+    <h2>Current members</h2>
+    {% if people.members %}{{ plist(people.members) }}{% else %}
+    <p class="narrow">The MiND Lab opens in January 2027 and takes its first students in Fall 2027. New members will be
+    listed here as they join. See <a href="{{ root }}join/">Join us</a> to apply.</p>
     {% endif %}
-    <h3 class="small-head">Alumni</h3>
-    <ul class="people-list">
-    {% for m in people.alumni %}<li><span class="p-name">{{ m.name }}</span><span class="p-role">{{ m.role }}</span><span class="p-topic">{{ m.topic }}</span></li>{% endfor %}
-    </ul>
-    <h3 class="small-head">Students and visitors mentored by Dr. Ferdaus</h3>
-    <ul class="people-list">
-    {% for m in people.mentees %}<li><span class="p-name">{{ m.name }}</span><span class="p-role">{{ m.role }}</span><span class="p-topic">{{ m.topic }}</span></li>{% endfor %}
-    </ul>
+    {% if people.mentored %}
+    <h3 class="small-head">Students currently mentored by Dr. Ferdaus</h3>
+    {{ plist(people.mentored) }}
+    {% endif %}
+
+    <h2 style="margin-top: 2.2rem">Visiting researchers</h2>
+    {{ plist(people.visitors) }}
+
+    <h2 style="margin-top: 2.2rem">Previously supervised students</h2>
+    <p class="narrow">Students Dr. Ferdaus supervised or co-supervised before the lab opened.</p>
+    {{ plist(people.previous) }}
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Collaborators</h2>
+    <h2>Research collaborators</h2>
     <ul class="collab">
     {% for c in people.collaborators %}<li><span class="p-name">{{ c.name }}</span> <span class="p-org">{{ c.org }}</span></li>{% endfor %}
     </ul>

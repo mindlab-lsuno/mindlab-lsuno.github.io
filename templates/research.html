@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 {% from "_macros.html" import pub %}
+{% from "_figs.html" import fig, chart_table %}
 {% block title %}Research{% endblock %}
 {% block canon %}research/{% endblock %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     <h1>Research</h1>
-    <p class="lead narrow">We work in four connected areas. The first two start from engineering problems in the Gulf
-    region. The other two study whether a deployed model can be trusted and how to make it small enough for the
-    hardware it runs on.</p>
+    <p class="lead narrow">We work in five connected areas. Two start from engineering problems in the Gulf region:
+    rivers, coasts and the ocean, and the inspection of buried drainage structures. The other three are about methods:
+    whether a deployed model can be trusted, how to make it small and adaptive, and how to forecast time series.</p>
     <ul class="toc">
     {% for a in research %}<li><a href="#{{ a.id }}">{{ a.title }}</a></li>{% endfor %}
     </ul>
@@ -22,38 +23,38 @@
     <div class="area-grid{% if not a.figure %} no-fig{% endif %}">
       <div class="prose">
         {% for para in a.body %}<p>{{ para }}</p>{% endfor %}
+        {% if a.projects %}
+        <h3 class="small-head">Ongoing projects</h3>
+        <ul class="bullets">
+        {% for item in a.projects %}<li>{{ item.text }}{% if item.project is defined %} <a href="{{ root }}projects/{{ item.project }}/">Project page</a>{% endif %}</li>{% endfor %}
+        </ul>
+        {% endif %}
         <h3 class="small-head">Open questions</h3>
         <ul class="questions">
         {% for q in a.questions %}<li>{{ q }}</li>{% endfor %}
         </ul>
       </div>
       {% if a.figure %}
-      <figure class="area-fig"{% if a.figure.src == 'vorticity' %} data-loop="{{ root }}assets/img/vorticity-loop.mp4"{% endif %}>
-        {% if a.figure.src == 'vorticity' %}
-        <div class="media">
-          <picture>
-            <source srcset="{{ root }}assets/img/vorticity-sm.webp 600w, {{ root }}assets/img/vorticity-md.webp 768w, {{ root }}assets/img/vorticity.webp 1152w" sizes="(max-width: 860px) 100vw, (min-width: 1600px) 1000px, 480px" type="image/webp">
-            <img src="{{ root }}assets/img/vorticity.jpg" width="1152" height="864" alt="{{ a.figure.alt }}" loading="lazy">
-          </picture>
-        </div>
-        {% else %}
-        <div class="tiles">
-          {% for name in ['hole', 'fracture', 'joint', 'crack'] %}
-          <picture>
-            <source srcset="{{ root }}assets/img/csdd-{{ name }}.webp" type="image/webp">
-            <img src="{{ root }}assets/img/csdd-{{ name }}.jpg" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with the predicted {{ name }} mask shaded." loading="lazy">
-          </picture>
-          {% endfor %}
-        </div>
-        {% endif %}
+      <figure class="area-fig">
+        {{ fig(a.figure.src, root, alt=a.figure.alt if a.figure.alt is defined else '') }}
         <figcaption>{{ a.figure.caption }}</figcaption>
+        {{ chart_table(a.figure.src) }}
       </figure>
       {% endif %}
     </div>
-    <h3 class="small-head">Representative papers</h3>
+    <h3 class="small-head">Representative publications</h3>
     <ol class="pubs">
     {% for p in a.paper_list %}{{ pub(p, root) }}{% endfor %}
     </ol>
+    {% if a.resources %}
+    <h3 class="small-head">Software and datasets</h3>
+    <ul class="res-list">
+    {% for r in a.resources %}
+      <li>{% if r.url is defined %}<a href="{{ r.url }}"><strong>{{ r.name }}</strong></a>{% else %}<strong>{{ r.name }}</strong>{% endif %}.
+        <span class="r-note">{{ r.note }}{% if r.access is defined %} {{ r.access }}.{% endif %}</span></li>
+    {% endfor %}
+    </ul>
+    {% endif %}
   </div>
 </section>
 {% endfor %}

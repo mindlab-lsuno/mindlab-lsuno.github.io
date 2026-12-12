@@ -26,9 +26,9 @@
 <header class="site-header">
   <div class="wrap header-row">
     <a class="wordmark" href="{{ root }}">
-      <img class="wm-mark" src="{{ root }}assets/img/mind-lab-mark-reverse.svg" width="52" height="52" alt="">
+      <img class="wm-mark" src="{{ root }}assets/img/mind-lab-mark-reverse.svg" width="62" height="62" alt="">
       <span class="wm-text">
-        <span class="wm-name">MiND Lab</span>
+        <span class="wm-top"><span class="wm-name">MiND Lab</span><span class="wm-uni">{{ site.university }}</span></span>
         <span class="wm-full">{{ site.full_name }}</span>
       </span>
     </a>
@@ -36,7 +36,7 @@
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>
       {% for item in site.nav %}
-        <li><a href="{{ root }}{{ item.path }}"{% if page == item.path.rstrip('/') %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        <li><a href="{{ root }}{{ item.path }}"{% if item.path == 'join/' %} class="nav-join"{% endif %}{% if page == item.path.rstrip('/') %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
       {% endfor %}
       </ul>
     </nav>

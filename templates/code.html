@@ -5,8 +5,8 @@
 <section class="page-head">
   <div class="wrap">
     <h1>Code and data</h1>
-    <p class="narrow">Public code released with our papers, and public datasets used in our work. Each entry links to
-    the paper that describes it.</p>
+    <p class="narrow">Code released with our papers, and the datasets used in our work. Each entry links to the
+    papers that describe or use it.</p>
   </div>
 </section>
 <section>
@@ -26,7 +26,8 @@
     {% for s in code.datasets %}
       <li>
         <p class="r-name">{% if s.url is defined %}<a href="{{ s.url }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</p>
-        <p class="r-text">{{ s.text }}{% if s.url is not defined %} For access, write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.{% endif %}</p>
+        <p class="r-text">{{ s.text }}</p>
+        {% if s.access is defined %}<p class="r-access">{{ s.access }}</p>{% endif %}
         {% if s.source is defined %}<p class="r-paper">{{ s.source.title | e }}. <em>{{ s.source.venue }}</em> {{ s.source.year }}. <a href="{{ s.source.url }}">Paper</a></p>{% endif %}
         {% for p in s.paper_list %}<p class="r-paper">{% if s.source is defined %}Used in our work: {% endif %}{{ p.title | e }}. <em>{{ p.short }}</em> {{ p.year }}.{% if p.url %} <a href="{{ p.url }}">Paper</a>{% endif %}</p>{% endfor %}
       </li>

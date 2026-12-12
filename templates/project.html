@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pub %}
+{% from "_figs.html" import fig, chart_table %}
+{% block title %}{{ pr.name }}{% endblock %}
+{% block canon %}projects/{{ pr.id }}/{% endblock %}
+{% block content %}
+<section class="page-head proj-head">
+  <div class="wrap">
+    <p class="kicker"><a href="{{ root }}research/#{{ pr.area }}">{{ pr.area_obj.title }}</a></p>
+    <h1>{{ pr.name }}</h1>
+    <p class="lead narrow">{{ pr.title }}</p>
+    <p class="status">{{ pr.status }}</p>
+    <p class="proj-links">{% for l in pr.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap area-grid{% if not pr.figure %} no-fig{% endif %}">
+    <div class="prose">
+      <h2 class="small-head">Motivation</h2>
+      <p>{{ pr.motivation }}</p>
+      <h2 class="small-head">Approach</h2>
+      <p>{{ pr.approach }}</p>
+      <h2 class="small-head">Key findings</h2>
+      <ul class="findings">
+      {% for f in pr.findings %}<li>{{ f }}</li>{% endfor %}
+      </ul>
+      <h2 class="small-head">Contributors</h2>
+      <ul class="people-inline">
+      {% for c in pr.contributors %}<li>{{ c.name }}{% if c.note is defined %}, {{ c.note }}{% endif %}</li>{% endfor %}
+      </ul>
+      {% if pr.data %}
+      <h2 class="small-head">Data</h2>
+      <ul class="people-inline">
+      {% for d in pr.data %}<li>{% if d.url is defined %}<a href="{{ d.url }}">{{ d.name }}</a>{% else %}{{ d.name }}{% endif %}{% if d.access is defined %}. {{ d.access }}.{% endif %}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% if pr.figure %}
+    <div>
+      {% for f in pr.figure %}
+      <figure class="area-fig"{% if not loop.first %} style="margin-top: 2rem"{% endif %}>
+        {{ fig(f, root) }}
+        {% if f == 'csdd' %}<figcaption>FORTRESS predictions on CSDD images: a hole, a fracture, a pipe joint and a crack. The shaded region is the predicted mask.</figcaption>
+        {% elif f == 'chart_fortress' %}<figcaption>Accuracy against model size for the 17 models in Table I of the paper (CSDD). Point to a marker for its numbers.</figcaption>{{ chart_table(f) }}
+        {% elif f == 'vorticity' %}<figcaption>{{ pr.figure_note }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="band-plain">
+  <div class="wrap">
+    <h2 class="small-head">Publication</h2>
+    <ol class="pubs">{{ pub(pr.pub, root) }}</ol>
+    <p class="more" style="margin-top: 1.2em"><a href="{{ root }}projects/">All projects</a></p>
+  </div>
+</section>
+{% endblock %}

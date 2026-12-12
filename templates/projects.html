@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+{% block canon %}projects/{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Projects</h1>
+    <p class="lead narrow">Individual research contributions, each with its motivation, approach, main results,
+    contributors and resources. The full list of papers is on the <a href="{{ root }}publications/">Publications</a> page.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <ul class="projects proj-list">
+    {% for pr in projects %}
+      <li class="proj">
+        <p class="proj-area">{{ pr.area_obj.title }}</p>
+        <h3><a href="{{ root }}projects/{{ pr.id }}/">{{ pr.name }}</a></h3>
+        <p>{{ pr.card }}</p>
+        <p class="proj-key">{{ pr.key }}</p>
+        <p class="proj-status">{{ pr.status }}</p>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

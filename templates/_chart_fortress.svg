@@ -1,0 +1,50 @@
+<svg class="chart" viewBox="0 0 560 380" role="img" aria-labelledby="fc-title fc-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="fc-title">Accuracy against model size on CSDD</title>
+<desc id="fc-desc">Mean IoU against number of parameters for 17 segmentation models on the Culvert-Sewer Defect Dataset. FORTRESS has the highest mean IoU, 0.677, with 2.89 million parameters; the next best, SA-UNet and Attention U-Net, reach 0.669 with 7.86 and 31.40 million.</desc>
+<g font-family="Source Sans 3, Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" fill="#5e5a68">
+<line x1="58" x2="542" y1="328.0" y2="328.0" stroke="#e3e0e9" stroke-width="1"/>
+<text x="50" y="332.0" text-anchor="end">0.40</text>
+<line x1="58" x2="542" y1="226.0" y2="226.0" stroke="#e3e0e9" stroke-width="1"/>
+<text x="50" y="230.0" text-anchor="end">0.50</text>
+<line x1="58" x2="542" y1="124.0" y2="124.0" stroke="#e3e0e9" stroke-width="1"/>
+<text x="50" y="128.0" text-anchor="end">0.60</text>
+<line x1="58" x2="542" y1="22.0" y2="22.0" stroke="#e3e0e9" stroke-width="1"/>
+<text x="50" y="26.0" text-anchor="end">0.70</text>
+<line x1="58.0" x2="58.0" y1="328" y2="333" stroke="#5e5a68" stroke-width="1"/>
+<text x="58.0" y="347" text-anchor="middle">2</text>
+<line x1="182.7" x2="182.7" y1="328" y2="333" stroke="#5e5a68" stroke-width="1"/>
+<text x="182.7" y="347" text-anchor="middle">5</text>
+<line x1="277.1" x2="277.1" y1="328" y2="333" stroke="#5e5a68" stroke-width="1"/>
+<text x="277.1" y="347" text-anchor="middle">10</text>
+<line x1="371.5" x2="371.5" y1="328" y2="333" stroke="#5e5a68" stroke-width="1"/>
+<text x="371.5" y="347" text-anchor="middle">20</text>
+<line x1="496.2" x2="496.2" y1="328" y2="333" stroke="#5e5a68" stroke-width="1"/>
+<text x="496.2" y="347" text-anchor="middle">50</text>
+<line x1="58" x2="542" y1="328" y2="328" stroke="#5e5a68" stroke-width="1"/>
+<text x="300.0" y="370" text-anchor="middle">Parameters (millions, log scale)</text>
+<text transform="translate(15 175.0) rotate(-90)" text-anchor="middle">Mean IoU</text>
+<text x="66" y="297.4" font-size="12">Better: up and to the left</text>
+<g class="pt"><title>U-Net: 31.04 M parameters, 13.69 GFLOPs, mean IoU 0.631, F1 0.754</title><circle cx="431.3" cy="92.4" r="11" fill="transparent"/><circle cx="431.3" cy="92.4" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<text x="441.3" y="97.4" text-anchor="start" fill="#5e5a68">U-Net</text>
+<g class="pt"><title>FPN: 21.20 M parameters, 7.81 GFLOPs, mean IoU 0.645, F1 0.768</title><circle cx="379.4" cy="78.1" r="11" fill="transparent"/><circle cx="379.4" cy="78.1" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<g class="pt"><title>Att. U-Net: 31.40 M parameters, 13.97 GFLOPs, mean IoU 0.669, F1 0.788</title><circle cx="432.9" cy="53.6" r="11" fill="transparent"/><circle cx="432.9" cy="53.6" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<text x="442.9" y="57.6" text-anchor="start" fill="#5e5a68">Att. U-Net</text>
+<g class="pt"><title>UNet++: 4.98 M parameters, 6.46 GFLOPs, mean IoU 0.613, F1 0.739</title><circle cx="182.2" cy="110.7" r="11" fill="transparent"/><circle cx="182.2" cy="110.7" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<g class="pt"><title>BiFPN: 4.46 M parameters, 17.76 GFLOPs, mean IoU 0.654, F1 0.774</title><circle cx="167.2" cy="68.9" r="11" fill="transparent"/><circle cx="167.2" cy="68.9" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<g class="pt"><title>UNet3+: 25.59 M parameters, 33.04 GFLOPs, mean IoU 0.666, F1 0.785</title><circle cx="405.0" cy="56.7" r="11" fill="transparent"/><circle cx="405.0" cy="56.7" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<g class="pt"><title>UNeXt: 6.29 M parameters, 1.16 GFLOPs, mean IoU 0.643, F1 0.766</title><circle cx="214.0" cy="80.1" r="11" fill="transparent"/><circle cx="214.0" cy="80.1" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<g class="pt"><title>EGE-UNet: 3.02 M parameters, 0.31 GFLOPs, mean IoU 0.551, F1 0.689</title><circle cx="114.1" cy="174.0" r="11" fill="transparent"/><circle cx="114.1" cy="174.0" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<text x="124.1" y="178.0" text-anchor="start" fill="#5e5a68">EGE-UNet</text>
+<g class="pt"><title>Rolling UNet-L: 28.33 M parameters, 8.22 GFLOPs, mean IoU 0.625, F1 0.752</title><circle cx="418.9" cy="98.5" r="11" fill="transparent"/><circle cx="418.9" cy="98.5" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<g class="pt"><title>HierarchicalViT U-Net: 14.58 M parameters, 1.31 GFLOPs, mean IoU 0.416, F1 0.540</title><circle cx="328.4" cy="311.7" r="11" fill="transparent"/><circle cx="328.4" cy="311.7" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<text x="318.4" y="315.7" text-anchor="end" fill="#5e5a68">HierarchicalViT U-Net</text>
+<g class="pt"><title>Swin-UNet: 14.50 M parameters, 0.98 GFLOPs, mean IoU 0.577, F1 0.710</title><circle cx="327.7" cy="147.5" r="11" fill="transparent"/><circle cx="327.7" cy="147.5" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<g class="pt"><title>MobileUNETR: 12.71 M parameters, 1.07 GFLOPs, mean IoU 0.621, F1 0.747</title><circle cx="309.7" cy="102.6" r="11" fill="transparent"/><circle cx="309.7" cy="102.6" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<g class="pt"><title>Segformer: 13.67 M parameters, 0.78 GFLOPs, mean IoU 0.531, F1 0.666</title><circle cx="319.7" cy="194.4" r="11" fill="transparent"/><circle cx="319.7" cy="194.4" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<g class="pt"><title>FasterVit: 25.23 M parameters, 1.57 GFLOPs, mean IoU 0.552, F1 0.684</title><circle cx="403.1" cy="173.0" r="11" fill="transparent"/><circle cx="403.1" cy="173.0" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<g class="pt"><title>U-KAN: 25.36 M parameters, 1.73 GFLOPs, mean IoU 0.653, F1 0.774</title><circle cx="403.8" cy="69.9" r="11" fill="transparent"/><circle cx="403.8" cy="69.9" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<g class="pt"><title>SA-UNet: 7.86 M parameters, 3.62 GFLOPs, mean IoU 0.669, F1 0.788</title><circle cx="244.3" cy="53.6" r="11" fill="transparent"/><circle cx="244.3" cy="53.6" r="5" fill="#a29bae" stroke="#fff" stroke-width="2"/></g>
+<text x="244.3" y="41.6" text-anchor="middle" fill="#5e5a68">SA-UNet</text>
+<g class="pt"><title>FORTRESS: 2.89 M parameters, 1.17 GFLOPs, mean IoU 0.677, F1 0.793</title><circle cx="108.1" cy="45.5" r="12" fill="transparent"/><circle cx="108.1" cy="45.5" r="7" fill="#461d7c" stroke="#fdd023" stroke-width="2.5"/></g>
+<text x="108.1" y="30.5" text-anchor="middle" fill="#1e1b24" font-weight="700">FORTRESS</text>
+</g></svg>

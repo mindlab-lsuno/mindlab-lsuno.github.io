@@ -1,0 +1,26 @@
+{#- Figures shared by the home, research and project pages. -#}
+{% macro fig(src, root, alt='', lazy=true) -%}
+{% if src == 'vorticity' -%}
+<div class="media" data-loop="{{ root }}assets/img/vorticity-loop.mp4">
+  <picture>
+    <source srcset="{{ root }}assets/img/vorticity-sm.webp 600w, {{ root }}assets/img/vorticity-md.webp 768w, {{ root }}assets/img/vorticity.webp 1152w" sizes="(max-width: 980px) 100vw, 600px" type="image/webp">
+    <img src="{{ root }}assets/img/vorticity.jpg" width="1152" height="864" alt="{{ alt or 'Vorticity field of decaying two-dimensional turbulence, with purple and gold vortices of opposite sign.' }}"{% if lazy %} loading="lazy"{% endif %}>
+  </picture>
+</div>
+{%- elif src == 'csdd' -%}
+<div class="tiles">
+  {% for name, what in [('hole', 'a hole'), ('fracture', 'a fracture'), ('joint', 'a pipe joint'), ('crack', 'a crack')] %}
+  <picture>
+    <source srcset="{{ root }}assets/img/csdd-{{ name }}.webp" type="image/webp">
+    <img src="{{ root }}assets/img/csdd-{{ name }}.jpg" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with {{ what }} shaded where FORTRESS predicts it."{% if lazy %} loading="lazy"{% endif %}>
+  </picture>
+  {% endfor %}
+</div>
+{%- elif src == 'chart_fortress' -%}
+{% include "_chart_fortress.svg" %}
+{%- endif %}
+{%- endmacro %}
+
+{% macro chart_table(src) -%}
+{% if src == 'chart_fortress' %}<details class="data-view"><summary>Show the numbers</summary>{% include "_chart_fortress_table.html" %}</details>{% endif %}
+{%- endmacro %}

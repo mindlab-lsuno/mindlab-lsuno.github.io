@@ -1,39 +1,66 @@
 {% extends "base.html" %}
 {% from "_macros.html" import pub %}
+{% from "_figs.html" import fig %}
 {% block title %}Home{% endblock %}
 {% block content %}
 <section class="intro">
   <div class="wrap intro-grid">
     <div class="intro-text">
-      <p class="kicker">{{ site.full_name }}, {{ site.university }}</p>
-      <h1>Can machine learning be fast enough to act on and <span class="hl">honest enough to trust</span>?</h1>
-      <p class="lead">Flood and wave solvers take hours to run. Inspection crawlers record hours of pipe video.
-      Field data are sparse, and conditions keep changing. We build models that learn from simulations, sensors
-      and video. They run on small hardware and say when their own predictions should not be trusted.</p>
-      <p>Many projects start from a problem posed by a partner agency, such as inspecting buried drainage
-      structures for the U.S. Army Corps of Engineers or forecasting ocean conditions with the U.S. Naval Research
-      Laboratory. The lab is directed by <a href="{{ root }}people/">{{ site.director }}</a>, {{ site.director_title }}.</p>
-      <p class="notice"><strong>Openings for 2027.</strong> We are looking for Ph.D. and M.S. students and
-      undergraduate researchers. <a href="{{ root }}join/">How to apply</a></p>
+      <p class="kicker">{{ site.department }}, {{ site.university }}</p>
+      <h1>{{ site.full_name }}</h1>
+      <p class="mission">Advancing efficient, trustworthy, and physics-informed machine learning.</p>
+      <p>The MiND Lab at LSU New Orleans develops machine learning methods for scientific computing, computer vision,
+      and autonomous systems. Our research focuses on improving the reliability, computational efficiency, and
+      adaptability of AI models, with applications in infrastructure monitoring, environmental forecasting, and
+      engineering.</p>
+      <p class="btns"><a class="btn btn-primary" href="{{ root }}research/">Explore research</a><a class="btn btn-secondary" href="{{ root }}join/">Join the lab</a></p>
     </div>
-    <figure class="intro-fig">
-      <div class="tiles">
-        {% for name, what in [('hole', 'a hole'), ('fracture', 'a fracture'), ('joint', 'a pipe joint'), ('crack', 'a crack')] %}
-        <picture>
-          <source srcset="{{ root }}assets/img/csdd-{{ name }}.webp" type="image/webp">
-          <img src="{{ root }}assets/img/csdd-{{ name }}.jpg" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with {{ what }} shaded where FORTRESS predicts it.">
-        </picture>
-        {% endfor %}
+
+    <div class="showcase" role="region" aria-roledescription="carousel" aria-label="Research showcase">
+      <div class="slides" tabindex="0">
+        <figure class="slide" aria-roledescription="slide" aria-label="1 of 3">
+          <div class="slide-media">{{ fig('vorticity', root, lazy=false) }}</div>
+          <figcaption class="slide-cap"><span class="slide-area">Scientific machine learning</span>
+            <p>Decaying two-dimensional turbulence from a pseudo-spectral solver, the kind of field our neural operators
+            learn to forecast. SpectraNet keeps 100-step forecasts bounded where the Fourier Neural Operator diverges.</p>
+            <a href="{{ root }}projects/spectranet/">SpectraNet</a></figcaption>
+        </figure>
+        <figure class="slide" aria-roledescription="slide" aria-label="2 of 3">
+          <div class="slide-media slide-tiles">{{ fig('csdd', root) }}</div>
+          <figcaption class="slide-cap"><span class="slide-area">Computer vision</span>
+            <p>FORTRESS segments defects in CCTV video of culverts and sewer pipes. Shaded regions are its predictions
+            for a hole, a fracture, a pipe joint and a crack.</p>
+            <a href="{{ root }}projects/fortress/">FORTRESS</a></figcaption>
+        </figure>
+        <figure class="slide" aria-roledescription="slide" aria-label="3 of 3">
+          <div class="slide-media">{{ fig('chart_fortress', root) }}</div>
+          <figcaption class="slide-cap"><span class="slide-area">Efficient learning</span>
+            <p>Accuracy against model size for 17 segmentation models on CSDD. FORTRESS reaches the highest mean IoU
+            with 2.89&nbsp;M parameters, a tenth of U-Net's. Data: Thrainer et al., IEEE TSMC 2026.</p>
+            <a href="{{ root }}research/#efficient">Efficient, continual, and adaptive learning</a></figcaption>
+        </figure>
       </div>
-      <figcaption>Defects predicted by FORTRESS (IEEE TSMC 2026) on CCTV frames from culvert and sewer inspections.
-      Top row, a hole and a fracture. Bottom row, a pipe joint and a crack.</figcaption>
-    </figure>
+    </div>
+  </div>
+</section>
+
+<section class="recruit">
+  <div class="wrap">
+    <div class="recruit-box">
+      <div>
+        <h2>We are recruiting for 2027</h2>
+        <p>The MiND Lab invites applications from prospective Ph.D. students, M.S. thesis students, and undergraduate
+        researchers interested in machine learning, computer vision, and scientific computing. New students start in
+        Fall 2027.</p>
+      </div>
+      <a class="btn btn-primary" href="{{ root }}join/">View research opportunities</a>
+    </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <div class="sec-head"><h2>Research</h2><a class="more" href="{{ root }}research/">Research overview</a></div>
+    <div class="sec-head"><h2>Research directions</h2><a class="more" href="{{ root }}research/">Research overview</a></div>
     <div class="areas">
     {% for a in research %}
       <article class="area">
@@ -48,9 +75,26 @@
 </section>
 
 <section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Featured projects</h2><a class="more" href="{{ root }}projects/">All projects</a></div>
+    <ul class="projects">
+    {% for pr in featured %}
+      <li class="proj">
+        <p class="proj-area">{{ pr.area_obj.title }}</p>
+        <h3><a href="{{ root }}projects/{{ pr.id }}/">{{ pr.name }}</a></h3>
+        <p>{{ pr.card }}</p>
+        <p class="proj-key">{{ pr.key }}</p>
+        <p class="proj-status">{{ pr.status }}</p>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="band-plain">
   <div class="wrap two-col">
     <div>
-      <div class="sec-head"><h2>News</h2><a class="more" href="{{ root }}news/">All news</a></div>
+      <div class="sec-head"><h2>Latest news</h2><a class="more" href="{{ root }}news/">All news</a></div>
       <ul class="news">
       {% for n in news %}
         <li><span class="news-date">{{ n.date | date }}</span><span class="news-text">{{ n.text }}</span></li>
@@ -63,6 +107,15 @@
       {% for p in selected %}{{ pub(p, root, full=false) }}{% endfor %}
       </ol>
     </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Research partners and support</h2></div>
+    <ul class="partners">
+    {% for p in site.partners %}<li><span class="p-name">{{ p.name }}</span><span class="p-org">{{ p.note }}</span></li>{% endfor %}
+    </ul>
   </div>
 </section>
 {% endblock %}
