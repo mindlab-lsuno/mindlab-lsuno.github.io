@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{{ site.name }}{% endblock %} | {{ site.full_name }}, {{ site.university }}</title>
+<title>{% if page == 'home' %}{{ site.name }} | {{ site.full_name }}, {{ site.university }}{% else %}{% block title %}{% endblock %} | {{ site.name }}, {{ site.university }}{% endif %}</title>
 <meta name="description" content="{% block description %}{{ site.description | e }}{% endblock %}">
 <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{% block canon %}{% endblock %}">
 <meta property="og:type" content="website">
@@ -31,7 +31,7 @@
 <header class="site-header">
   <div class="wrap header-row">
     <a class="wordmark" href="{{ root }}">
-      <img class="wm-mark" src="{{ root }}assets/img/mind-lab-mark.svg" width="52" height="52" alt="">
+      <img class="wm-mark" src="{{ root }}assets/img/mind-lab-mark-outline.svg" width="52" height="52" alt="">
       <span class="wm-text">
         <span class="wm-name">MiND Lab</span>
         <span class="wm-full">{{ site.full_name }}</span>
@@ -55,7 +55,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <p class="f-name"><img class="f-mark" src="{{ root }}assets/img/mind-lab-mark.svg" width="30" height="30" alt="">{{ site.full_name }}</p>
+      <p class="f-name"><img class="f-mark" src="{{ root }}assets/img/mind-lab-mark-outline.svg" width="36" height="36" alt="">{{ site.full_name }}</p>
       <address>
       {% for line in site.address %}{{ line }}<br>{% endfor %}
       <a href="mailto:{{ site.email }}">{{ site.email }}</a>

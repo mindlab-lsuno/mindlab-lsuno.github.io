@@ -17,12 +17,16 @@
       undergraduate researchers. <a href="{{ root }}join/">How to apply</a></p>
     </div>
     <figure class="intro-fig">
-      <picture>
-        <source srcset="{{ root }}assets/img/vorticity-sm.webp 600w, {{ root }}assets/img/vorticity.webp 1200w" sizes="(max-width: 860px) 100vw, 460px" type="image/webp">
-        <img src="{{ root }}assets/img/vorticity.jpg" width="1200" height="900" alt="Vorticity field of two-dimensional turbulence with purple and gold vortices of opposite sign.">
-      </picture>
-      <figcaption>Vorticity in decaying two-dimensional turbulence from a pseudo-spectral Navier&ndash;Stokes solver.
-      Forecasting fields like this is a standard test for neural PDE surrogates.</figcaption>
+      <div class="tiles">
+        {% for name, what in [('hole', 'a hole'), ('fracture', 'a fracture'), ('joint', 'a pipe joint'), ('crack', 'a crack')] %}
+        <picture>
+          <source srcset="{{ root }}assets/img/csdd-{{ name }}.webp" type="image/webp">
+          <img src="{{ root }}assets/img/csdd-{{ name }}.jpg" width="480" height="480" alt="CCTV frame from a culvert or sewer pipe with {{ what }} shaded where FORTRESS predicts it.">
+        </picture>
+        {% endfor %}
+      </div>
+      <figcaption>Defects predicted by FORTRESS (IEEE TSMC 2026) on CCTV frames from culvert and sewer inspections.
+      Top row, a hole and a fracture. Bottom row, a pipe joint and a crack.</figcaption>
     </figure>
   </div>
 </section>

@@ -58,4 +58,4 @@ If the repository is renamed, transferred to a lab organization, or given a cust
 
 Logo
 
-The lab logo files are in assets/img/. Use mind-lab-logo.svg (horizontal) on light backgrounds, mind-lab-logo-reverse.svg on purple or dark backgrounds, mind-lab-logo-stacked.svg where space is square, and mind-lab-mark.svg for icons. PNG copies (mind-lab-logo.png, mind-lab-mark-512.png) are there for slides and documents. Colours: purple #461D7C, gold #FDD023. Text in the logo files is outlined, so they need no fonts.
+The lab logo files are in assets/img/. Use mind-lab-logo.svg (horizontal) on light backgrounds, mind-lab-logo-reverse.svg on purple or dark backgrounds, mind-lab-logo-stacked.svg where space is square, mind-lab-mark-outline.svg for the site header and footer, and mind-lab-mark.svg (with the purple square) only for icons and avatars. PNG copies (mind-lab-logo.png, mind-lab-mark-512.png) are there for slides and documents. Colours: purple #461D7C, gold #FDD023. Text in the logo files is outlined, so they need no fonts.

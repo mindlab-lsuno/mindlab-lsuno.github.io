@@ -1,4 +1,4 @@
-/* MIND Lab site. Colours follow the LSU New Orleans brand guide (Privateers Purple #461D7C, Gold #FDD023). */
+/* MiND Lab site. Colours follow the LSU New Orleans brand guide (Privateers Purple #461D7C, Gold #FDD023). */
 :root {
   --ink: #1e1b24;
   --text: #2b2832;
@@ -54,8 +54,8 @@ em { font-style: italic; }
 
 .site-header { border-bottom: 1px solid var(--rule); background: #fff; }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; }
-.wordmark { text-decoration: none; display: flex; align-items: center; gap: 14px; }
-.wm-mark { display: block; flex: none; width: 52px; height: 52px; }
+.wordmark { text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.wm-mark { display: block; flex: none; width: 52px; height: 52px; margin-left: -10px; }  /* glyph has ~10px inner padding */
 .wm-text { display: flex; flex-direction: column; line-height: 1.1; }
 .wm-name { font-family: var(--serif); font-weight: 600; font-size: 1.75rem; color: var(--purple); letter-spacing: .01em; }
 .wm-full { font-family: var(--sans); font-size: .8rem; color: var(--muted); margin-top: 4px; letter-spacing: .03em; }
@@ -177,18 +177,13 @@ figcaption { font-family: var(--sans); font-size: .86rem; line-height: 1.45; col
 /* ---------- people ---------- */
 .pi { padding-top: 16px !important; }
 .pi-grid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
-.pi-photo img { width: 250px; }
+.pi-photo img { width: 250px; border: 1px solid var(--rule); background: #f1f1f1; }
 .pi-text h2 { font-size: 2rem; margin-bottom: .25em; }
 .pi-role { font-family: var(--sans); color: var(--muted); font-size: 1rem; line-height: 1.5; }
 .pi-links { font-family: var(--sans); font-size: .92rem; display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 1.4em; }
 .pi-links a { font-weight: 600; }
-.pi-metrics { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 32px; margin: -.4em 0 1.6em;
-  padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.pi-metrics .m { display: flex; flex-direction: column; line-height: 1.1; }
-.m-num { font-family: var(--serif); font-weight: 600; font-size: 1.65rem; color: var(--purple); }
-.m-lab { font-family: var(--sans); font-size: .82rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
-.m-src { margin: 0 0 0 auto; font-family: var(--sans); font-size: .8rem; color: var(--faint); }
-.m-src a { color: var(--muted); }
+.pi-cite { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin: -.5em 0 1.4em; }
+.pi-cite a { color: var(--muted); }
 .cv-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
 .cv { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: 6px 12px; margin: 0; font-size: .98rem; line-height: 1.45; }
 .cv dt { font-family: var(--sans); font-size: .88rem; font-weight: 600; color: var(--muted); padding-top: 2px;
@@ -228,15 +223,15 @@ figcaption { font-family: var(--sans); font-size: .86rem; line-height: 1.45; col
   color: var(--muted); margin-top: 24px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-top: 40px; padding-bottom: 28px; }
 .f-name { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--ink); margin-bottom: .5em; }
-.f-name { display: flex; align-items: center; gap: 10px; }
-.f-mark { flex: none; width: 30px; height: 30px; }
+.f-name { display: flex; align-items: center; gap: 6px; }
+.f-mark { flex: none; width: 36px; height: 36px; margin-left: -7px; }
 .f-head { font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
 address { font-style: normal; line-height: 1.6; }
 .f-links { list-style: none; padding: 0; margin: 0; columns: 2; }
 .f-links li { margin-bottom: 4px; }
 .f-links a, .f-uni a { color: var(--muted); }
 .f-links a:hover, .f-uni a:hover { color: var(--purple); }
-.uni-logo { display: inline-block; margin-bottom: 10px; }
+.uni-logo { display: inline-block; margin-bottom: 36px; }
 .uni-logo img { width: 132px; }
 .f-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--rule);
   padding-top: 14px; padding-bottom: 22px; font-size: .84rem; color: var(--faint); }
@@ -266,7 +261,6 @@ address { font-style: normal; line-height: 1.6; }
   .collab, .f-links { columns: 1; }
   .pi-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .pi-photo img { width: 200px; }
-  .pi-metrics { gap: 10px 24px; }
   .m-src { flex-basis: 100%; margin-left: 0; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .courses li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -287,3 +281,12 @@ address { font-style: normal; line-height: 1.6; }
   .uni-bar, .site-nav, .nav-toggle, .filters, .pub-links, .site-footer { display: none !important; }
   body { font-size: 11pt; }
 }
+
+/* ---------- code and data ---------- */
+.releases { list-style: none; margin: 0 0 2.2em; padding: 0; max-width: 52rem; }
+.releases li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.releases li:last-child { border-bottom: 0; }
+.releases p { margin: 0; }
+.r-name { font-weight: 600; font-size: 1.08rem; }
+.r-text { margin-top: 2px !important; }
+.r-paper { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin-top: 4px !important; }

@@ -7,6 +7,7 @@
 </section>
 <section>
   <div class="wrap">
+    <h2 class="vh">All news items</h2>
     <ul class="news news-full">
     {% for n in news %}
       <li><span class="news-date">{{ n.date | date }}</span><span class="news-text">{{ n.text }}</span></li>

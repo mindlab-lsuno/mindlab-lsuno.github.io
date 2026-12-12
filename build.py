@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the MIND Lab website.
+"""Build the MiND Lab website.
 
     python3 build.py            # writes the site to _site/
     python3 -m http.server -d _site 8000
@@ -119,6 +119,7 @@ def main():
     research = load("research")
     people = load("people")
     teaching = load("teaching")
+    code = load("code")
 
     by_key = {p["key"]: p for p in pubs}
     for p in pubs:
@@ -134,6 +135,11 @@ def main():
         if missing:
             raise SystemExit(f"research.yml: unknown publication keys {missing}")
         area["paper_list"] = [by_key[k] for k in area["papers"]]
+    for item in code["software"] + code["datasets"]:
+        missing = [k for k in item.get("papers", []) if k not in by_key]
+        if missing:
+            raise SystemExit(f"code.yml: unknown publication keys {missing}")
+        item["paper_list"] = [by_key[k] for k in item.get("papers", [])]
 
     years = sorted({p["year"] for p in pubs if not p.get("earlier")}, reverse=True)
     main_pubs = [p for p in pubs if not p.get("earlier")]
@@ -163,6 +169,7 @@ def main():
         "people/index.html": ("people.html", dict(people=people)),
         "publications/index.html": ("publications.html", dict(years=years, pubs=main_pubs, earlier=earlier,
                                                                counts=counts)),
+        "code/index.html": ("code.html", dict(code=code)),
         "teaching/index.html": ("teaching.html", dict(teaching=teaching)),
         "news/index.html": ("news.html", dict(news=news)),
         "join/index.html": ("join.html", dict()),
@@ -175,7 +182,7 @@ def main():
     for out_path, (tpl, ctx) in pages.items():
         depth = out_path.count("/")
         root = site["baseurl"] if out_path == "404.html" else "../" * depth
-        page = out_path.split("/")[0].replace(".html", "") if depth else "home"
+        page = "home" if out_path == "index.html" else out_path.split("/")[0].replace(".html", "")
         text = env.get_template(tpl).render(root=root, page=page, **common, **ctx)
         text = text.replace("{root}", root)          # placeholder usable inside YAML text
         dest = OUT / out_path
