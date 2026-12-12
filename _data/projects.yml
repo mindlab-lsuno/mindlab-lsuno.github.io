@@ -1,0 +1,162 @@
+# Project pages (projects/<id>/). Numbers come from each paper's abstract or result tables; cite the table when you add one.
+# "paper" is a BibTeX key from publications.yml. "featured: true" puts the project on the home page (three at most).
+# figure: csdd (defect tiles), vorticity (flow animation), chart_fortress (accuracy against size), or leave out.
+- id: fortress
+  name: FORTRESS
+  title: Real-time infrastructure defect segmentation with adaptive Kolmogorov&ndash;Arnold networks
+  area: inspection
+  featured: true
+  paper: thrainer2026fortress
+  card: Defect segmentation for culvert and sewer inspection video that is accurate and small enough for real-time use.
+  key: 2.9&nbsp;M parameters, mean IoU 0.677 on CSDD
+  status: Published in IEEE Transactions on Systems, Man, and Cybernetics&#58; Systems, 2026
+  motivation: >-
+    Crawlers record hours of CCTV video inside culverts and sewer pipes. A model that marks cracks, holes
+    and displaced joints has to be accurate on small, rare defects and fast enough to run during or right
+    after an inspection. Large encoder-decoder networks such as U-Net are accurate but heavy.
+  approach: >-
+    FORTRESS combines depthwise separable convolutions with Kolmogorov&ndash;Arnold network layers, placed only
+    in the deep encoder stages where they pay for their cost. Multi-scale attention fuses spatial, channel
+    and KAN-enhanced features across the decoder levels.
+  findings:
+    - Parameters fall by 91%, from 31.04&nbsp;M for U-Net to 2.89&nbsp;M, and compute from 13.69 to 1.17 GFLOPs.
+    - On CSDD, mean IoU 0.677 and F1 0.793 (with background), the best of the 17 models compared. SA-UNet and Attention U-Net follow at 0.669.
+    - On the public S2DS dataset, also the best, with mean IoU 0.697 and F1 0.807.
+    - About three times faster inference than U-Net, and 110 frames per second on an NVIDIA A100 GPU.
+  contributors:
+    - {name: Christina Thrainer, note: "first author; visiting scholar from Graz University of Technology"}
+    - {name: Md Meftahul Ferdaus}
+    - {name: Mahdi Abdelguerfi, note: GulfSCEI}
+    - {name: Christian Guetl, note: Graz University of Technology}
+    - {name: "Steven Sloan, Anton Netchaev, Kendall N. Niles and Ken Pathak", note: U.S. Army Engineer Research and Development Center}
+  links:
+    - {label: Paper, url: "https://doi.org/10.1109/TSMC.2026.3732985"}
+    - {label: arXiv, url: "https://arxiv.org/abs/2507.12675"}
+  data:
+    - {name: "CSDD: Culvert-Sewer Defect Dataset", access: Not publicly available}
+    - {name: "S2DS: Structural Defects Dataset", url: "https://github.com/ben-z-original/s2ds"}
+  figure: [csdd, chart_fortress]
+
+- id: spectranet
+  name: SpectraNet
+  title: Stable autoregressive neural operators for PDE surrogates
+  area: surrogates
+  featured: true
+  paper: noguera2026bridging
+  card: A neural operator that keeps long autoregressive forecasts of fluid flow stable while staying small and fast.
+  key: Bounded 100-step rollouts where FNO diverges
+  status: Preprint, arXiv 2605.09096, 2026
+  motivation: >-
+    A neural surrogate forecasts a physical field one step at a time and feeds each prediction back as the
+    next input. Spectral operators such as the Fourier Neural Operator (FNO) work at any grid resolution, but
+    their errors compound and long rollouts can diverge. U-Net operators are more stable but lose that
+    resolution independence.
+  approach: >-
+    SpectraNet places truncated spectral convolutions inside a U-Net hierarchy. A residual-target spectral
+    block, trained with a semigroup-consistency loss, changes error growth from exponential to linear in time.
+    The size of the spectral path does not depend on the grid size.
+  findings:
+    - Relative L2 error of 0.0822 on Navier&ndash;Stokes (viscosity 10<sup>&minus;5</sup>, 64&times;64) with 2.04&nbsp;M parameters, compared with 16 published neural-operator baselines under one protocol.
+    - 2.33 times fewer parameters than a standard FNO with about 20% lower error, and better than FNO on 5 of 6 PDE benchmarks.
+    - Trained at 128&times;128, an error of 0.0724, where FNO rises to 0.3080.
+    - Free rollouts stay bounded to 100 steps, while FNO diverges on all 200 test trajectories.
+    - Under 200&nbsp;ms per forecast on a consumer CPU at batch size 1.
+  contributors:
+    - {name: Enrique Hern&aacute;ndez Noguera, note: "first author; research assistant, GulfSCEI"}
+    - {name: Md Meftahul Ferdaus}
+    - {name: Elias Ioup, note: U.S. Naval Research Laboratory}
+    - {name: Mahdi Abdelguerfi, note: GulfSCEI}
+    - {name: Julian Simeonov}
+  links:
+    - {label: arXiv, url: "https://arxiv.org/abs/2605.09096"}
+  figure: [vorticity]
+  figure_note: >-
+    A test problem of the kind SpectraNet learns to forecast: decaying two-dimensional turbulence from the
+    site's own pseudo-spectral solver. This is a simulation, not output from SpectraNet.
+
+- id: deltaseg
+  name: DeltaSeg
+  title: Multi-class structural defect segmentation with tiered attention
+  area: inspection
+  paper: noguera2026deltaseg
+  card: A segmentation network for many defect types at once, built for extreme class imbalance and fine boundaries.
+  key: Defect mean IoU 76.75% on CSDD with 7.14&nbsp;M parameters
+  status: Preprint, arXiv 2604.18745, 2026
+  motivation: >-
+    Inspection images contain many kinds of damage, a few classes dominate the pixels, and a useful mask
+    needs precise boundaries. Models that do well on the common classes often miss the rare ones.
+  approach: >-
+    DeltaSeg is a U-shaped encoder-decoder with attention at three tiers: squeeze-and-excitation attention in
+    the encoder, coordinate attention and atrous spatial pyramid pooling at the bottleneck, and Deep Delta
+    Attention in the skip connections, where a learned delta operator suppresses nuisance features.
+    Auxiliary heads at several scales add deep supervision.
+  findings:
+    - Better than 12 competing architectures, including U-Net, SA-UNet, UNet3+, SegFormer, Swin-UNet and Mobile-UNETR, on both datasets.
+    - S2DS (7 classes) defect mean IoU 70.46% and F1 83.99% with 7.14&nbsp;M parameters. The strongest competitor, SA-UNet, reaches 70.27% and 83.45%.
+    - CSDD (9 classes) defect mean IoU 76.75% and F1 87.61%. The strongest competitor, UNet3+, reaches 74.22% and 86.14% with 25.59&nbsp;M parameters.
+  contributors:
+    - {name: Enrique Hern&aacute;ndez Noguera, note: "first author; research assistant, GulfSCEI"}
+    - {name: Md Meftahul Ferdaus}
+    - {name: Elias Ioup, note: U.S. Naval Research Laboratory}
+    - {name: Mahdi Abdelguerfi, note: GulfSCEI}
+  links:
+    - {label: arXiv, url: "https://arxiv.org/abs/2604.18745"}
+  data:
+    - {name: "S2DS: Structural Defects Dataset", url: "https://github.com/ben-z-original/s2ds"}
+    - {name: "CSDD: Culvert-Sewer Defect Dataset", access: Not publicly available}
+
+- id: kanice
+  name: KANICE
+  title: Kolmogorov&ndash;Arnold networks with interactive convolutional elements
+  area: efficient
+  paper: ferdaus2024kanice
+  card: A convolutional classifier with Kolmogorov&ndash;Arnold layers, and a compact variant for small devices.
+  key: "KANICE-mini: 90.00% on SVHN with 2.34&nbsp;M parameters"
+  status: Published in the Proceedings of the 4th International Conference on AI-ML Systems, 2024
+  motivation: >-
+    Kolmogorov&ndash;Arnold networks replace fixed activation functions with learned one-dimensional functions.
+    It was an open question whether they help convolutional image classifiers, and at what cost in parameters.
+  approach: >-
+    KANICE combines interactive convolutional blocks, which adapt feature extraction to the input, with
+    KAN linear layers inside a CNN. KANICE-mini is a compact variant with about a tenth of the parameters.
+  findings:
+    - Tested on MNIST, Fashion-MNIST, EMNIST and SVHN against standard CNNs, CNN-KAN hybrids and interactive-block variants, and more accurate than all of them.
+    - 99.35% accuracy on MNIST and 90.05% on SVHN.
+    - KANICE-mini reaches 90.00% on SVHN with 2.34&nbsp;M parameters, against 25.43&nbsp;M for KANICE.
+  contributors:
+    - {name: Md Meftahul Ferdaus, note: first author}
+    - {name: Mahdi Abdelguerfi, note: GulfSCEI}
+    - {name: Elias Ioup, note: U.S. Naval Research Laboratory}
+    - {name: "David Dobson, Kendall N. Niles, Ken Pathak and Steven Sloan"}
+  links:
+    - {label: Paper, url: "https://doi.org/10.1145/3703412.3703427"}
+    - {label: arXiv, url: "https://arxiv.org/abs/2410.17172"}
+    - {label: Code, url: "https://github.com/m-ferdaus/kanice"}
+
+- id: xfuzz
+  name: X-Fuzz
+  title: An evolving and interpretable neuro-fuzzy learner for data streams
+  area: reliability
+  featured: true
+  paper: ferdaus2024x
+  card: An online learner that adapts to drifting data streams and explains each of its predictions.
+  key: 98.04% accuracy in online runway-exit prediction
+  status: Published in IEEE Transactions on Artificial Intelligence, 2024
+  motivation: >-
+    Evolving neuro-fuzzy systems learn from non-stationary data streams and adapt to concept drift, but the
+    linear rule consequents of Takagi&ndash;Sugeno models make their predictions hard to explain. That limits
+    their use where a person has to trust and check each decision.
+  approach: >-
+    X-Fuzz adds and prunes fuzzy rules as the stream arrives, builds local explanations of its predictions
+    into learning, and measures how good those explanations are. It is evaluated test-then-train
+    (prequential analysis) on non-stationary streams.
+  findings:
+    - In online runway-exit prediction with real aviation data, 98.04% accuracy, 6.7% above recent methods.
+    - Explanations come with each prediction and are evaluated, rather than added after training.
+  contributors:
+    - {name: Md Meftahul Ferdaus, note: first author}
+    - {name: Tanmoy Dam}
+    - {name: "Sameer Alam and Duc-Thinh Pham", note: "Air Traffic Management Research Institute, Nanyang Technological University"}
+  links:
+    - {label: Paper, url: "https://doi.org/10.1109/tai.2024.3363116"}
+    - {label: Code, url: "https://github.com/m-ferdaus/X_Fuzz"}

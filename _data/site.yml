@@ -26,10 +26,11 @@ address:
   - New Orleans, LA 70148, USA
 
 # Number of papers marked selected: true that appear on the home page (in publications.yml order).
-home_selected: 4
+home_selected: 5
 
 nav:
   - {title: Research, path: research/}
+  - {title: Projects, path: projects/}
   - {title: People, path: people/}
   - {title: Publications, path: publications/}
   - {title: Code and data, path: code/}
@@ -38,9 +39,19 @@ nav:
   - {title: Join us, path: join/}
 
 topics:
-  sciml: Neural surrogates
-  vision: Infrastructure vision
-  trust: Reliable AI
+  sciml: Scientific ML
+  vision: Computer vision
+  trust: Trustworthy AI
   adaptive: Efficient and adaptive learning
-  forecast: Forecasting and energy
+  forecast: Time-series forecasting
   control: Learning-based control
+
+# Home page, "Research partners and support". Institutions only; no logos.
+partners:
+  - {name: U.S. Army Engineer Research and Development Center (ERDC), note: "Vicksburg, Mississippi. Culvert and sewer inspection, infrastructure vision."}
+  - {name: U.S. Naval Research Laboratory, note: "Center for Geospatial Sciences, Stennis Space Center. Ocean forecasting and neural surrogates."}
+  - {name: Canizaro Livingston Gulf States Center for Environmental Informatics (GulfSCEI), note: "LSU New Orleans. Host of the lab's work before 2027."}
+  - {name: Graz University of Technology, note: "Visiting research supported by the Austrian Marshall Plan Foundation."}
+  - {name: UNSW Canberra, note: "Time-series forecasting and evolving learning systems."}
+  - {name: Nanyang Technological University, note: "Singapore. Interpretable evolving models and robust few-shot learning."}
+  - {name: Georgia Institute of Technology and Emory University, note: "Robust few-shot learning and evolving neuro-fuzzy systems."}

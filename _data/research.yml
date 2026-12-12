@@ -1,11 +1,14 @@
-# Research areas. "papers" are BibTeX keys from publications.yml (shown under each area).
+# Research areas, in page order. "papers" are BibTeX keys from publications.yml (three representative papers).
+# "projects" are ongoing lines of work; "project" links one to a page in projects.yml.
+# "resources" are software and datasets; give "url" only for public ones, "access" for restricted ones.
+# figure.src: vorticity (flow animation), csdd (defect tiles) or chart_fortress (accuracy against model size).
 - id: surrogates
   tag: sciml
-  title: Neural surrogates for physical systems
+  title: Scientific Machine Learning and Neural Operators
   summary: >-
-    Hydraulic, wave and ocean models are accurate but expensive to run. We train neural operators and
-    physics-regularized networks to reproduce their outputs, and we test whether the learned forecasts
-    stay stable over long rollouts.
+    Hydraulic, wave and ocean models are accurate but slow to run. We train neural operators and
+    physics-regularized networks to reproduce them, and test whether the learned forecasts stay stable over
+    long rollouts.
   body:
     - >-
       Flood and coastal planning in Louisiana depends on numerical solvers such as HEC-RAS for river
@@ -13,32 +16,36 @@
       planners can afford only a limited number of scenarios, and forecasts cannot be refreshed as
       often as new observations arrive.
     - >-
-      We build neural surrogates that learn a solver's response from its own simulations and from
-      field measurements. Recent work includes SpectraNet, which joins spectral operator layers with a
-      U-Net hierarchy to keep autoregressive PDE forecasts stable, a learned operator for HEC-RAS 2D
-      water-surface elevation, and physics-regularized forecasts of buoy measurements. A longer-term
-      aim is to recover the governing equations from data together with their uncertainty, so that a
-      learned model can be checked against known physics.
+      We build neural surrogates that learn a solver's response from its own simulations and from field
+      measurements. A longer-term aim is to recover the governing equations from data together with their
+      uncertainty, so that a learned model can be checked against known physics.
+  projects:
+    - {text: "SpectraNet: spectral operator layers inside a U-Net hierarchy, for stable autoregressive PDE forecasts.", project: spectranet}
+    - {text: "A learned operator for HEC-RAS 2D water-surface elevation, as a fast stand-in for river hydraulics runs."}
+    - {text: "Physics-regularized forecasts of ocean buoy measurements."}
   questions:
     - How long can an autoregressive surrogate run before its error grows, and which parts of the architecture control this?
     - Which physical constraints help a model trained on few observations, and which only slow training down?
     - Can an equation learned from noisy data come with a guarantee that it matches the true dynamics?
   figure:
     src: vorticity
-    alt: Vorticity field of two-dimensional turbulence, with violet and cyan vortices of opposite sign.
+    alt: Vorticity field of two-dimensional turbulence, with purple and gold vortices of opposite sign.
     caption: >-
       Vorticity in decaying two-dimensional turbulence, computed with a pseudo-spectral Navier&ndash;Stokes
-      solver at 384&times;384 resolution (violet and cyan mark opposite rotation). Learning to forecast
-      fields like this is a standard test for neural PDE surrogates. The script is in the site repository.
-  papers: [noguera2026bridging, holmberg2026learned, ferdaus2025comprehensive, schmidt2024physics, pokhrel2025multi, pan2021transfer]
+      solver at 384&times;384 resolution (purple and gold mark opposite rotation). Learning to forecast
+      fields like this is a standard test for neural PDE surrogates. The
+      <a href="https://github.com/mindlab-lsuno/mindlab-lsuno.github.io/blob/main/tools/ns_vorticity_loop.py">simulation script</a>
+      is in the site repository.
+  papers: [noguera2026bridging, holmberg2026learned, schmidt2024physics]
+  resources: []
 
 - id: inspection
   tag: vision
-  title: Visual inspection of infrastructure
+  title: Computer Vision and Autonomous Inspection
   summary: >-
     Robotic crawlers record hours of CCTV video inside culverts and sewer pipes. We build segmentation
-    models that find cracks, holes, roots and displaced joints in that video and run on the
-    vehicle's embedded computer.
+    models that find cracks, holes, roots and displaced joints in that video and run on the vehicle's
+    embedded computer.
   body:
     - >-
       Culverts and storm sewers are inspected by crawlers that record CCTV video. Reviewing this video by
@@ -48,10 +55,12 @@
       With the U.S. Army Engineer Research and Development Center (ERDC), the group assembled the
       Culvert-Sewer Defect Dataset (CSDD) and developed a series of segmentation models for it, from
       DAU-Net and an imbalance-aware feature pyramid network to SHARP-Net and FORTRESS. FORTRESS
-      places Kolmogorov&ndash;Arnold layers only in the deep encoder stages. It has 2.9&nbsp;M parameters, runs
-      about three times faster than U-Net and processes 26 frames per second on a Jetson Orin Nano.
-      Newer projects cover few-shot segmentation of rare defect classes and vision-language models
-      small enough to run on inspection hardware.
+      places Kolmogorov&ndash;Arnold layers only in the deep encoder stages. It has 2.9&nbsp;M parameters,
+      about a tenth of U-Net's, and runs about three times faster.
+  projects:
+    - {text: "DeltaSeg: multi-class defect segmentation with tiered attention, tested on S2DS and CSDD.", project: deltaseg}
+    - {text: "Few-shot segmentation of rare defect classes from a handful of labeled frames."}
+    - {text: "Vision-language models small enough to run on inspection hardware."}
   questions:
     - How should a model treat defect classes that appear in only a handful of frames?
     - Where in a network does extra capacity improve accuracy, and where does it only add latency?
@@ -60,11 +69,14 @@
     caption: >-
       FORTRESS predictions on CSDD images. Top row, a hole and a fracture. Bottom row, a pipe joint
       and a crack. The shaded region is the predicted mask. Images from Thrainer et al., IEEE TSMC 2026.
-  papers: [thrainer2026fortress, alshawi2025imbalance, alshawi2025sharp, alshawi2025dau, noguera2026deltaseg, thrainer2025attention, lopez2026edge]
+  papers: [thrainer2026fortress, noguera2026deltaseg, alshawi2025imbalance]
+  resources:
+    - {name: "CSDD: Culvert-Sewer Defect Dataset", access: Not publicly available, note: "Pixel-level defect labels for culvert and sewer CCTV frames."}
+    - {name: "S2DS: Structural Defects Dataset", url: "https://github.com/ben-z-original/s2ds", note: "Public dataset from Bauhaus-Universit&auml;t Weimar, used in DeltaSeg and FORTRESS."}
 
 - id: reliability
   tag: trust
-  title: Reliable and trustworthy AI
+  title: Trustworthy and Robust Artificial Intelligence
   summary: >-
     A model that scores well on a benchmark can still fail on shifted data or under adversarial
     noise, often without any sign that it is wrong. We study these failures in vision models and in
@@ -77,18 +89,21 @@
       embedding predictive architectures examines them for autonomous vehicles.
     - >-
       On the methods side, the group has built few-shot classifiers that hold their accuracy under
-      adversarial and natural corruptions (ANROT-HELANet) and explainable few-shot models for remote
-      sensing.
-      Current work measures how well a model's confidence holds up under distribution shift and
-      re-tests published evaluations of language models under controlled conditions.
+      adversarial and natural corruptions (ANROT-HELANet), explainable few-shot models for remote
+      sensing, and X-Fuzz, an online learner that explains its own predictions.
+  projects:
+    - {text: "Measuring whether a model's confidence still holds after the data distribution shifts."}
+    - {text: "Repeating published evaluations of language models and agents under controlled conditions."}
   questions:
     - Does a model's confidence still mean anything after the data distribution shifts?
     - Which reported results for language models and agents hold up when the evaluation is repeated under controlled conditions?
-  papers: [ferdaus2026trustworthy, ferdaus2026joint, lee2026anrot, lee2024unlocking, boonlia2022improving]
+  papers: [ferdaus2026trustworthy, lee2026anrot, ferdaus2026joint]
+  resources:
+    - {name: X-Fuzz, url: "https://github.com/m-ferdaus/X_Fuzz", note: "Interpretable evolving learner for data streams."}
 
 - id: efficient
   tag: adaptive
-  title: Efficient and adaptive learning
+  title: Efficient, Continual, and Adaptive Learning
   summary: >-
     Many of our models must run on small devices or learn from data that arrive as a stream. We design
     compact networks and learners that add or remove their own structure as the data change.
@@ -100,10 +115,50 @@
     - >-
       The same concern with size and adaptivity shapes our deep models. KANICE adds
       Kolmogorov&ndash;Arnold layers to convolutional networks, X-Fuzz is an interpretable evolving learner
-      for data streams, and VeloxNet and WACEfNet are compact classifiers for embedded hardware. We also
-      study online continual learning, where a model has to learn new classes from a stream without
-      forgetting the old ones.
+      for data streams, and VeloxNet and WACEfNet are compact classifiers for embedded hardware.
+  projects:
+    - {text: "KANICE: Kolmogorov&ndash;Arnold layers in convolutional image classifiers, with a compact variant.", project: kanice}
+    - {text: "Online continual learning: learning new classes from a stream without forgetting the old ones."}
+    - {text: "Compact classifiers for embedded hardware (VeloxNet, WACEfNet)."}
   questions:
     - How small can a model become before its accuracy on rare classes drops?
     - When should a learner change its own architecture during deployment?
-  papers: [ferdaus2024x, ferdaus2024kanice, lee2024hela, ferdaus2025widened, ferdaus2026veloxnet, dam2023scalable, ferdaus2019palm, ferdaus2020pac]
+  figure:
+    src: chart_fortress
+    caption: >-
+      Accuracy against model size for 17 segmentation models on CSDD. FORTRESS reaches the highest mean IoU
+      (0.677) with 2.89&nbsp;M parameters. Point to a marker for its numbers. Data: Thrainer et al., IEEE TSMC 2026, Table I.
+  papers: [ferdaus2024kanice, ferdaus2024x, ferdaus2025widened]
+  resources:
+    - {name: KANICE, url: "https://github.com/m-ferdaus/kanice", note: "Kolmogorov&ndash;Arnold layers with interactive convolutional elements."}
+    - {name: WACEfNet, url: "https://github.com/m-ferdaus/WACEfNet", note: "Widened attention-enhanced atrous convolutional network for embedded vision."}
+    - {name: X-Fuzz, url: "https://github.com/m-ferdaus/X_Fuzz", note: "Evolving neuro-fuzzy learner for data streams."}
+
+- id: forecasting
+  tag: forecast
+  title: Time-Series Forecasting and Foundation Models
+  summary: >-
+    Energy, ocean and computing systems produce long, noisy time series. We build forecasting models for
+    wind power, electricity load and ocean conditions, and test how well pretrained time-series
+    foundation models transfer to new domains.
+  body:
+    - >-
+      Forecasts drive decisions in energy markets, grid operation and coastal planning, but the data drift
+      with seasons, weather and changes in the systems being measured. Dr. Ferdaus's work here began with
+      learners that update online, such as a type-2 parsimonious learning machine for stock indices, and
+      now includes deep models for wind power and electricity load built with colleagues at UNSW Canberra.
+    - >-
+      Pretrained time-series foundation models promise forecasts without task-specific training. Our review
+      in Renewable and Sustainable Energy Reviews examines them for clean energy forecasting, and a 2026
+      M.S. thesis supervised by Dr. Ferdaus benchmarked their zero-shot transfer to datacenter operational
+      telemetry. We also study Kolmogorov&ndash;Arnold networks as forecasting architectures.
+  projects:
+    - {text: "Benchmarks of time-series foundation models on operational data outside their training domains."}
+    - {text: "Ocean parameter forecasting that combines several data sources under physical constraints."}
+    - {text: "Kolmogorov&ndash;Arnold networks for time-series forecasting."}
+  questions:
+    - When does a pretrained foundation model beat a small model trained on the target series, and when does it not?
+    - How should a forecaster notice and adapt to drift in the series it is forecasting?
+    - Can forecasts of physical quantities respect known physical limits without losing accuracy?
+  papers: [ferdaus2026foundation, sarkar2026aspen, ferdaus2026kolmogorov]
+  resources: []

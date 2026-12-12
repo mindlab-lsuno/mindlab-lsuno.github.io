@@ -1,5 +1,6 @@
-# Code released with lab papers, and public datasets used in lab papers.
-# "papers" are BibTeX keys from publications.yml. Add an entry only when the repository or dataset page is public.
+# Code released with lab papers, and datasets used in lab papers.
+# "papers" are BibTeX keys from publications.yml. Give "url" only when the repository or dataset page is public;
+# for a dataset that cannot be shared, give "access" instead.
 # For a dataset made by another group, give its original paper under "source"; "papers" then lists our work that uses it.
 software:
   - name: KANICE
@@ -32,3 +33,10 @@ datasets:
       year: 2022
       url: https://doi.org/10.1007/978-3-031-16788-1_21
     papers: [noguera2026deltaseg]
+  - name: "CSDD: Culvert-Sewer Defect Dataset"
+    text: >-
+      CCTV frames from culvert and sewer pipe inspections with pixel-level labels for nine classes, assembled by the
+      group with the U.S. Army Engineer Research and Development Center. It is the main benchmark in our
+      infrastructure vision papers.
+    access: Not publicly available.
+    papers: [alshawi2025imbalance, thrainer2026fortress, noguera2026deltaseg]

@@ -10,13 +10,8 @@ director:
     - {label: GitHub, url: "https://github.com/m-ferdaus"}
     - {label: LinkedIn, url: "https://www.linkedin.com/in/md-meftahul-ferdaus"}
     - {label: ResearchGate, url: "https://www.researchgate.net/profile/Md-Meftahul-Ferdaus-2/"}
-  # Google Scholar numbers shown on the People page. Copy them from the Scholar profile and update as_of.
-  metrics:
-    citations: 2272
-    h_index: 23
-    i10_index: 44
-    as_of: December 2026
-    url: "https://scholar.google.com/citations?user=1IOdoKAAAAAJ&hl=en"
+  interests: [Scientific machine learning and neural operators, Kolmogorov&ndash;Arnold networks, Computer vision for infrastructure inspection,
+              Time-series forecasting, Concept drift and continual learning, Trustworthy AI]
   bio:
     - >-
       Md Meftahul Ferdaus joins the Department of Computer Science at LSU New Orleans as an Assistant Professor
@@ -25,30 +20,24 @@ director:
       working on automated culvert and sewer inspection with the U.S. Army Corps of Engineers and on ocean
       forecasting with the U.S. Naval Research Laboratory.
     - >-
-      Before moving to New Orleans, Dr. Ferdaus was a research fellow at the Air Traffic Management Research
-      Institute of Nanyang Technological University (2022&ndash;2023) and built explainable models for air traffic
-      controllers. From 2020 to 2022 Dr. Ferdaus was a research scientist at the Institute for Infocomm Research (I2R),
-      A*STAR, in Singapore, combining physics-based device modeling with machine learning to locate failures in
-      nanoscale transistors. Dr. Ferdaus received a Ph.D. from the University of New South Wales,
-      Canberra, in 2019 for work on evolving learning algorithms for the identification and control of unmanned
-      aerial vehicles.
-  appointments:
-    - {years: "2027&ndash;", text: "Assistant Professor, Department of Computer Science, LSU New Orleans"}
-    - {years: "2023&ndash;2026", text: "Postdoctoral Research Scientist, GulfSCEI, Department of Computer Science, LSU New Orleans"}
-    - {years: "2022&ndash;2023", text: "Research Fellow, Air Traffic Management Research Institute, Nanyang Technological University, Singapore"}
-    - {years: "2020&ndash;2022", text: "Research Scientist, Institute for Infocomm Research (I2R), A*STAR, Singapore"}
-  education:
-    - {years: "2019", text: "Ph.D. in Mechanical Engineering, The University of New South Wales, Canberra"}
-    - {years: "2015", text: "M.Sc. in Mechatronics Engineering, International Islamic University Malaysia"}
-    - {years: "2011", text: "B.Sc. in Electrical and Electronic Engineering, Rajshahi University of Engineering &amp; Technology, Bangladesh"}
-  service: >-
-    Reviewer for IEEE Transactions on Neural Networks and Learning Systems, IEEE Transactions on Cybernetics,
-    ACM Computing Surveys, Expert Systems with Applications and Applied Soft Computing.
-
+      Before moving to New Orleans, Dr. Ferdaus held research positions at Nanyang Technological University and
+      at A*STAR in Singapore. Dr. Ferdaus received a Ph.D. from the University of New South Wales, Canberra, in 2019
+      for work on evolving learning algorithms for unmanned aerial vehicles.
+  cv_url: "https://mferdaus.com"
 # Students. Move people between lists as they join or graduate.
-members: []   # MiND Lab students from 2027 onward: {name, role, years, topic, url}
-
-alumni:
+members: []   # MiND Lab students from 2027 onward: {name, role, topic}
+mentored:     # students Dr. Ferdaus currently mentors or co-supervises outside the lab
+  - name: Austin B. Schmidt
+    role: Graduate research assistant, LSU New Orleans, since 2024
+    topic: Physics-regularized forecasting of ocean buoy measurements.
+  - name: Gao Yu Lee
+    role: Ph.D. student, Nanyang Technological University (co-supervised)
+    topic: Explainable and robust few-shot learning for remote sensing (HELA-VFA, ANROT-HELANet).
+visitors:
+  - name: Christina Thrainer
+    role: Visiting scholar from Graz University of Technology, 2024
+    topic: First author of FORTRESS. Supported by the Austrian Marshall Plan Foundation.
+previous:     # students supervised before the lab opened in 2027
   - name: Rasha Alshawi
     role: Ph.D. in Computer Science, 2025 (Dr. Ferdaus and Dr. Mahdi Abdelguerfi as co-major professors)
     topic: >-
@@ -62,21 +51,9 @@ alumni:
     topic: >-
       Thesis: <em>Zero-Shot Transfer of Foundation Time-Series Forecasters to Datacenter Operational Telemetry:
       A Benchmark Study</em>.
-
-mentees:
   - name: Enrique Hern&aacute;ndez Noguera
     role: Research assistant, GulfSCEI, 2025&ndash;2026
     topic: First author of DeltaSeg (structural defect segmentation) and SpectraNet (autoregressive PDE surrogates).
-  - name: Austin B. Schmidt
-    role: Graduate research assistant, LSU New Orleans, 2024&ndash;
-    topic: Physics-regularized forecasting of ocean buoy measurements.
-  - name: Christina Thrainer
-    role: Visiting scholar from Graz University of Technology, 2024
-    topic: First author of FORTRESS. Supported by the Austrian Marshall Plan Foundation.
-  - name: Gao Yu Lee
-    role: Ph.D. student, Nanyang Technological University (co-supervised)
-    topic: Explainable and robust few-shot learning for remote sensing (HELA-VFA, ANROT-HELANet).
-
 collaborators:
   - {name: Mahdi Abdelguerfi, org: "Canizaro Livingston Gulf States Center for Environmental Informatics, LSU New Orleans"}
   - {name: Elias Ioup, org: "Center for Geospatial Sciences, U.S. Naval Research Laboratory"}
