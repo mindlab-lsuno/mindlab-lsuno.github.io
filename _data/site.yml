@@ -52,5 +52,6 @@ partners:
   - {name: U.S. Naval Research Laboratory, note: "Center for Geospatial Sciences, Stennis Space Center. Ocean forecasting and neural surrogates."}
   - {name: Canizaro Livingston Gulf States Center for Environmental Informatics (GulfSCEI), note: "LSU New Orleans. Host of the lab's work before 2027."}
   - {name: Graz University of Technology, note: "Visiting research supported by the Austrian Marshall Plan Foundation."}
-  - {name: UNSW Canberra, note: "Evolving learning systems for identification and control."}
+  - {name: UNSW Canberra, note: "Time-series forecasting and evolving learning systems."}
   - {name: Nanyang Technological University, note: "Singapore. Interpretable evolving models and robust few-shot learning."}
+  - {name: Georgia Institute of Technology and Emory University, note: "Robust few-shot learning and evolving neuro-fuzzy systems."}

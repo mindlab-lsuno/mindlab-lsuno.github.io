@@ -43,6 +43,9 @@ visitors:
   - name: Christina Thrainer
     role: Visiting scholar from Graz University of Technology, 2024
     topic: First author of FORTRESS. Supported by the Austrian Marshall Plan Foundation.
+  - name: Enrique Hern&aacute;ndez Noguera
+    role: Visiting student, GulfSCEI, 2025&ndash;2026
+    topic: First author of DeltaSeg (structural defect segmentation) and SpectraNet (autoregressive PDE surrogates).
 previous:     # students supervised before the lab opened in 2027
   - name: Rasha Alshawi
     role: Ph.D. in Computer Science, 2025 (Dr. Ferdaus and Dr. Mahdi Abdelguerfi as co-major professors)
@@ -57,12 +60,11 @@ previous:     # students supervised before the lab opened in 2027
     topic: >-
       Thesis: <em>Zero-Shot Transfer of Foundation Time-Series Forecasters to Datacenter Operational Telemetry:
       A Benchmark Study</em>.
-  - name: Enrique Hern&aacute;ndez Noguera
-    role: Research assistant, GulfSCEI, 2025&ndash;2026
-    topic: First author of DeltaSeg (structural defect segmentation) and SpectraNet (autoregressive PDE surrogates).
 collaborators:
   - {name: Mahdi Abdelguerfi, org: "Canizaro Livingston Gulf States Center for Environmental Informatics, LSU New Orleans"}
   - {name: Elias Ioup, org: "Center for Geospatial Sciences, U.S. Naval Research Laboratory"}
   - {name: "Steven Sloan, Kendall N. Niles, Ken Pathak and Anton Netchaev", org: "U.S. Army Engineer Research and Development Center"}
   - {name: Christian Guetl, org: "Institute of Interactive Systems and Data Science, Graz University of Technology"}
+  - {name: Tanmoy Dam, org: "Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University"}
   - {name: Sreenatha G. Anavatti, org: "School of Engineering and Technology, UNSW Canberra"}
+  - {name: Md Rasel Sarkar, org: "UNSW Canberra"}

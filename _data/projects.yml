@@ -62,7 +62,7 @@
     - Free rollouts stay bounded to 100 steps, while FNO diverges on all 200 test trajectories.
     - Under 200&nbsp;ms per forecast on a consumer CPU at batch size 1.
   contributors:
-    - {name: Enrique Hern&aacute;ndez Noguera, note: "first author; research assistant, GulfSCEI"}
+    - {name: Enrique Hern&aacute;ndez Noguera, note: "first author; visiting student, GulfSCEI"}
     - {name: Md Meftahul Ferdaus}
     - {name: Elias Ioup, note: U.S. Naval Research Laboratory}
     - {name: Mahdi Abdelguerfi, note: GulfSCEI}
@@ -95,7 +95,7 @@
     - S2DS (7 classes) defect mean IoU 70.46% and F1 83.99% with 7.14&nbsp;M parameters. The strongest competitor, SA-UNet, reaches 70.27% and 83.45%.
     - CSDD (9 classes) defect mean IoU 76.75% and F1 87.61%. The strongest competitor, UNet3+, reaches 74.22% and 86.14% with 25.59&nbsp;M parameters.
   contributors:
-    - {name: Enrique Hern&aacute;ndez Noguera, note: "first author; research assistant, GulfSCEI"}
+    - {name: Enrique Hern&aacute;ndez Noguera, note: "first author; visiting student, GulfSCEI"}
     - {name: Md Meftahul Ferdaus}
     - {name: Elias Ioup, note: U.S. Naval Research Laboratory}
     - {name: Mahdi Abdelguerfi, note: GulfSCEI}
