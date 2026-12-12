@@ -32,8 +32,8 @@
         {% if a.figure.src == 'vorticity' %}
         <div class="media">
           <picture>
-            <source srcset="{{ root }}assets/img/vorticity-sm.webp 600w, {{ root }}assets/img/vorticity.webp 768w" sizes="(max-width: 860px) 100vw, 420px" type="image/webp">
-            <img src="{{ root }}assets/img/vorticity.jpg" width="768" height="576" alt="{{ a.figure.alt }}" loading="lazy">
+            <source srcset="{{ root }}assets/img/vorticity-sm.webp 600w, {{ root }}assets/img/vorticity-md.webp 768w, {{ root }}assets/img/vorticity.webp 1152w" sizes="(max-width: 860px) 100vw, (min-width: 1600px) 1000px, 480px" type="image/webp">
+            <img src="{{ root }}assets/img/vorticity.jpg" width="1152" height="864" alt="{{ a.figure.alt }}" loading="lazy">
           </picture>
         </div>
         {% else %}
