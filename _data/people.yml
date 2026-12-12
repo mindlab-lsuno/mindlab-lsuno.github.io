@@ -19,7 +19,7 @@ director:
   bio:
     - >-
       Md Meftahul Ferdaus joins the Department of Computer Science at LSU New Orleans as an Assistant Professor
-      in January 2027 and directs the MIND Lab. Since 2023 Dr. Ferdaus has been a postdoctoral research scientist
+      in January 2027 and directs the MiND Lab. Since 2023 Dr. Ferdaus has been a postdoctoral research scientist
       at the Canizaro Livingston Gulf States Center for Environmental Informatics (GulfSCEI) at LSU New Orleans,
       working on automated culvert and sewer inspection with the U.S. Army Corps of Engineers and on ocean
       forecasting with the U.S. Naval Research Laboratory.
@@ -44,7 +44,7 @@ director:
     ACM Computing Surveys, Expert Systems with Applications and Applied Soft Computing.
 
 # Students. Move people between lists as they join or graduate.
-members: []   # MIND Lab students from 2027 onward: {name, role, years, topic, url}
+members: []   # MiND Lab students from 2027 onward: {name, role, years, topic, url}
 
 alumni:
   - name: Rasha Alshawi
