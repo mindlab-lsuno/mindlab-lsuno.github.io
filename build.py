@@ -265,6 +265,8 @@ def main():
 
     shutil.copytree(ROOT / "assets", OUT / "assets")
     (OUT / ".nojekyll").write_text("")
+    for f in ROOT.glob("google*.html"):          # Google Search Console ownership file; keep it
+        shutil.copy(f, OUT / f.name)
     base = site["url"].rstrip("/") + site["baseurl"]
     urls = [base] + [base + p.split("index.html")[0] for p in pages if p.endswith("/index.html")]
     sm = "\n".join(f"  <url><loc>{u}</loc><lastmod>{built.isoformat()}</lastmod></url>" for u in urls)
