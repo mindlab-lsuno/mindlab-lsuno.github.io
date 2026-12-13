@@ -180,15 +180,16 @@ em { font-style: italic; }
 .site-header a:focus-visible, .nav-toggle:focus-visible { outline-color: var(--gold); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5.25rem; }
 .wordmark { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; line-height: 1.1; }
-.wm-name { font-family: var(--serif); font-weight: 600; font-size: 2rem; letter-spacing: .01em; white-space: nowrap; }
-/* The M occupies 36.2 of the SVG's 64 units. Match the surrounding capitals
-   and keep the text initial for print, forced colors and older browsers. */
-@media screen and (forced-colors: none) {
-  @supports (height: 1cap) {
-    .wm-initial { display: inline-block; width: 1.18cap; height: 1.06cap; vertical-align: 0;
-      overflow: hidden; color: transparent; background: url(../img/mind-lab-mark-reverse.svg) center / auto 168% no-repeat; }
-  }
-}
+.wm-name { font-family: var(--serif); font-weight: 600; font-size: 2rem; letter-spacing: .01em; white-space: nowrap;
+  font-variation-settings: "opsz" 32; }
+/* The M of the wordmark is ordinary text with one gold node at its vertex. The node is an empty inline-block, so its
+   bottom sits on the baseline; negative margin pulls it back over the M. At the fixed optical size 32 the M is .872em
+   wide with its vertex at .4025em, and letter-spacing adds .01em, so the node starts .5785em back. */
+.wm-initial::after { content: ""; display: inline-block; position: relative; width: .198em; height: .198em; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 0 .032em var(--wm-bg, var(--purple));
+  margin: 0 .3805em 0 -.5785em; vertical-align: 0; }
+.site-footer { --wm-bg: var(--ink); }
+@media (forced-colors: active) { .wm-initial::after { display: none; } }
 .wm-uni { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; color: #fff; padding-left: 14px;
   border-left: 1px solid rgba(255, 255, 255, .45); letter-spacing: .01em; }
 .site-nav ul { list-style: none; display: flex; align-items: center; gap: 1.4rem; margin: 0; padding: 0; }
@@ -529,6 +530,7 @@ address { font-style: normal; line-height: 1.6; }
   .site-header { background: none !important; border-bottom: 1px solid #999 !important; }
   .page-head, .band { background: none !important; }
   .wm-name, .wm-uni { color: #000 !important; }
+  .site-header, .site-footer { --wm-bg: #fff; }
   body { font-size: 11pt; }
 }
 
