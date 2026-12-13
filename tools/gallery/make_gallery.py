@@ -7,6 +7,7 @@ import glob, os, sys
 from PIL import Image
 
 A, SITE, OUT = sys.argv[1:4]
+HI = sys.argv[4] if len(sys.argv) > 4 else None   # second batch: high-resolution renders
 os.makedirs(OUT, exist_ok=True)
 fig = lambda aid, pat: Image.open(glob.glob(f"{A}/{aid}/render/*{pat}*.png")[0]).convert("RGB")
 WHITE = (255, 255, 255)
@@ -58,6 +59,30 @@ cards["draco-dehazing"] = (tile([dh.crop((57, 120, 760, 817)), dh.crop((1853, 10
 gc = eps("2510.18326", "GRADCAM_AIDER")
 rows = [(100, 483), (513, 896), (1343, 1726)]
 cards["abhfa-gradcam"] = (tile([gc.crop((x0, r[0], x1, r[1])) for r in rows for (x0, x1) in ((683, 1063), (2290, 2670))], 2, 10), 220)
+
+if HI:
+    hi = lambda n: Image.open(glob.glob(f"{HI}/{n}.*")[0]).convert("RGB")
+    # 10. SHARP-Net on DeepGlobe land cover: satellite image (left) and SHARP-Net prediction (right), two samples
+    dg = hi("deepGlobe")
+    cards["sharpnet-deepglobe"] = (tile([dg.crop((x0, r0, x1, r1)) for (r0, r1) in ((14, 331), (340, 657)) for (x0, x1) in ((8, 323), (1328, 1642))], 2, 10), 260)
+    # 11. Enhanced FPN on the aerial drone dataset: image (left) and E-FPN prediction (right), three samples
+    ae = hi("Areial")
+    cards["efpn-aerial"] = (tile([ae.crop((x0, r0, x1, r1)) for (r0, r1) in ((10, 327), (331, 648), (654, 970)) for (x0, x1) in ((10, 324), (1305, 1621))], 2, 10), 220)
+    # 12. Explainable few-shot review: very-high-resolution (top), hyperspectral and SAR (bottom) example images
+    f4 = hi("Fig4XAI")
+    vhr, hyp, sar = f4.crop((73, 210, 1637, 1226)), f4.crop((1670, 210, 2844, 1226)), f4.crop((2877, 210, 3900, 1226))
+    W, gap = 1200, 12
+    vhr = vhr.resize((W, round(vhr.height * W / vhr.width)), Image.LANCZOS)
+    h2 = round((W - gap) / (hyp.width / hyp.height + sar.width / sar.height))
+    hyp = hyp.resize((round(hyp.width * h2 / hyp.height), h2), Image.LANCZOS); sar = sar.resize((W - gap - hyp.width, h2), Image.LANCZOS)
+    rs = Image.new("RGB", (W, vhr.height + gap + h2), WHITE); rs.paste(vhr, (0, 0)); rs.paste(hyp, (0, vhr.height + gap)); rs.paste(sar, (hyp.width + gap, vhr.height + gap))
+    cards["xfsl-remote-sensing"] = (rs, 280)
+    # 14. Self-supervised OOD paper: t-SNE of CIFAR-10.1 features learned by the proposed OSSL (digits mark classes)
+    cards["ossl-tsne"] = (hi("OSSL").crop((12, 8, 457, 388)), 232)
+    # 15. Hexacopter airframe built at the UNSW Canberra (ADFA) UAV laboratory for the flight experiments
+    cards["hexacopter-airframe"] = (hi("hexa_hardware").crop((49, 53, 2977, 2359)), 300)
+    # 16. Foundation-model review: example probabilistic wind power forecast with 50% and 90% intervals
+    cards["wind-forecast"] = (hi("uncertrainty_quant").crop((1800, 250, 3990, 1630)), 340)
 
 for name, (im, w) in cards.items():
     h = round(w * im.height / im.width)

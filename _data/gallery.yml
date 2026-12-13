@@ -25,6 +25,13 @@
   what: Dense depth predicted from sparse LiDAR
   alt: A street scene with a cyclist above the dense depth map EfficientPENet predicts for it, colored from near to far.
   paper: lopez2026efficientpenet
+- img: sharpnet-deepglobe
+  w: 260
+  h: 262
+  name: SHARP-Net
+  what: Land cover in satellite images (DeepGlobe), with the predicted maps
+  alt: Two satellite images of rural land, each beside the land-cover map SHARP-Net predicts.
+  paper: alshawi2025sharp
 - img: abhfa-gradcam
   w: 220
   h: 334
@@ -32,6 +39,13 @@
   what: Where the model looks in disaster images (Grad-CAM)
   alt: Aerial images of a collapsed building, a fire and a traffic accident, each beside a heat map of where ABHFA-Net attends.
   paper: lee2026enhancing
+- img: wind-forecast
+  w: 340
+  h: 214
+  name: Foundation models for energy forecasting
+  what: Example wind power forecast (MW) with 50% and 90% prediction intervals
+  alt: A wind power forecast line with shaded 50 and 90 percent prediction bands and thin ensemble members over several days.
+  paper: ferdaus2026foundation
 - img: spectranet-turbulence
   w: 256
   h: 320
@@ -40,21 +54,13 @@
   alt: Vorticity field of decaying two-dimensional turbulence with purple and gold vortices.
   paper: noguera2026bridging
   link: projects/spectranet/
-- img: draco-dehazing
-  w: 340
-  h: 167
-  name: DRACO-DehazeNet
-  what: Hazy input and the dehazed result
-  alt: The same park pavilion twice, on the left in dense haze and on the right after dehazing by DRACO-DehazeNet.
-  paper: lee2024draco
-- img: fortress-csdd
-  w: 272
-  h: 272
-  name: FORTRESS
-  what: Hole, fracture, joint and crack found in sewer CCTV
-  alt: Four CCTV frames from culverts and sewer pipes with a hole, a fracture, a pipe joint and a crack shaded where FORTRESS predicts them.
-  paper: thrainer2026fortress
-  link: projects/fortress/
+- img: hexacopter-airframe
+  w: 300
+  h: 236
+  name: Evolving neuro-fuzzy UAV control
+  what: Hexacopter airframe built at the UNSW Canberra UAV laboratory
+  alt: Four photos of hexacopter parts, motor arms, the assembled hexacopter and its frame.
+  paper: ferdaus2020generic
 - img: karma-roots
   w: 180
   h: 362
@@ -62,6 +68,44 @@
   what: Tree roots in a pipe and the predicted mask
   alt: A CCTV frame of tree roots growing into a sewer pipe above the blue root mask that KARMA predicts.
   paper: ferdaus2025karma
+- img: ossl-tsne
+  w: 232
+  h: 198
+  name: OSSL
+  what: t-SNE of the learned CIFAR-10.1 features; digits mark the classes
+  alt: Ten colored clusters of points, one per image class, labeled with the digits 0 to 9.
+  paper: boonlia2022improving
+- img: draco-dehazing
+  w: 340
+  h: 167
+  name: DRACO-DehazeNet
+  what: Hazy input and the dehazed result
+  alt: The same park pavilion twice, on the left in dense haze and on the right after dehazing by DRACO-DehazeNet.
+  paper: lee2024draco
+- img: efpn-aerial
+  w: 220
+  h: 335
+  name: Enhanced FPN
+  what: Aerial drone images and the predicted segmentation
+  alt: Three aerial drone images of streets, trees and cars, each beside the segmentation map predicted by the enhanced feature pyramid
+    network.
+  paper: alshawi2025imbalance
+- img: fortress-csdd
+  w: 272
+  h: 272
+  name: FORTRESS
+  what: Hole, fracture, joint and crack found in sewer CCTV
+  alt: Four CCTV frames from culverts and sewer pipes with a hole, a fracture, a pipe joint and a crack shaded where FORTRESS predicts
+    them.
+  paper: thrainer2026fortress
+  link: projects/fortress/
+- img: xfsl-remote-sensing
+  w: 280
+  h: 313
+  name: Explainable few-shot learning review
+  what: Very-high-resolution, hyperspectral and SAR images (dataset examples)
+  alt: A very-high-resolution aerial image of a sports field above a color-coded hyperspectral map and a grayscale radar image of ships.
+  paper: lee2024unlocking
 - img: wave-unstructured-grid
   w: 272
   h: 298

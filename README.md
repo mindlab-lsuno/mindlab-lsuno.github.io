@@ -69,7 +69,9 @@ that scrolls sideways, and its images load only when the strip comes near the sc
 Cards are listed in `_data/gallery.yml` (image name, card size, caption, paper key). To add one:
 
 1. Render the figures of a paper's arXiv source: `python3 -I tools/gallery/fetch_sheets.py OUTDIR ARXIV_ID`
-   (needs PyMuPDF and Pillow; EPS figures also need Ghostscript, `gs -dEPSCrop -sDEVICE=png16m -r400`).
+   (needs PyMuPDF and Pillow; set `GS=/path/to/gs` so EPS figures are rendered with Ghostscript).
+   `make_gallery.py` takes the first batch folder, the site image folder, an output folder and, optionally,
+   a folder of high-resolution renders for the second batch of cards.
 2. Add a crop to `tools/gallery/make_gallery.py`, run it, and copy the four files it writes
    (`name.webp`, `name-mid.webp`, `name-1x.webp`, `name.jpg`) into `assets/img/gallery/`.
 3. Add an entry to `_data/gallery.yml`. Crop and tile only; do not edit the content of a figure.

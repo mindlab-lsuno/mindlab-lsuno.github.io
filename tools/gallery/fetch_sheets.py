@@ -9,7 +9,9 @@ from PIL import Image, ImageDraw
 out = sys.argv[1]
 ids = sys.argv[2:]
 UA = {"User-Agent": "Mozilla/5.0 (lab-site figure check)"}
-EXT = (".png", ".jpg", ".jpeg", ".pdf")
+EXT = (".png", ".jpg", ".jpeg", ".pdf", ".eps")
+GS = os.environ.get("GS", "gs")
+import subprocess, tempfile
 
 for k, aid in enumerate(ids):
     d = os.path.join(out, aid.replace("/", "_"))
@@ -33,7 +35,13 @@ for k, aid in enumerate(ids):
     rend = os.path.join(d, "render"); os.makedirs(rend, exist_ok=True)
     for i, f in enumerate(files):
         try:
-            if f.lower().endswith(".pdf"):
+            if f.lower().endswith(".eps"):
+                tmp = os.path.join(d, "eps_tmp.png")
+                subprocess.run([GS, "-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", "-dEPSCrop", "-sDEVICE=png16m", "-r150",
+                                "-dTextAlphaBits=4", "-dGraphicsAlphaBits=4", "-sOutputFile=" + tmp, f], timeout=90, check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                im = Image.open(tmp).convert("RGB")
+            elif f.lower().endswith(".pdf"):
                 doc = fitz.open(f); pg = doc[0]
                 zoom = min(4.0, 1600 / max(pg.rect.width, 1))
                 pix = pg.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
