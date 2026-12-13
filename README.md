@@ -59,3 +59,17 @@ If the repository is renamed, transferred to a lab organization, or given a cust
 Logo
 
 The lab logo files are in assets/img/. In each one the neural M is the first letter of MiND Lab, as in the site header and footer. Use mind-lab-logo.svg (horizontal) on light backgrounds, mind-lab-logo-reverse.svg on purple or dark backgrounds, mind-lab-logo-stacked.svg where space is square, mind-lab-mark-outline.svg on light backgrounds, mind-lab-mark-reverse.svg (white) as the first letter on purple, which the header and footer do, and mind-lab-mark.svg (with the purple square) only for icons and avatars. PNG copies (mind-lab-logo.png, mind-lab-mark-512.png) are there for slides and documents. Colours: purple #461D7C, gold #FDD023. The palette is defined at the top of assets/css/main.css. Text in the logo files is outlined, so they need no fonts.
+
+## Figure strip on the home page
+
+The strip under "Research directions" shows one figure from each of several papers and drifts slowly to the left. It
+pauses on hover, on keyboard focus and with its Pause button. For visitors who ask for reduced motion it is a still row
+that scrolls sideways, and its images load only when the strip comes near the screen.
+
+Cards are listed in `_data/gallery.yml` (image name, card size, caption, paper key). To add one:
+
+1. Render the figures of a paper's arXiv source: `python3 -I tools/gallery/fetch_sheets.py OUTDIR ARXIV_ID`
+   (needs PyMuPDF and Pillow; EPS figures also need Ghostscript, `gs -dEPSCrop -sDEVICE=png16m -r400`).
+2. Add a crop to `tools/gallery/make_gallery.py`, run it, and copy the four files it writes
+   (`name.webp`, `name-mid.webp`, `name-1x.webp`, `name.jpg`) into `assets/img/gallery/`.
+3. Add an entry to `_data/gallery.yml`. Crop and tile only; do not edit the content of a figure.

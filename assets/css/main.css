@@ -525,3 +525,32 @@ address { font-style: normal; line-height: 1.6; }
   .wm-name, .wm-uni { color: #000 !important; }
   body { font-size: 11pt; }
 }
+
+/* ---------- figure strip (home): one figure per paper, drifting left; see the strip script in site.js ---------- */
+.paper-strip { padding: 3.25rem 0 3rem; overflow: hidden; border-top: 1px solid var(--rule); }
+.strip-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.strip-head h2 { margin: 0; }
+.strip-toggle { font-family: var(--sans); font-size: .85rem; font-weight: 700; color: var(--purple); background: #fff;
+  border: 1px solid var(--rule); border-radius: 4px; padding: .3rem .85rem; cursor: pointer; }
+.strip-toggle:hover { border-color: var(--purple); }
+.strip-viewport { overflow-x: auto; scrollbar-width: thin; }
+.strip-viewport.moving { overflow: hidden; }
+.strip-track { display: flex; align-items: center; gap: 2.5rem; list-style: none; margin: 0; width: max-content;
+  padding: .5rem max(2rem, calc((100vw - var(--wrap)) / 2 + 2rem)); will-change: transform; }
+.strip-viewport.moving .strip-track { padding-right: 0; }
+.strip-card { flex: none; width: var(--w); }
+.strip-card a { display: block; color: inherit; text-decoration: none; }
+.strip-card img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); background: #fff; }
+.strip-card img.strip-pic { display: none; }
+.js .strip-card img.strip-pic { display: block; }
+.strip-card img[data-src] { background: var(--bg-alt); }
+.strip-cap { display: block; margin-top: .6rem; font-family: var(--sans); font-size: .82rem; line-height: 1.4; color: var(--muted); }
+.strip-cap strong { display: block; color: var(--ink); font-size: .92rem; }
+.strip-src { display: block; color: var(--faint); margin-top: .15rem; }
+.strip-card a:hover strong, .strip-card a:focus-visible strong { color: var(--purple); text-decoration: underline; }
+@media (max-width: 600px) {
+  .paper-strip { padding: 2.5rem 0 2.25rem; }
+  .strip-card { width: calc(var(--w) * .7); }
+  .strip-track { gap: 1.5rem; padding-left: 1rem; padding-right: 1rem; }
+  .strip-cap { font-size: .78rem; }
+}

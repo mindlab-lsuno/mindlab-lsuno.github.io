@@ -1,0 +1,24 @@
+{#- Figure strip on the home page: one figure per paper, drifting slowly to the left (assets/js/site.js).
+    Without JavaScript, or when the visitor asks for reduced motion, it is a row that scrolls sideways. -#}
+<section class="paper-strip" aria-labelledby="strip-h">
+  <div class="wrap strip-head">
+    <h2 id="strip-h">From our papers</h2>
+    <button type="button" class="strip-toggle" aria-pressed="false" hidden>Pause</button>
+  </div>
+  <div class="strip-viewport">
+    <ul class="strip-track">
+    {% for g in gallery %}
+      <li class="strip-card" style="--w: {{ g.w }}px">
+        <a href="{% if g.link %}{{ root }}{{ g.link }}{% else %}{{ g.url }}{% endif %}">
+          {%- set srcset = root ~ "assets/img/gallery/" ~ g.img ~ "-1x.webp " ~ g.w ~ "w, " ~ root ~ "assets/img/gallery/" ~ g.img ~ "-mid.webp " ~ ((g.w * 1.4) | round | int) ~ "w, " ~ root ~ "assets/img/gallery/" ~ g.img ~ ".webp " ~ (g.w * 2) ~ "w" %}
+          {%- set sizes = "(max-width: 600px) " ~ ((g.w * 0.7) | round | int) ~ "px, " ~ g.w ~ "px" %}
+          {#- images load only when the strip comes near the screen (site.js); the noscript copy covers visitors without JavaScript #}
+          <img class="strip-pic" data-srcset="{{ srcset }}" data-sizes="{{ sizes }}" data-src="{{ root }}assets/img/gallery/{{ g.img }}.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" width="{{ g.w }}" height="{{ g.h }}" alt="{{ g.alt }}" decoding="async">
+          <noscript><picture><source type="image/webp" srcset="{{ srcset }}" sizes="{{ sizes }}"><img src="{{ root }}assets/img/gallery/{{ g.img }}.jpg" width="{{ g.w }}" height="{{ g.h }}" alt="{{ g.alt }}" loading="lazy"></picture></noscript>
+          <span class="strip-cap"><strong>{{ g.name }}</strong>{{ g.what }}<span class="strip-src">{{ g.venue }}</span></span>
+        </a>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+</section>

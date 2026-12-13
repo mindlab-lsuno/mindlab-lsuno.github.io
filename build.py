@@ -159,6 +159,7 @@ def main():
     teaching = load("teaching")
     code = load("code")
     projects = load("projects")
+    gallery = load("gallery")
 
     by_key = {p["key"]: p for p in pubs}
     for p in pubs:
@@ -228,9 +229,19 @@ def main():
     common = dict(site=site, built=built, built_str=built.strftime("%-d %B %Y"), year=built.year, connect=connect,
                   asset_v=asset_v)
 
+    by_key_all = {p["key"]: p for p in pubs}
+    for g in gallery:
+        if g["paper"] not in by_key_all:
+            raise SystemExit(f"gallery.yml: unknown publication key {g['paper']}")
+        if not (ROOT / "assets/img/gallery" / f"{g['img']}.webp").exists():
+            raise SystemExit(f"gallery.yml: missing image assets/img/gallery/{g['img']}.webp")
+        p = by_key_all[g["paper"]]
+        g["venue"] = f"{p.get('short') or p['venue']} {p['year']}"
+        g.setdefault("link", "")
+        g["url"] = p.get("url", "")
     ld = structured_data(site, people, built)
     pages = {
-        "index.html": ("index.html", dict(news=news[:4], research=research,
+        "index.html": ("index.html", dict(news=news[:4], research=research, gallery=gallery,
                                           featured=[pr for pr in projects if pr["featured"]][:3],
                                           selected=[p for p in pubs if p.get("selected")][:site.get("home_selected", 5)])),
         "research/index.html": ("research.html", dict(research=research)),

@@ -128,3 +128,89 @@
   });
   set(0);
 })();
+
+// Figure strip images load only once the strip is near the screen, so they never compete with the top of the page.
+(function () {
+  var strip = document.querySelector('.paper-strip');
+  if (!strip) return;
+  function load() {
+    strip.querySelectorAll('img[data-src]').forEach(function (i) {
+      i.sizes = i.getAttribute('data-sizes'); i.srcset = i.getAttribute('data-srcset'); i.src = i.getAttribute('data-src');
+      ['data-sizes', 'data-srcset', 'data-src'].forEach(function (a) { i.removeAttribute(a); });
+    });
+  }
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  var io = new IntersectionObserver(function (en) {
+    if (en[0].isIntersecting) { io.disconnect(); load(); }
+  }, { rootMargin: '600px 0px' });
+  io.observe(strip);
+})();
+
+// Figure strip on the home page: a slow, continuous drift to the left, like the image strip on lsuneworleans.edu.
+// It pauses on hover, on keyboard focus, with the Pause button, in a hidden tab and while off screen.
+// With reduced motion (or without JavaScript) the strip stays a row that scrolls sideways.
+(function () {
+  var strip = document.querySelector('.paper-strip');
+  if (!strip || !window.requestAnimationFrame) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var vp = strip.querySelector('.strip-viewport'), track = strip.querySelector('.strip-track');
+  var btn = strip.querySelector('.strip-toggle');
+  var originals = Array.prototype.slice.call(track.children);
+  if (!originals.length) return;
+  // two silent copies after the originals make the loop seamless on any screen width
+  var firstCopy = null;
+  for (var c = 0; c < 2; c++) {
+    originals.forEach(function (li) {
+      var k = li.cloneNode(true);
+      k.setAttribute('aria-hidden', 'true');
+      k.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+      if (!firstCopy) firstCopy = k;
+      track.appendChild(k);
+    });
+  }
+  vp.classList.add('moving');
+  vp.scrollLeft = 0;
+  btn.hidden = false;
+  var SPEED = 32, x = 0, last = 0, raf = 0;
+  var hover = false, focus = false, user = false, onscreen = false;
+  function period() { return firstCopy.offsetLeft - originals[0].offsetLeft; }
+  function draw() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+  function frame(t) {
+    var dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+    last = t;
+    if (!hover && !focus && !user) {
+      var p = period();
+      x -= SPEED * dt;
+      if (-x >= p) x += p;
+      draw();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function run() {
+    var go = onscreen && !document.hidden;
+    if (go && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+    if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+  vp.addEventListener('mouseenter', function () { hover = true; });
+  vp.addEventListener('mouseleave', function () { hover = false; });
+  // keyboard: pause, and slide the focused card fully into view
+  track.addEventListener('focusin', function (e) {
+    focus = true;
+    var card = e.target.closest('.strip-card'); if (!card) return;
+    var r = card.getBoundingClientRect(), v = vp.getBoundingClientRect();
+    if (r.left < v.left + 16) x += (v.left + 16 - r.left);
+    else if (r.right > v.right - 16) x -= (r.right - v.right + 16);
+    var p = period(); if (x > 0) x -= p; if (-x >= p) x += p;
+    draw();
+  });
+  track.addEventListener('focusout', function () { focus = false; });
+  btn.addEventListener('click', function () {
+    user = !user;
+    btn.setAttribute('aria-pressed', user ? 'true' : 'false');
+    btn.textContent = user ? 'Play' : 'Pause';
+  });
+  document.addEventListener('visibilitychange', run);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { onscreen = en[0].isIntersecting; run(); }).observe(strip);
+  } else { onscreen = true; run(); }
+})();
