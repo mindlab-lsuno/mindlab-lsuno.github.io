@@ -13,7 +13,8 @@
   url: https://wacv.thecvf.com/virtual/2027/poster/2645
   type: conference
   venue: 2027 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
-  code: https://anonymous.4open.science/r/glance-C2AF/
+  code: https://github.com/m-ferdaus/glance
+  pdf: https://github.com/m-ferdaus/glance/blob/main/paper/Frames_Are_Not_Free_WACV2027_camera.pdf
   short: WACV
   tags:
   - vision

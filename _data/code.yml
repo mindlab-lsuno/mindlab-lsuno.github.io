@@ -3,6 +3,12 @@
 # for a dataset that cannot be shared, give "access" instead.
 # For a dataset made by another group, give its original paper under "source"; "papers" then lists our work that uses it.
 software:
+  - name: GLANCE (Frames Are Not Free)
+    url: https://github.com/m-ferdaus/glance
+    text: >-
+      Selection rules for video vision-language models (GLANCE and four published rules), the per-question results
+      and CPU scripts that rebuild every table and data figure of the WACV 2027 frame-selection audit.
+    papers: [ferdaus2027frames]
   - name: KANICE
     url: https://github.com/m-ferdaus/kanice
     text: Kolmogorov&ndash;Arnold layers combined with interactive convolutional elements for image classification.

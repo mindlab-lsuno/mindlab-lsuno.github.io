@@ -163,7 +163,7 @@ def main():
 
     by_key = {p["key"]: p for p in pubs}
     for p in pubs:
-        for k in ("doi", "arxiv", "code", "short", "volume", "issue", "pages", "url"):
+        for k in ("doi", "arxiv", "code", "pdf", "short", "volume", "issue", "pages", "url"):
             p.setdefault(k, "")
         p.setdefault("tags", [])
         p.setdefault("selected", False)
