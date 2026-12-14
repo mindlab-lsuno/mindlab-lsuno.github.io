@@ -6,6 +6,11 @@
     We are recruiting Ph.D., M.S. and undergraduate students (<a href="{root}join/">how to apply</a>).
 - date: 2026-12
   text: >-
+    Our paper auditing question-conditioned frame selection for video vision-language models is accepted at
+    WACV 2027. On equal accounting, the published selectors perform alike and cost about five times more end to
+    end than a uniform frame grid. <a href="https://wacv.thecvf.com/virtual/2027/poster/2645">Poster</a>
+- date: 2026-12
+  text: >-
     FORTRESS appears in <em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em> (vol. 56, no. 12).
     It segments culvert and sewer defects with 2.9&nbsp;M parameters at 26 frames per second on a Jetson Orin Nano.
     Joint work with Graz University of Technology and ERDC.
