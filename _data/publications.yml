@@ -3,6 +3,24 @@
 # volume, issue, pages, doi, arxiv, url, code, tags (sciml|vision|trust|adaptive|forecast|control),
 # selected (home page), earlier (pre-AI engineering work, shown collapsed), key (BibTeX key),
 # verified (crossref|arxiv|scholar: where the metadata was checked on 2026-12-11).
+- title: 'Frames Are Not Free: Auditing the Cost of Question-Conditioned Frame Selection for Video VLMs'
+  authors:
+  - Md Meftahul Ferdaus
+  - Md Rasel Sarkar
+  - Tanmoy Dam
+  - Sreenatha G. Anavatti
+  year: 2027
+  url: https://wacv.thecvf.com/virtual/2027/poster/2645
+  type: conference
+  venue: 2027 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  code: https://anonymous.4open.science/r/glance-C2AF/
+  short: WACV
+  tags:
+  - vision
+  - adaptive
+  earlier: false
+  selected: false
+  key: ferdaus2027frames
 - title: 'Towards Trustworthy AI: A Review of Ethical and Robust Large Language Models'
   authors:
   - Md Meftahul Ferdaus
