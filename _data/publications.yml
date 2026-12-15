@@ -3,6 +3,28 @@
 # volume, issue, pages, doi, arxiv, url, code, tags (sciml|vision|trust|adaptive|forecast|control),
 # selected (home page), earlier (pre-AI engineering work, shown collapsed), key (BibTeX key),
 # verified (crossref|arxiv|scholar: where the metadata was checked on 2026-12-11).
+- title: 'Multimodal foundation models for energy policy: A critical review'
+  authors:
+  - Md Meftahul Ferdaus
+  - Md Rasel Sarkar
+  - Tanmoy Dam
+  - Moslem Uddin
+  - Sreenatha G. Anavatti
+  year: 2027
+  url: https://doi.org/10.1016/j.rser.2026.117772
+  type: journal
+  venue: Renewable and Sustainable Energy Reviews
+  volume: '248'
+  pages: '117772'
+  doi: 10.1016/j.rser.2026.117772
+  short: RSER
+  tags:
+  - forecast
+  - vision
+  earlier: false
+  selected: false
+  key: ferdaus2027multimodal
+  verified: crossref
 - title: 'Frames Are Not Free: Auditing the Cost of Question-Conditioned Frame Selection for Video VLMs'
   authors:
   - Md Meftahul Ferdaus
