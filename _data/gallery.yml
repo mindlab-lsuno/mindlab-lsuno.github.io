@@ -10,6 +10,13 @@
   what: Field test of the inspection robot inside a culvert
   alt: A Clearpath Jackal robot carrying a LiDAR and a camera drives through a corrugated metal culvert.
   paper: lopez2026edge
+- img: mfm-taxonomy
+  w: 300
+  h: 260
+  name: Foundation models for energy policy
+  what: Taxonomy of the reviewed models by evidence tier and energy domain
+  alt: A radial chart with foundation models for energy at its center, rings for multimodal, unimodal and task-specific models, and outer segments for inspection, Earth observation, forecasting and buildings, labeled with models such as GPT-4V, Prithvi, TimesFM and Chronos.
+  paper: ferdaus2027multimodal
 - img: deltaseg-masks
   w: 240
   h: 360
@@ -82,6 +89,13 @@
   what: Hazy input and the dehazed result
   alt: The same park pavilion twice, on the left in dense haze and on the right after dehazing by DRACO-DehazeNet.
   paper: lee2024draco
+- img: mfm-model-scale
+  w: 270
+  h: 274
+  name: Foundation models for energy policy
+  what: Parameter count of the reviewed models against publication year
+  alt: A scatter plot on a log scale from one million to one trillion parameters, placing time-series, Earth observation, vision-language and language models such as Lag-Llama, Prithvi, TEOChat and LLaMA-3 by publication year from 2021 to 2026.
+  paper: ferdaus2027multimodal
 - img: efpn-aerial
   w: 220
   h: 335
