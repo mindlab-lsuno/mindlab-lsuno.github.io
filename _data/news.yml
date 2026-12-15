@@ -6,6 +6,13 @@
     We are recruiting Ph.D., M.S. and undergraduate students (<a href="{root}join/">how to apply</a>).
 - date: 2026-12
   text: >-
+    Our critical review of multimodal foundation models for energy policy is published in <em>Renewable and
+    Sustainable Energy Reviews</em>. It draws on 252 studies across vision-language, Earth observation,
+    time-series and building models, and maps the findings to the EU AI Act and U.S. DOE instruments.
+    <a href="https://doi.org/10.1016/j.rser.2026.117772">Paper</a>
+    <a href="https://authors.elsevier.com/a/1oHIA4s9HwLKL~">Free access until 3 February 2027</a>
+- date: 2026-12
+  text: >-
     Our paper auditing question-conditioned frame selection for video vision-language models is accepted at
     WACV 2027. On equal accounting, the published selectors perform alike, and timed end to end every selector is
     4.4 times slower than a uniform frame grid. <a href="https://github.com/m-ferdaus/glance/blob/main/paper/Frames_Are_Not_Free_WACV2027_camera.pdf">Paper</a>
