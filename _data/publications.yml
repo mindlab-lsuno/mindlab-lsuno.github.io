@@ -1096,6 +1096,24 @@
   selected: false
   key: dam2023scalable
   verified: crossref
+- title: A Runway Exit Prediction Model with Visually Explainable Machine Decisions
+  authors:
+  - Chuan Jie Woo
+  - Sim Kuan Goh
+  - Sameer Alam
+  - Md Meftahul Ferdaus
+  - Mohamed Ellejmi
+  year: 2022
+  url: https://mindlab-lsuno.github.io/assets/papers/woo2022-runway-exit-icrat.pdf
+  type: conference
+  venue: International Conference on Research in Air Transportation (ICRAT 2022), Tampa, FL, USA
+  pdf: https://mindlab-lsuno.github.io/assets/papers/woo2022-runway-exit-icrat.pdf
+  short: ICRAT
+  tags:
+  - trust
+  earlier: false
+  selected: false
+  key: woo2022runway
 - title: Latent Preserving Generative Adversarial Network for Imbalance Classification
   authors:
   - Tanmoy Dam
