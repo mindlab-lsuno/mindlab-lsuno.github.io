@@ -44,6 +44,25 @@
   earlier: false
   selected: false
   key: ferdaus2027frames
+- title: 'DU-NO: A Parameter-Efficient Double U-Shaped Neural Operator for Phase-Resolving Wave Modeling'
+  authors:
+  - Enrique Hernández Noguera
+  - Md Meftahul Ferdaus
+  - Nathan Cooper
+  - Elias Ioup
+  - Mahdi Abdelguerfi
+  year: 2026
+  url: https://arxiv.org/abs/2609.12115
+  type: preprint
+  venue: arXiv preprint arXiv:2609.12115
+  arxiv: '2609.12115'
+  short: arXiv
+  tags:
+  - sciml
+  earlier: false
+  selected: false
+  key: noguera2026du
+  verified: arxiv
 - title: 'Towards Trustworthy AI: A Review of Ethical and Robust Large Language Models'
   authors:
   - Md Meftahul Ferdaus

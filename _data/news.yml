@@ -29,6 +29,11 @@
     <a href="https://doi.org/10.1016/j.cmpb.2026.109539">Paper</a>
 - date: 2026-09
   text: >-
+    Enrique Hern&aacute;ndez Noguera releases DU-NO, a double U-shaped neural operator for phase-resolving wave
+    modeling. On a public FUNWAVE-TVD benchmark it cuts rollout error by 14.9% against U-FNO with 10.8 times fewer
+    parameters. <a href="https://arxiv.org/abs/2609.12115">arXiv</a>
+- date: 2026-09
+  text: >-
     Our survey of joint embedding predictive architectures for autonomous-vehicle safety and security is published
     in <em>Advanced Engineering Informatics</em>. <a href="https://doi.org/10.1016/j.aei.2026.104598">Paper</a>
 - date: 2026-08
