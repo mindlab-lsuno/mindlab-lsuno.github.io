@@ -28,7 +28,8 @@
         <ul class="interests">{% for i in d.interests %}<li>{{ i }}</li>{% endfor %}</ul>
         {% for para in d.bio %}<p>{{ para }}</p>{% endfor %}
         <p>Appointments, education and service are listed in the full CV on <a href="{{ d.cv_url }}">Dr. Ferdaus's personal website</a>.
-        Citation counts are on <a href="https://scholar.google.com/citations?user=1IOdoKAAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+        <a href="https://scholar.google.com/citations?user=1IOdoKAAAAAJ&amp;hl=en">Google Scholar</a> lists {{ scholar.citations|num }} citations,
+    an h-index of {{ scholar.h_index }} and an i10-index of {{ scholar.i10_index }} for Dr. Ferdaus ({{ scholar.updated_str }}).</p>
       </div>
     </div>
   </div>

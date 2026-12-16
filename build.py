@@ -226,8 +226,11 @@ def main():
     # Short content hashes added to the CSS and JS links, so a page never mixes a new script with a cached old stylesheet.
     asset_v = {k: hashlib.sha1((ROOT / p).read_bytes()).hexdigest()[:8]
                for k, p in (("css", "assets/css/main.css"), ("js", "assets/js/site.js"))}
+    scholar = load("scholar")
+    scholar["updated_str"] = scholar["updated"].strftime("%-d %B %Y")
+    env.filters["num"] = lambda n: f"{n:,}"
     common = dict(site=site, built=built, built_str=built.strftime("%-d %B %Y"), year=built.year, connect=connect,
-                  asset_v=asset_v)
+                  asset_v=asset_v, scholar=scholar)
 
     by_key_all = {p["key"]: p for p in pubs}
     for g in gallery:

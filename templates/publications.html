@@ -7,7 +7,8 @@
   <div class="wrap">
     <h1>Publications</h1>
     <p class="narrow">{{ counts.all }} publications, newest first: {{ counts.journal }} journal articles, {{ counts.conference }} conference papers,
-    {{ counts.preprint }} preprints, {{ counts.thesis }} theses and {{ counts.report }} manuscript. Citation counts are on <a href="https://scholar.google.com/citations?user=1IOdoKAAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+    {{ counts.preprint }} preprints, {{ counts.thesis }} theses and {{ counts.report }} manuscript. <a href="https://scholar.google.com/citations?user=1IOdoKAAAAAJ&amp;hl=en">Google Scholar</a> lists {{ scholar.citations|num }} citations,
+    an h-index of {{ scholar.h_index }} and an i10-index of {{ scholar.i10_index }} for Dr. Ferdaus ({{ scholar.updated_str }}).</p>
   </div>
 </section>
 
