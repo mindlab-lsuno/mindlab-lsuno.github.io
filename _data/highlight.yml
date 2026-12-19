@@ -16,10 +16,7 @@ lede: >-
   Two papers from the lab will appear at the International Conference on Learning Representations (ICLR 2027).
   Both start from a question that sounds simple. Can a diffusion language model write faster without writing
   differently? Can clients learn new classes together when they do not agree on what the classes are called?
-thanks: >-
-  Both papers come from a long-running collaboration with Tanmoy Dam and Md Rasel Sarkar. We thank Prof. Mahdi
-  Abdelguerfi and the Canizaro Livingston Gulf States Center for Environmental Informatics at LSU New Orleans for their
-  mentorship and support.
+collab: Both papers come from a long-running collaboration with Tanmoy Dam and Md Rasel Sarkar.
 status: Camera-ready versions will be linked here when they are posted.
 papers:
   - id: spear
