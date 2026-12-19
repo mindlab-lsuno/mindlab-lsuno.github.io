@@ -4,12 +4,12 @@
 # handled, either listed in publications.yml or deliberately left off. The daily task looks only at
 # entries not listed here, and adds each one it handles. Remove an ID to have the task look at it again.
 profile: https://scholar.google.com/citations?user=1IOdoKAAAAAJ&hl=en
-updated: 2026-12-16
-citations: 2277
+updated: 2026-12-19
+citations: 2282
 h_index: 24
 i10_index: 44
 since_year: 2021
-citations_since: 1826
+citations_since: 1831
 h_index_since: 20
 i10_index_since: 35
 seen:
@@ -130,3 +130,4 @@ seen:
 - 'O3NaXMp0MMsC'
 - 'k_IJM867U9cC'
 - 'qUcmZB5y_30C'
+- 'eflP2zaiRacC'
