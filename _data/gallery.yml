@@ -3,6 +3,22 @@
 # w, h: card size in CSS pixels on desktop (phones show 70%). Mix squares, tall and wide cards for the staggered look.
 # paper: BibTeX key from publications.yml; the venue, year and default link come from there.
 # link: optional override, e.g. a project page. The images were cropped from the arXiv versions of each paper.
+- img: spear-draft-verify
+  w: 300
+  h: 272
+  name: SPEAR
+  what: One frozen diffusion language model drafts, verifies and corrects a block
+  alt: Three-step diagram. A frozen diffusion language model drafts four masked tokens in one pass, verifies them in one batched pass over four rows, and keeps or resamples each token by the speculative sampling rule.
+  paper: dam2027spear
+  link: news/iclr-2027/#spear
+- img: fedtaxo-private-labels
+  w: 300
+  h: 242
+  name: FedTaxo
+  what: Four clients, four labels for jays, no shared label list
+  alt: Four client photos of jays labeled blue jay, jaybird, jay and jay (coarse). Jaybird and blue jay are synonyms; the two labels named jay are homonyms. The correspondence is unknown.
+  paper: ferdaus2027learning
+  link: news/iclr-2027/#fedtaxo
 - img: culvert-robot
   w: 352
   h: 352

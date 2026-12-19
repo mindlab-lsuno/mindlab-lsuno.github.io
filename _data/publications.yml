@@ -3,6 +3,41 @@
 # volume, issue, pages, doi, arxiv, url, code, tags (sciml|vision|trust|adaptive|forecast|control),
 # selected (home page), earlier (pre-AI engineering work, shown collapsed), key (BibTeX key),
 # verified (crossref|arxiv|scholar: where the metadata was checked on 2026-12-11).
+# ICLR 2027 (accepted). No proceedings record yet: titles and author order are from the OpenReview submission
+# records (#50321 SPEAR, #51576 FedTaxo), checked 2026-12-18. Code links are the review-time anonymous mirrors.
+- title: 'SPEAR: Exact Self-Speculative Sampling from the Autoregressive-Order Policy of Diffusion Language Models'
+  authors:
+  - Tanmoy Dam
+  - Md Meftahul Ferdaus
+  - Md Rasel Sarkar
+  year: 2027
+  url: https://mindlab-lsuno.github.io/news/iclr-2027/#spear
+  type: conference
+  venue: International Conference on Learning Representations (ICLR)
+  code: https://anonymous.4open.science/r/spear-code-iclr27-5C0B/
+  short: ICLR
+  tags:
+  - adaptive
+  earlier: false
+  selected: true
+  key: dam2027spear
+- title: 'Learning New Classes Federatively without a Shared Label Space'
+  authors:
+  - Md Meftahul Ferdaus
+  - Tanmoy Dam
+  - Md Rasel Sarkar
+  year: 2027
+  url: https://mindlab-lsuno.github.io/news/iclr-2027/#fedtaxo
+  type: conference
+  venue: International Conference on Learning Representations (ICLR)
+  code: https://anonymous.4open.science/r/fedtaxo-iclr27-FF2A/
+  short: ICLR
+  tags:
+  - adaptive
+  - vision
+  earlier: false
+  selected: true
+  key: ferdaus2027learning
 - title: 'Multimodal foundation models for energy policy: A critical review'
   authors:
   - Md Meftahul Ferdaus

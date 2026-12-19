@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pub %}
+{% from "_highlight.html" import hl_pic, hl_title %}
+{% block title %}{{ hl.title }}{% endblock %}
+{% block description %}{{ hl.lede | e }}{% endblock %}
+{% block canon %}news/{{ hl.id }}/{% endblock %}
+{% block og_title %}{{ hl.title }} | {{ site.name }}, {{ site.university }}{% endblock %}
+{% block og_desc %}{{ hl.lede | e }}{% endblock %}
+{% block og_image %}assets/img/{{ hl.img_dir }}/{{ hl.og_image }}{% endblock %}
+{% block content %}
+<section class="page-head story-head">
+  <div class="wrap">
+    <p class="kicker"><a href="{{ root }}news/">News</a> <span aria-hidden="true">&middot;</span> {{ hl.date | date }}</p>
+    <h1>{{ hl_title(hl) }}</h1>
+    <p class="lead narrow">{{ hl.lede }}</p>
+    <ul class="story-toc">
+    {% for p in hl.papers %}<li><a href="#{{ p.id }}"><span class="story-toc-n">0{{ loop.index }}</span><span><strong>{{ p.name }}</strong> {{ p.topic }}</span></a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% for p in hl.papers %}
+{% set wide = p.figure.layout == 'wide' %}
+<section class="story-paper{% if loop.index is even %} band{% endif %}" id="{{ p.id }}" aria-labelledby="{{ p.id }}-h">
+  <div class="wrap">
+    <p class="story-kicker"><span class="hl-num">0{{ loop.index }}</span>{{ p.topic }}</p>
+    <h2 id="{{ p.id }}-h" class="story-title">{{ p.paper.title }}</h2>
+    <p class="story-authors">{{ p.paper.authors | authors }}</p>
+    <p class="story-venue"><em>{{ p.paper.venue }}</em>, {{ p.paper.year }}</p>
+    <p class="proj-links">{% if p.paper.code %}<a href="{{ p.paper.code }}">Code</a>{% endif %}<a href="#cite">BibTeX</a></p>
+
+    {% if wide %}
+    <figure class="story-fig story-fig-wide">
+      {{ hl_pic(hl, p.figure, root, "(max-width: 1280px) 94vw, 1216px") }}
+      <figcaption>{{ p.figure.caption }}</figcaption>
+    </figure>
+    {% endif %}
+
+    <div class="story-grid{% if wide %} story-grid-wide{% endif %}">
+      <div class="prose">
+        <h3 class="small-head">The question</h3>
+        <p class="story-q">{{ p.question }}</p>
+        <p>{{ p.problem }}</p>
+        {% if not wide %}
+        <h3 class="small-head">What we did</h3>
+        <p>{{ p.method }}</p>
+        {% endif %}
+      </div>
+      {% if wide %}
+      <div class="prose">
+        <h3 class="small-head">What we did</h3>
+        <p>{{ p.method }}</p>
+      </div>
+      {% else %}
+      <figure class="story-fig">
+        {{ hl_pic(hl, p.figure, root, "(max-width: 980px) 92vw, 520px") }}
+        <figcaption>{{ p.figure.caption }}</figcaption>
+      </figure>
+      {% endif %}
+    </div>
+
+    <ul class="story-stats">
+    {% for s in p.stats %}<li><strong>{{ s.value }}</strong><span>{{ s.label }}</span></li>{% endfor %}
+    </ul>
+
+    <div class="story-grid story-grid-found">
+      <div class="prose">
+        <h3 class="small-head">What we found</h3>
+        <ul class="findings">
+        {% for f in p.findings %}<li>{{ f }}</li>{% endfor %}
+        </ul>
+      </div>
+      <blockquote class="story-lesson">
+        <p class="story-lesson-k">The lesson</p>
+        <p>{{ p.lesson }}</p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="band-plain" id="cite">
+  <div class="wrap">
+    <div class="story-end">
+      <div>
+        <h2 class="small-head">Thanks</h2>
+        <p>{{ hl.thanks }}</p>
+        <p class="story-status">{{ hl.status }}</p>
+      </div>
+      <div>
+        <h2 class="small-head">Cite</h2>
+        <ol class="pubs">
+        {% for p in hl.papers %}{{ pub(p.paper, root) }}{% endfor %}
+        </ol>
+      </div>
+    </div>
+    <p class="more" style="margin-top: 1.6em"><a href="{{ root }}news/">All news</a></p>
+  </div>
+</section>
+{% endblock %}

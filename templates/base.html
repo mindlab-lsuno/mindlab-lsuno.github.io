@@ -11,9 +11,9 @@
 <meta name="description" content="{% block description %}{{ site.description | e }}{% endblock %}">
 <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{% block canon %}{% endblock %}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ site.name }}: {{ site.full_name }}">
-<meta property="og:description" content="{{ site.description | e }}">
-<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}assets/img/og-image.jpg">
+<meta property="og:title" content="{% block og_title %}{{ site.name }}: {{ site.full_name }}{% endblock %}">
+<meta property="og:description" content="{% block og_desc %}{{ site.description | e }}{% endblock %}">
+<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}{% block og_image %}assets/img/og-image.jpg{% endblock %}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ root }}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{{ root }}assets/img/favicon-32.png" sizes="32x32" type="image/png">

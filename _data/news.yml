@@ -1,6 +1,12 @@
 # Newest first. date: YYYY-MM or YYYY. text may contain HTML links.
 - date: 2026-12
   text: >-
+    <strong>Two papers accepted at ICLR 2027.</strong> SPEAR makes a diffusion language model check its own drafts, so
+    its samples follow the model's left-to-right policy exactly, at any temperature. FedTaxo lets federated clients learn
+    new classes together without a shared label space.
+    <a href="{root}news/iclr-2027/">Read the story</a>
+- date: 2026-12
+  text: >-
     Md Meftahul Ferdaus joins the <a href="https://www.lsuneworleans.edu/academics/cos/computer-science">Department
     of Computer Science at LSU New Orleans</a> as an Assistant Professor in January 2027 and opens the MiND Lab.
     We are recruiting Ph.D., M.S. and undergraduate students (<a href="{root}join/">how to apply</a>).

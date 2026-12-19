@@ -1,0 +1,57 @@
+{#- The highlighted story (_data/highlight.yml): its picture macro, the line under the header and the home-page band.
+    The story page itself is highlight.html. -#}
+{% macro hl_pic(hl, f, root, sizes, lazy=true) -%}
+<picture>
+  <source type="image/webp" srcset="{% for w in f.widths %}{{ root }}assets/img/{{ hl.img_dir }}/{{ f.img }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}">
+  <img src="{{ root }}assets/img/{{ hl.img_dir }}/{{ f.img }}.jpg" width="{{ f.w }}" height="{{ f.h }}" alt="{{ f.alt | e }}"{% if lazy %} loading="lazy"{% endif %}>
+</picture>
+{%- endmacro %}
+
+{% macro hl_title(hl) -%}
+{{ hl.title | replace(hl.kicker, '<span class="hl-gold">' ~ hl.kicker ~ '</span>') }}
+{%- endmacro %}
+
+{% macro hl_ribbon(hl, root) -%}
+<div class="hl-ribbon">
+  <div class="wrap hl-ribbon-row">
+    <span class="hl-ribbon-tag">News</span>
+    <p>{{ hl.ribbon }}</p>
+    <a href="{{ root }}news/{{ hl.id }}/">Read the story <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro hl_band(hl, root) -%}
+{% set story = root ~ "news/" ~ hl.id ~ "/" %}
+<section class="hl" id="{{ hl.id }}" aria-labelledby="hl-h">
+  <div class="wrap">
+    <div class="hl-head">
+      <div>
+        <p class="hl-kicker"><span class="hl-pill">Accepted</span>{{ hl.kicker }} <span class="hl-dot" aria-hidden="true">&middot;</span> International Conference on Learning Representations</p>
+        <h2 id="hl-h">{{ hl_title(hl) }}</h2>
+        <p class="hl-lede">{{ hl.lede }}</p>
+      </div>
+      <p class="hl-cta"><a class="btn btn-gold" href="{{ story }}">Read the story</a></p>
+    </div>
+    <div class="hl-papers">
+    {% for p in hl.papers %}
+      <article class="hl-card">
+        <a class="hl-media" href="{{ story }}#{{ p.id }}" tabindex="-1" aria-hidden="true">{{ hl_pic(hl, p.card, root, "(max-width: 980px) 92vw, 560px") }}</a>
+        <div class="hl-body">
+          <p class="hl-topic"><span class="hl-num">0{{ loop.index }}</span>{{ p.topic }}</p>
+          <h3><a href="{{ story }}#{{ p.id }}">{{ p.name }}</a></h3>
+          {% set t = p.paper.title %}
+          <p class="hl-ptitle">{{ t[p.name | length + 2:] if t.startswith(p.name ~ ':') else t }}</p>
+          <p class="hl-q">{{ p.question }}</p>
+          <ul class="hl-stats">
+          {% for s in p.stats[:2] %}<li><strong>{{ s.value }}</strong><span>{{ s.label }}</span></li>{% endfor %}
+          </ul>
+          <p class="hl-lesson">{{ p.lesson }}</p>
+          <p class="hl-links"><a href="{{ story }}#{{ p.id }}">What we found</a>{% if p.paper.code %}<a href="{{ p.paper.code }}">Code</a>{% endif %}</p>
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+  </div>
+</section>
+{%- endmacro %}

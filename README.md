@@ -18,6 +18,7 @@ script builds the site and pushes the result to the `gh-pages` branch, which Git
 | `_data/research.yml` | The four research areas. `papers` lists BibTeX keys from `publications.yml`. |
 | `_data/teaching.yml` | Courses. |
 | `_data/site.yml` | Lab name, address, navigation, topic labels, and the director's title line. |
+| `_data/highlight.yml` | A highlighted story: a line under the header and a purple band on the home page, and its own page at `news/<id>/`. Set `show: false` to take it off the home page; the page stays. Images come from `tools/iclr2027/make_images.py`. |
 
 Adding a publication: copy an existing entry in `publications.yml` and fill in `title`, `authors`,
 `year`, `type` (`journal`, `conference`, `preprint`, `thesis` or `report`), `venue`, a short `short`

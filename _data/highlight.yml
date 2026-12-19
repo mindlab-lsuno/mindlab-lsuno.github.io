@@ -1,0 +1,127 @@
+# A highlighted story: a line under the header and a band below the introduction on the home page, plus its own page
+# at news/<id>/. Set show: false to take the line and the band off the home page; the story page stays.
+# Each paper's title, authors, venue and code link come from publications.yml (pub: BibTeX key).
+# Every number below is from the accepted papers (SPEAR abstract and Sec. 5; FedTaxo revised abstract and Figure 1).
+show: true
+id: iclr-2027
+img_dir: iclr2027          # images in assets/img/<img_dir>/, built by tools/iclr2027/make_images.py
+og_image: og-iclr-2027.jpg  # link preview for the story page (tools/iclr2027/og_card.html)
+date: 2026-12
+kicker: ICLR 2027
+title: Two papers accepted at ICLR 2027
+ribbon: >-
+  Two papers accepted at ICLR 2027: exact sampling for diffusion language models, and federated learning without a
+  shared label space.
+lede: >-
+  Two papers from the lab will appear at the International Conference on Learning Representations (ICLR 2027).
+  Both start from a question that sounds simple. Can a diffusion language model write faster without writing
+  differently? Can clients learn new classes together when they do not agree on what the classes are called?
+thanks: >-
+  Both papers come from a long-running collaboration with Tanmoy Dam and Md Rasel Sarkar. We thank Prof. Mahdi
+  Abdelguerfi and the Canizaro Livingston Gulf States Center for Environmental Informatics at LSU New Orleans for their
+  mentorship and support.
+status: Camera-ready versions will be linked here when they are posted.
+papers:
+  - id: spear
+    pub: dam2027spear
+    name: SPEAR
+    topic: Diffusion language models
+    question: Can a diffusion language model write faster without writing differently?
+    problem: >-
+      Diffusion language models fill in several tokens per forward pass, in any order. For reasoning, though, the
+      same model decoded in autoregressive (left-to-right) order reaches a higher Pass@k. Sampling that policy exactly
+      costs one forward pass per token. The parallel decoders that avoid this cost sample from a different distribution.
+    method: >-
+      SPEAR lets one frozen model check its own drafts. It drafts a block in one forward pass, verifies the block
+      against its own exact left-to-right conditionals in one batched pass, and keeps or resamples each token by the
+      speculative sampling rule. We prove that the output follows the left-to-right policy exactly, at any
+      temperature. It needs no training and no second model.
+    findings:
+      - >-
+        LLaDA-8B, LLaDA-1.5 and Dream-7B accept 82 to 91% of their own drafted tokens on math and code (GSM8K,
+        MATH-500, HumanEval and MBPP). Rejections fall on the high-entropy tokens that steer a trajectory.
+      - Counted in forward passes, exact samples beat lossy parallel decoding.
+      - >-
+        Matched on GPU time, the advantage disappears on math. On code it survives only against a fixed-step decoder
+        that breaks program syntax.
+      - >-
+        On a block-causal model (Fast-dLLM v2), whose verification rows are short, exact samples come 2.6 times faster
+        than stepwise decoding, about as fast as a lossy threshold baseline and more accurate.
+    lesson: Exactness is paid for in GPU time, not in forward passes.
+    stats:
+      - {value: "82–91%", label: "of its own drafted tokens each model accepts"}
+      - {value: "2.6×", label: "faster than stepwise decoding on a block-causal model"}
+      - {value: "Exact", label: "at any temperature, with no training and no second model"}
+    figure:
+      img: spear-fig1b
+      widths: [560, 840, 1120]
+      w: 1708
+      h: 1547
+      layout: side
+      alt: >-
+        Diagram of SPEAR in three steps. Draft: one forward pass of a frozen diffusion language model fills a masked
+        block of four tokens with independent drafts. Verify: four rows, each revealing one more drafted token, pass
+        through the model in one batch and give the next-slot conditionals. Correct: each draft is kept with
+        probability min(1, pi over q); at the first rejection a token is resampled from the residual distribution.
+      caption: >-
+        Figure 1(b) of the paper. One frozen model drafts a block, verifies it in one batched pass and corrects it with
+        the speculative sampling rule.
+    card:
+      img: spear-fig1b
+      widths: [560, 840, 1120]
+      w: 1708
+      h: 1547
+      alt: SPEAR in three steps, draft, verify and correct, run by one frozen diffusion language model.
+  - id: fedtaxo
+    pub: ferdaus2027learning
+    name: FedTaxo
+    topic: Federated continual learning
+    question: Can clients learn new classes together when they do not agree on what the classes are called?
+    problem: >-
+      Federated few-shot class-incremental learning assumes that new classes arrive in one shared label space. Real
+      clients label the world with private, partly overlapping taxonomies. One says &ldquo;blue jay&rdquo; and another
+      says &ldquo;jaybird&rdquo;: the same bird. A third says &ldquo;jay&rdquo; and means a green jay, and a fourth
+      says &ldquo;jay&rdquo; and means every jay. Match labels by name, and the two jays collapse into one class.
+    method: >-
+      FedTaxo summarizes each client's class as a concept capsule of image and label features. The server groups the
+      capsules into a shared concept graph. Every session it regroups all new-class capsules, and it never merges two
+      classes of one client. The paper also builds a benchmark from real taxonomies: synonyms, real homonyms, and
+      clients that label only at the superclass level.
+    findings:
+      - >-
+        The assignment procedure matters more than the matching score. On four datasets, re-clustering recovers 85% of
+        an oracle's novel-class gain, against 70% when the same score is assigned greedily.
+      - A learned matcher adds little accuracy but recovers far more of the true broader and narrower relations.
+      - The matching threshold can be calibrated without a shared labeled reference.
+      - >-
+        On seven remote-sensing datasets whose label systems were built separately, FedTaxo recovers the true
+        correspondence best and gains at one shot. At five shots, even the true correspondence does no better than
+        clients learning alone.
+    lesson: How concepts are assigned matters more than how matches are scored.
+    stats:
+      - {value: "85%", label: "of an oracle's novel-class gain, recovered by re-clustering"}
+      - {value: "70%", label: "with the same score assigned greedily"}
+      - {value: "1–5", label: "examples per new class, with no shared label list"}
+    figure:
+      img: fedtaxo-fig1
+      widths: [1200, 1800, 2400]
+      w: 3981
+      h: 1753
+      layout: wide
+      alt: >-
+        Three-column figure. Left: with a shared label space, two clients give a blue jay the same class ID; with
+        private taxonomies, four clients say blue jay, jaybird, jay for a green jay, and jay for every jay. Middle:
+        matching labels by name merges the two jay labels into one class, while FedTaxo re-clusters every session,
+        never merges two labels of one client, keeps the synonyms together and the homonyms apart. Right: share of an
+        oracle's novel-class gain on four datasets: Discovery 41.2%, Text-NN 53.6%, FedTaxo-C 69.5%, FedTaxo 84.7%.
+      caption: >-
+        Figure 1 of the paper. Matching labels by name collapses the two jays. FedTaxo regroups new classes every
+        session and never merges two labels of one client.
+    card:
+      img: fedtaxo-fig1-lm
+      widths: [640, 960, 1280]
+      w: 2976
+      h: 1850
+      alt: >-
+        Four clients label jays as blue jay, jaybird, jay and jay. Matching labels by name merges the two jays into one
+        class; FedTaxo keeps the synonyms together and the homonyms apart.

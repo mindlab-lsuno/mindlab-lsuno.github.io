@@ -160,6 +160,7 @@ def main():
     code = load("code")
     projects = load("projects")
     gallery = load("gallery")
+    highlight = load("highlight")
 
     by_key = {p["key"]: p for p in pubs}
     for p in pubs:
@@ -197,6 +198,16 @@ def main():
         if missing:
             raise SystemExit(f"code.yml: unknown publication keys {missing}")
         item["paper_list"] = [by_key[k] for k in item.get("papers", [])]
+
+    for hp in highlight["papers"]:
+        if hp["pub"] not in by_key:
+            raise SystemExit(f"highlight.yml: unknown publication key {hp['pub']}")
+        hp["paper"] = by_key[hp["pub"]]
+        for k in ("figure", "card"):
+            img = ROOT / "assets/img" / highlight["img_dir"] / f"{hp[k]['img']}.jpg"
+            missing = [w for w in hp[k]["widths"] if not img.with_name(f"{hp[k]['img']}-{w}.webp").exists()]
+            if not img.exists() or missing:
+                raise SystemExit(f"highlight.yml: missing image files for {hp[k]['img']} (run tools/iclr2027/make_images.py)")
 
     years = sorted({p["year"] for p in pubs if not p.get("earlier")}, reverse=True)
     main_pubs = [p for p in pubs if not p.get("earlier")]
@@ -244,7 +255,7 @@ def main():
         g["url"] = p.get("url", "")
     ld = structured_data(site, people, built)
     pages = {
-        "index.html": ("index.html", dict(news=news[:4], research=research, gallery=gallery,
+        "index.html": ("index.html", dict(news=news[:4], research=research, gallery=gallery, highlight=highlight,
                                           featured=[pr for pr in projects if pr["featured"]][:3],
                                           selected=[p for p in pubs if p.get("selected")][:site.get("home_selected", 5)])),
         "research/index.html": ("research.html", dict(research=research)),
@@ -260,6 +271,7 @@ def main():
     }
     for pr in projects:
         pages[f"projects/{pr['id']}/index.html"] = ("project.html", dict(pr=pr))
+    pages[f"news/{highlight['id']}/index.html"] = ("highlight.html", dict(hl=highlight))
 
     pages["index.html"][1]["jsonld"] = ld["home"]
     pages["people/index.html"][1]["jsonld"] = ld["people"]

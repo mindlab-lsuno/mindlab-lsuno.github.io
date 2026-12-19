@@ -3,6 +3,18 @@
 # for a dataset that cannot be shared, give "access" instead.
 # For a dataset made by another group, give its original paper under "source"; "papers" then lists our work that uses it.
 software:
+  - name: SPEAR
+    url: https://anonymous.4open.science/r/spear-code-iclr27-5C0B/
+    text: >-
+      Exact self-speculative sampling for diffusion language models, with the logged runs and analysis scripts of the
+      ICLR 2027 paper. Review-time anonymous mirror.
+    papers: [dam2027spear]
+  - name: FedTaxo
+    url: https://anonymous.4open.science/r/fedtaxo-iclr27-FF2A/
+    text: >-
+      Taxonomy-free federated few-shot class-incremental learning: code, protocol, released results and the
+      LLM-written client vocabularies of the ICLR 2027 paper. Review-time anonymous mirror.
+    papers: [ferdaus2027learning]
   - name: GLANCE (Frames Are Not Free)
     url: https://github.com/m-ferdaus/glance
     text: >-

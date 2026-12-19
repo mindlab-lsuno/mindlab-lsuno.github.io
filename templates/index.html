@@ -1,8 +1,10 @@
 {% extends "base.html" %}
 {% from "_macros.html" import pub %}
 {% from "_figs.html" import fig %}
+{% from "_highlight.html" import hl_ribbon, hl_band %}
 {% block title %}Home{% endblock %}
 {% block content %}
+{% if highlight.show %}{{ hl_ribbon(highlight, root) }}{% endif %}
 <section class="intro">
   <div class="wrap intro-grid">
     <div class="intro-text">
@@ -43,6 +45,10 @@
     </div>
   </div>
 </section>
+
+{% if highlight.show %}
+{{ hl_band(highlight, root) }}
+{% endif %}
 
 <section class="recruit">
   <div class="wrap">
