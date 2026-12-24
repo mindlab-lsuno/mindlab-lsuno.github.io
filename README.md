@@ -15,6 +15,8 @@ script builds the site and pushes the result to the `gh-pages` branch, which Git
 | `_data/news.yml` | News items, newest first. `date` is `YYYY-MM` or `YYYY`. The home page shows the first six. |
 | `_data/people.yml` | Director profile, current members, alumni, mentees and collaborators. Add new students under `members`. |
 | `_data/publications.yml` | One entry per paper. Set `selected: true` to show a paper on the home page. |
+| `_data/citations.yml` | Google Scholar citation counts per Scholar entry, shown as "Cited by" under each paper. Written by `tools/scholar_counts.py`; a paper's `scholar` field in `publications.yml` links it to its entries. |
+| `_data/journals.yml` | Clarivate Journal Impact Factor for each journal, keyed by the `venue` text in `publications.yml`. Update each July after the June release. |
 | `_data/research.yml` | The four research areas. `papers` lists BibTeX keys from `publications.yml`. |
 | `_data/teaching.yml` | Courses. |
 | `_data/site.yml` | Lab name, address, navigation, topic labels, and the director's title line. |

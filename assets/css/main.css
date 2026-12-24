@@ -322,6 +322,9 @@ figcaption { font-family: var(--sans); font-size: .88rem; line-height: 1.45; col
 .pub-authors { margin-top: 3px !important; }
 .pub-authors .me { color: var(--ink); font-weight: 600; }
 .pub-flag { font-size: .78rem; color: var(--gold-deep); font-style: normal; margin-left: 4px; }
+.pub-metrics { margin-top: 2px !important; font-family: var(--sans); font-size: .82rem; line-height: 1.45; color: var(--muted); }
+.pub-metrics a { color: var(--purple); font-weight: 600; text-decoration: none; }
+.pub-metrics a:hover { text-decoration: underline; }
 .pub-links { margin-top: 5px !important; font-size: .84rem; display: flex; flex-wrap: wrap; gap: 6px; }
 .pub-links a, .bib-btn { font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--purple);
   border: 1px solid #d9cfe9; border-radius: 2px; padding: 1px 8px; text-decoration: none; background: #fff; line-height: 1.6; }

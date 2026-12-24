@@ -1,0 +1,97 @@
+# Journal Impact Factors (Clarivate, 2-year JIF), shown next to journal papers on the Publications page.
+# Keys are journal names exactly as written in `venue` in publications.yml. jcr: the Journal Citation Reports year.
+# Each value was read on the publisher's own journal page (source) on 2026-12-24. Clarivate releases new figures
+# each June; update the values and jcr then. Journals with no JIF (proceedings series, journals outside Web of
+# Science, IEEE Transactions on Artificial Intelligence) are left out and show no impact factor.
+ACM Computing Surveys:
+  jif: 30.4
+  jcr: 2025
+  source: https://dl.acm.org/journal/csur
+Renewable and Sustainable Energy Reviews:
+  jif: 18.0
+  jcr: 2025
+  source: https://www.sciencedirect.com/journal/renewable-and-sustainable-energy-reviews/about/insights
+Advanced Engineering Informatics:
+  jif: 11.5
+  jcr: 2025
+  source: https://www.sciencedirect.com/journal/advanced-engineering-informatics/about/insights
+IEEE Transactions on Cybernetics:
+  jif: 11.3
+  jcr: 2025
+  source: https://open.ieee.org/wp-content/uploads/IEEE-Title-List-August-2026.pdf
+Journal of Energy Storage:
+  jif: 10.7
+  jcr: 2025
+  source: https://www.sciencedirect.com/journal/journal-of-energy-storage/about/insights
+IEEE Transactions on Fuzzy Systems:
+  jif: 10.2
+  jcr: 2025
+  source: https://open.ieee.org/wp-content/uploads/IEEE-Title-List-August-2026.pdf
+Expert Systems with Applications:
+  jif: 9.4
+  jcr: 2025
+  source: https://www.sciencedirect.com/journal/expert-systems-with-applications/about/insights
+'IEEE Transactions on Systems, Man, and Cybernetics: Systems':
+  jif: 8.4
+  jcr: 2025
+  source: https://open.ieee.org/wp-content/uploads/IEEE-Title-List-August-2026.pdf
+Knowledge-Based Systems:
+  jif: 8.0
+  jcr: 2025
+  source: https://www.sciencedirect.com/journal/knowledge-based-systems/about/insights
+Applied Soft Computing:
+  jif: 7.8
+  jcr: 2025
+  source: https://www.sciencedirect.com/journal/applied-soft-computing/about/insights
+Advanced Intelligent Systems:
+  jif: 6.7
+  jcr: 2025
+  source: https://advanced.onlinelibrary.wiley.com/journal/26404567/journal-metrics
+AI:
+  jif: 6.5
+  jcr: 2025
+  source: https://www.mdpi.com/journal/ai/stats
+Computer Methods and Programs in Biomedicine:
+  jif: 6.4
+  jcr: 2025
+  source: https://www.sciencedirect.com/journal/computer-methods-and-programs-in-biomedicine/about/insights
+IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing:
+  jif: 6.3
+  jcr: 2025
+  source: https://open.ieee.org/wp-content/uploads/IEEE-Title-List-August-2026.pdf
+Machine Learning with Applications:
+  jif: 6.1
+  jcr: 2025
+  source: https://www.sciencedirect.com/journal/machine-learning-with-applications/about/insights
+Information Sciences:
+  jif: 6.0
+  jcr: 2025
+  source: https://www.sciencedirect.com/journal/information-sciences/about/insights
+ACS Applied Nano Materials:
+  jif: 5.8
+  jcr: 2025
+  source: https://pubs.acs.org/journal/aanmf6
+Journal of Artificial Intelligence and Soft Computing Research:
+  jif: 5.0
+  jcr: 2025
+  source: https://reference-global.com/journal/JAISCR?tab=metrics
+IEEE Geoscience and Remote Sensing Letters:
+  jif: 4.8
+  jcr: 2025
+  source: https://open.ieee.org/wp-content/uploads/IEEE-Title-List-August-2026.pdf
+IEEE Sensors Journal:
+  jif: 4.5
+  jcr: 2025
+  source: https://open.ieee.org/wp-content/uploads/IEEE-Title-List-August-2026.pdf
+Journal of Zhejiang University-SCIENCE A:
+  jif: 4.3
+  jcr: 2025
+  source: https://jzus.zju.edu.cn/current_a.php
+Journal of Low Frequency Noise, Vibration and Active Control:
+  jif: 3.3
+  jcr: 2025
+  source: https://journals.sagepub.com/description/lfn
+Journal of Intelligent Material Systems and Structures:
+  jif: 2.7
+  jcr: 2025
+  source: https://journals.sagepub.com/description/jim

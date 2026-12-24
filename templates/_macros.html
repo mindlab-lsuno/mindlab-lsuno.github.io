@@ -5,6 +5,13 @@
     <p class="pub-title">{% if p.url %}<a href="{{ p.url }}">{{ p.title | e }}</a>{% else %}{{ p.title | e }}{% endif %}</p>
     <p class="pub-authors">{{ p.authors | authors if full else p.authors | authors_short }}</p>
     <p class="pub-venue">{{ p | venue }}{% if p.type == 'preprint' %} <span class="pub-flag">preprint</span>{% endif %}</p>
+    {% if full and (p.cites or p.jif) %}
+    <p class="pub-metrics">
+      {%- if p.cites %}<a href="{{ p.cites_url }}" title="Google Scholar, {{ p.cites_date }}">Cited by {{ p.cites|num }}</a>{% endif %}
+      {%- if p.cites and p.jif %}<span class="sep" aria-hidden="true"> &middot; </span>{% endif %}
+      {%- if p.jif %}<span title="Clarivate Journal Impact Factor, {{ p.jif.jcr }} Journal Citation Reports">Impact factor {{ '%.1f'|format(p.jif.jif) }} ({{ p.jif.jcr }})</span>{% endif -%}
+    </p>
+    {% endif %}
     {% if full %}
     <p class="pub-links">
       {% if p.doi %}<a href="https://doi.org/{{ p.doi }}">DOI</a>{% endif %}

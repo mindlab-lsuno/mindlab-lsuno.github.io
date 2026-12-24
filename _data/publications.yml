@@ -3,6 +3,8 @@
 # volume, issue, pages, doi, arxiv, url, code, tags (sciml|vision|trust|adaptive|forecast|control),
 # selected (home page), earlier (pre-AI engineering work, shown collapsed), key (BibTeX key),
 # verified (crossref|arxiv|scholar: where the metadata was checked on 2026-12-11).
+# scholar: the paper's Google Scholar entry ID (the part after "1IOdoKAAAAAJ:" in its citation_for_view link), or a
+# list when Scholar keeps a preprint and the published paper apart. Counts come from citations.yml.
 - title: 'Label-Free Accuracy Monitoring of Analog In-Memory Computing from Read-Noise Disagreement: What It Can Tell and When It Helps'
   authors:
   - Farzeen Nafees
@@ -22,6 +24,7 @@
   earlier: false
   selected: false
   key: nafees2026label
+  scholar: 'q3oQSFYPqjQC'
   verified: crossref
 # ICLR 2027 (accepted). No proceedings record yet: titles and author order are from the OpenReview submission
 # records (#50321 SPEAR, #51576 FedTaxo), checked 2026-12-18. Code links are the review-time anonymous mirrors.
@@ -79,6 +82,7 @@
   earlier: false
   selected: false
   key: ferdaus2027multimodal
+  scholar: 'eflP2zaiRacC'
   verified: crossref
 - title: 'Frames Are Not Free: Auditing the Cost of Question-Conditioned Frame Selection for Video VLMs'
   authors:
@@ -100,6 +104,7 @@
   earlier: false
   selected: false
   key: ferdaus2027frames
+  scholar: 'BrmTIyaxlBUC'
 - title: 'DU-NO: A Parameter-Efficient Double U-Shaped Neural Operator for Phase-Resolving Wave Modeling'
   authors:
   - Enrique Hernández Noguera
@@ -118,6 +123,7 @@
   earlier: false
   selected: false
   key: noguera2026du
+  scholar: 'VOx2b1Wkg3QC'
   verified: arxiv
 - title: 'Towards Trustworthy AI: A Review of Ethical and Robust Large Language Models'
   authors:
@@ -141,6 +147,7 @@
   earlier: false
   selected: true
   key: ferdaus2026trustworthy
+  scholar: 'u_35RYKgDlwC'
   verified: crossref
 - title: 'Foundation models for clean energy forecasting: A comprehensive review'
   authors:
@@ -162,6 +169,7 @@
   earlier: false
   selected: false
   key: ferdaus2026foundation
+  scholar: 'xtRiw3GOFMkC'
   verified: crossref
 - title: 'Few-Shot Learning in Video and 3D Object Detection: A Survey'
   authors:
@@ -184,6 +192,7 @@
   earlier: false
   selected: false
   key: ferdaus2026few
+  scholar: 'abG-DnoFyZgC'
   verified: crossref
 - title: 'ANROT-HELANet: adverserially and naturally robust attention-based aggregation network via the hellinger distance for few-shot classification'
   authors:
@@ -207,6 +216,7 @@
   earlier: false
   selected: false
   key: lee2026anrot
+  scholar: '1sJd4Hv_s6UC'
   verified: crossref
 - title: 'Hybrid energy storage-integrated peer-to-peer trading in microgrids and industrial towns: Game theory and decision-making approaches'
   authors:
@@ -232,6 +242,7 @@
   earlier: false
   selected: false
   key: kazmi2026hybrid
+  scholar: 'XiSMed-E-HIC'
   verified: crossref
 - title: Edge-Optimized Vision-Language Models for Underground Infrastructure Assessment
   authors:
@@ -250,6 +261,7 @@
   earlier: false
   selected: false
   key: lopez2026edge
+  scholar: 'p2g8aNsByqUC'
   verified: arxiv
 - title: 'Joint Embedding Predictive Architecture for autonomous vehicle safety and security: A comprehensive survey'
   authors:
@@ -270,6 +282,7 @@
   earlier: false
   selected: false
   key: ferdaus2026joint
+  scholar: 'WbkHhVStYXYC'
   verified: crossref
 - title: 'AI agents in drug discovery: A review of evolution, applications, and future directions'
   authors:
@@ -288,6 +301,7 @@
   earlier: false
   selected: false
   key: das2026ai
+  scholar: 'geHnlv5EZngC'
   verified: crossref
 - title: Learned Response-Field Inertia Operator for HEC-RAS 2D Water-Surface Elevation Prediction
   authors:
@@ -307,6 +321,7 @@
   earlier: false
   selected: false
   key: holmberg2026learned
+  scholar: '4fKUyHm3Qg0C'
   verified: arxiv
 - title: 'Bridging Spectral Operator Learning and U-Net Hierarchies: SpectraNet for Stable Autoregressive PDE Surrogates'
   authors:
@@ -326,6 +341,7 @@
   earlier: false
   selected: false
   key: noguera2026bridging
+  scholar: 'vRqMK49ujn8C'
   verified: arxiv
 - title: 'EfficientPENet: Real-Time Depth Completion from Sparse LiDAR via Lightweight Multi-Modal Fusion'
   authors:
@@ -348,6 +364,7 @@
   earlier: false
   selected: false
   key: lopez2026efficientpenet
+  scholar: 'tOudhMTPpwUC'
   verified: arxiv
 - title: 'DeltaSeg: Tiered Attention and Deep Delta Learning for Multi-Class Structural Defect Segmentation'
   authors:
@@ -366,6 +383,7 @@
   earlier: false
   selected: false
   key: noguera2026deltaseg
+  scholar: 'l7t_Zn2s7bgC'
   verified: arxiv
 - title: An Imperical Study on Predicting Golden Beauty of Human Face Appearance
   authors:
@@ -386,6 +404,7 @@
   earlier: false
   selected: false
   key: bithi2026imperical
+  scholar: 'B3FOqHPlNUQC'
   verified: crossref
 - title: 'VeloxNet: Efficient Spatial Gating for Lightweight Embedded Image Classification'
   authors:
@@ -408,6 +427,7 @@
   earlier: false
   selected: false
   key: ferdaus2026veloxnet
+  scholar: '738O_yMBCRsC'
   verified: arxiv
 - title: 'U.S. Bank Stock Crashes: Signals, Nonlinearities, and Regime Dependence'
   authors:
@@ -427,6 +447,7 @@
   earlier: false
   selected: false
   key: hoque2026u
+  scholar: '8AbLer7MMksC'
   verified: crossref
 - title: 'Kolmogorov–Arnold Networks for Time Series Forecasting: Architectures, Implementation, and Evaluation'
   authors:
@@ -449,6 +470,7 @@
   earlier: false
   selected: false
   key: ferdaus2026kolmogorov
+  scholar: 'u9iWguZQMMsC'
   verified: crossref
 - title: 'ASPEN-WIND: Adaptive spectral and self-supervised interactive CNN-LSTM for enhanced wind power forecasting'
   authors:
@@ -470,6 +492,7 @@
   earlier: false
   selected: false
   key: sarkar2026aspen
+  scholar: 'NhqRSupF_l8C'
   verified: crossref
 - title: 'FORTRESS: Real-Time Infrastructure Defect Detection via Adaptive Kolmogorov–Arnold Networks With Spatial Attention'
   authors:
@@ -497,6 +520,7 @@
   earlier: false
   selected: true
   key: thrainer2026fortress
+  scholar: ['D_sINldO8mEC', 'EUQCXRtRnyEC']
   verified: crossref
 - title: Enhancing Few-Shot Classification of Disaster Imagery with ABHFA-Net
   authors:
@@ -520,6 +544,7 @@
   earlier: false
   selected: false
   key: lee2026enhancing
+  scholar: 'fQNAKQ3IYiAC'
   verified: crossref
 - title: Bayesian Optimization for Transformer-Based Load Forecasting in Australia
   authors:
@@ -539,6 +564,7 @@
   earlier: false
   selected: false
   key: sarkar2026bayesian
+  scholar: ['UxriW0iASnsC', 'OU6Ihb5iCvQC']
   verified: crossref
 - title: 'XAI-SP: Explainable AI Approach for SPF Using CNN-LSTM-Attention Model'
   authors:
@@ -559,6 +585,7 @@
   earlier: false
   selected: false
   key: sarkar2026xai
+  scholar: ['SP6oXDckpogC', 'uWQEDVKXjbEC']
   verified: crossref
 - title: Imbalance-Aware Culvert-Sewer Defect Segmentation Using an Enhanced Feature Pyramid Network
   authors:
@@ -583,6 +610,7 @@
   earlier: false
   selected: true
   key: alshawi2025imbalance
+  scholar: '4OULZ7Gr8RgC'
   verified: crossref
 - title: Widened Attention-Enhanced Atrous Convolutional Network for Efficient Embedded Vision Applications under Resource Constraints
   authors:
@@ -607,6 +635,7 @@
   earlier: false
   selected: false
   key: ferdaus2025widened
+  scholar: ['zA6iFVUQeVQC', 'Tiz5es2fbqcC']
   verified: crossref
 - title: 'SHARP-Net: A Refined Pyramid Network for Deficiency Segmentation in Culverts and Sewer Pipes'
   authors:
@@ -629,6 +658,7 @@
   earlier: false
   selected: false
   key: alshawi2025sharp
+  scholar: 'dfsIfKJdRG4C'
   verified: crossref
 - title: 'Reinforcement Learning in Financial Decision Making: A Systematic Review of Performance, Challenges, and Implementation Strategies'
   authors:
@@ -646,6 +676,7 @@
   earlier: false
   selected: false
   key: hoque2025reinforcement
+  scholar: 'dshw04ExmUIC'
   verified: arxiv
 - title: A Comprehensive Review of Phase-Averaged and Phase-Resolving Wave Models for Coastal Modeling Applications
   authors:
@@ -667,6 +698,7 @@
   earlier: false
   selected: false
   key: ferdaus2025comprehensive
+  scholar: 'KxtntwgDAa4C'
   verified: arxiv
 - title: Attention-Enhanced Prototypical Learning for Few-Shot Infrastructure Defect Segmentation
   authors:
@@ -689,6 +721,7 @@
   earlier: false
   selected: false
   key: thrainer2025attention
+  scholar: 'P5F9QuxV20EC'
   verified: arxiv
 - title: 'KARMA: Efficient Structural Defect Segmentation via Kolmogorov–Arnold Representation Learning'
   authors:
@@ -710,6 +743,7 @@
   earlier: false
   selected: false
   key: ferdaus2025karma
+  scholar: 'CHSYGLWDkRkC'
   verified: arxiv
 - title: 'DAU-Net: A Dual-Attentive U-Net for Enhanced Semantic Segmentation in Underground Infrastructure Inspection'
   authors:
@@ -734,6 +768,7 @@
   earlier: false
   selected: false
   key: alshawi2025dau
+  scholar: 'bFI3QPDXJZMC'
   verified: crossref
 - title: Evaluating Hyperparameter Selection Techniques for the Ratio-Coupled Loss Function
   authors:
@@ -755,6 +790,7 @@
   earlier: false
   selected: false
   key: schmidt2025evaluating
+  scholar: 'f2IySw72cVMC'
   verified: crossref
 - title: Multi-source constrained Machine Learning for oceanic parameters forecasting
   authors:
@@ -776,6 +812,7 @@
   earlier: false
   selected: false
   key: pokhrel2025multi
+  scholar: 'b0M2c_1WBrUC'
   verified: crossref
 - title: 'Digital technologies for a net-zero energy future: A comprehensive review'
   authors:
@@ -796,6 +833,7 @@
   earlier: false
   selected: false
   key: ferdaus2024digital
+  scholar: 'rO6llkc54NcC'
   verified: crossref
 - title: Unlocking the capabilities of explainable few-shot learning in remote sensing
   authors:
@@ -819,6 +857,7 @@
   earlier: false
   selected: false
   key: lee2024unlocking
+  scholar: '2P1L_qKh6hAC'
   verified: crossref
 - title: 'KANICE: Kolmogorov–Arnold Networks with Interactive Convolutional Elements'
   authors:
@@ -842,6 +881,7 @@
   earlier: false
   selected: false
   key: ferdaus2024kanice
+  scholar: 'pyW8ca7W8N0C'
   verified: crossref
 - title: 'X-Fuzz: An Evolving and Interpretable Neuro-Fuzzy Learner for Data Streams'
   authors:
@@ -865,6 +905,7 @@
   earlier: false
   selected: true
   key: ferdaus2024x
+  scholar: 'SeFeTyx0c_EC'
   verified: crossref
 - title: 'GATE: A guided approach for time series ensemble forecasting'
   authors:
@@ -888,6 +929,7 @@
   earlier: false
   selected: false
   key: sarkar2024gate
+  scholar: '70eg2SAEIzsC'
   verified: crossref
 - title: 'Dehazing Remote Sensing and UAV Imagery: A Review of Deep Learning, Prior-based, and Hybrid Approaches'
   authors:
@@ -908,6 +950,7 @@
   earlier: false
   selected: false
   key: lee2024dehazing
+  scholar: '3s1wT3WcHBgC'
   verified: arxiv
 - title: 'HELA-VFA: A Hellinger Distance-Attention-based Feature Aggregation Network for Few-Shot Classification'
   authors:
@@ -929,6 +972,7 @@
   earlier: false
   selected: true
   key: lee2024hela
+  scholar: 'g5m5HwL7SMYC'
   verified: crossref
 - title: 'DRACO-DehazeNet: An Efficient Image Dehazing Network Combining Detail Recovery and a Novel Contrastive Learning Paradigm'
   authors:
@@ -949,6 +993,7 @@
   earlier: false
   selected: false
   key: lee2024draco
+  scholar: 'D03iK_w7-QYC'
   verified: arxiv
 - title: Efficient machine learning-assisted failure analysis method for circuit-level defect prediction
   authors:
@@ -972,6 +1017,7 @@
   earlier: false
   selected: false
   key: ghosh2024efficient
+  scholar: 'ZHo1McVdvXMC'
   verified: crossref
 - title: A compact meta-learned neuro-fuzzy technique for noise-robust nonlinear control
   authors:
@@ -993,6 +1039,7 @@
   earlier: false
   selected: false
   key: ferdaus2024compact
+  scholar: 'cFHS6HbyZ2cC'
   verified: crossref
 - title: Bio-Inspired Adaptive Fuzzy Control Systems for Precise Low-Altitude Hovering of an Unmanned Aerial Vehicle Under Large Uncertainties
   authors:
@@ -1015,6 +1062,7 @@
   earlier: false
   selected: false
   key: santoso2024bio
+  scholar: 'fPk4N6BV_jEC'
   verified: crossref
 - title: 'Physics-Regularized Buoy Forecasts: A Multi-Hyperparameter Approach Using Bounded Random Search'
   authors:
@@ -1036,6 +1084,7 @@
   earlier: false
   selected: false
   key: schmidt2024physics
+  scholar: ['a0OBvERweLwC', 'yD5IFk8b50cC']
   verified: crossref
 - title: 'Dual Attention U-Net with Feature Infusion: Pushing the Boundaries of Multiclass Defect Segmentation'
   authors:
@@ -1060,6 +1109,7 @@
   earlier: false
   selected: false
   key: alshawi2023dual
+  scholar: 'pqnbT2bcN3wC'
   verified: arxiv
 - title: 'WATT-EffNet: A Lightweight and Accurate Model for Classifying Aerial Disaster Images'
   authors:
@@ -1082,6 +1132,7 @@
   earlier: false
   selected: false
   key: lee2023watt
+  scholar: '35N4QoGY0k4C'
   verified: crossref
 - title: Intelligent Head-bot, towards the Development of an AI Based Cognitive Platform
   authors:
@@ -1107,6 +1158,7 @@
   earlier: false
   selected: false
   key: baki2023intelligent
+  scholar: 'HoB7MX3m0LUC'
   verified: crossref
 - title: 'PASE: An autonomous sequential framework for the state estimation of dynamical systems'
   authors:
@@ -1131,6 +1183,7 @@
   earlier: false
   selected: false
   key: kandath2023pase
+  scholar: 'RYcK_YlVTxYC'
   verified: crossref
 - title: Scalable Adversarial Online Continual Learning
   authors:
@@ -1151,6 +1204,7 @@
   earlier: false
   selected: false
   key: dam2023scalable
+  scholar: 'lSLTfruPkqcC'
   verified: crossref
 - title: A Runway Exit Prediction Model with Visually Explainable Machine Decisions
   authors:
@@ -1170,6 +1224,7 @@
   earlier: false
   selected: false
   key: woo2022runway
+  scholar: 'J_g5lzvAfSwC'
 - title: Latent Preserving Generative Adversarial Network for Imbalance Classification
   authors:
   - Tanmoy Dam
@@ -1190,6 +1245,7 @@
   earlier: false
   selected: false
   key: dam2022latent
+  scholar: 'ns9cj8rnVeAC'
   verified: crossref
 - title: Significance of activation functions in developing an online classifier for semiconductor defect detection
   authors:
@@ -1217,6 +1273,7 @@
   earlier: false
   selected: false
   key: ferdaus2022significance
+  scholar: 'GnPB-g6toBAC'
   verified: crossref
 - title: Improving Self-Supervised Learning for Out-Of-Distribution Task via Auxiliary Classifier
   authors:
@@ -1238,6 +1295,7 @@
   earlier: false
   selected: false
   key: boonlia2022improving
+  scholar: 'RGFaLdJalmkC'
   verified: crossref
 - title: Data Oversampling with Structure Preserving Variational Learning
   authors:
@@ -1257,6 +1315,7 @@
   earlier: false
   selected: false
   key: solomon2022data
+  scholar: 'NaGl4SEjCO4C'
   verified: crossref
 - title: A Simulation Approach to Analyze Bridge-Defects in a 6T-SRAM Bit Cell
   authors:
@@ -1277,6 +1336,7 @@
   earlier: false
   selected: false
   key: ghosh2022simulation
+  scholar: 'M05iB0D1s5AC'
   verified: crossref
 - title: Multiobjective Automated Type-2 Parsimonious Learning Machine to Forecast Time-Varying Stock Indices Online
   authors:
@@ -1298,6 +1358,7 @@
   earlier: false
   selected: false
   key: ferdaus2022multiobjective
+  scholar: 'JV2RwH3_ST0C'
   verified: crossref
 - title: Performance Improvement of a Parsimonious Learning Machine Using Metaheuristic Approaches
   authors:
@@ -1318,6 +1379,7 @@
   earlier: false
   selected: false
   key: ferdaus2022performance
+  scholar: 'M3NEmzRMIkIC'
   verified: crossref
 - title: Transfer Learning-Based Artificial Intelligence-Integrated Physical Modeling to Enable Failure Analysis for 3 Nanometer and Smaller Silicon-Based CMOS Transistors
   authors:
@@ -1350,6 +1412,7 @@
   earlier: false
   selected: true
   key: pan2021transfer
+  scholar: 'blknAaTinKkC'
   verified: crossref
 - title: Does Adversarial Oversampling Help us?
   authors:
@@ -1370,6 +1433,7 @@
   earlier: false
   selected: false
   key: dam2021does
+  scholar: ['hMod-77fHWUC', 'LPZeul_q3PIC']
   verified: crossref
 - title: 'SGDOL: Self-evolving Generative and Discriminative Online Learning for Data Stream Classification'
   authors:
@@ -1392,6 +1456,7 @@
   earlier: false
   selected: false
   key: aggarwal2021sgdol
+  scholar: 'YFjsv_pBGBYC'
   verified: crossref
 - title: 'PAC: A novel self-adaptive neuro-fuzzy controller for micro aerial vehicles'
   authors:
@@ -1414,6 +1479,7 @@
   earlier: false
   selected: false
   key: ferdaus2020pac
+  scholar: 'mB3voiENLucC'
   verified: crossref
 - title: 'Towards the use of fuzzy logic systems in rotary wing unmanned aerial vehicle: a review'
   authors:
@@ -1436,6 +1502,7 @@
   earlier: false
   selected: false
   key: ferdaus2020use
+  scholar: 'hFOr9nPyWt4C'
   verified: crossref
 - title: Generic Evolving Self-Organizing Neuro-Fuzzy Control of Bio-Inspired Unmanned Aerial Vehicles
   authors:
@@ -1459,6 +1526,7 @@
   earlier: false
   selected: false
   key: ferdaus2020generic
+  scholar: 'Wp0gIr-vW9MC'
   verified: crossref
 - title: 'PALM: An Incremental Construction of Hyperplanes for Data Stream Regression'
   authors:
@@ -1480,6 +1548,7 @@
   earlier: false
   selected: false
   key: ferdaus2019palm
+  scholar: 'ZeXyd9-uunAC'
   verified: crossref
 - title: Development of C-Means Clustering Based Adaptive Fuzzy Controller for a Flapping Wing Micro Air Vehicle
   authors:
@@ -1502,6 +1571,7 @@
   earlier: false
   selected: false
   key: ferdaus2019development
+  scholar: '4DMP91E08xMC'
   verified: crossref
 - title: Online identification of a rotary wing Unmanned Aerial Vehicle from data streams
   authors:
@@ -1523,6 +1593,7 @@
   earlier: false
   selected: false
   key: ferdaus2019online
+  scholar: 'HDshCWvjkbEC'
   verified: crossref
 - title: Adaptive Neural Altitude Control and Attitude Stabilization of a Hexacopter with Uncertain Dynamics
   authors:
@@ -1542,6 +1613,7 @@
   earlier: false
   selected: false
   key: al-mahasneh2019adaptive
+  scholar: 'RHpTSmoSYBkC'
   verified: crossref
 - title: 'RedPAC: A Simple Evolving Neuro-Fuzzy-based Intelligent Control Framework for Quadcopter'
   authors:
@@ -1563,6 +1635,7 @@
   earlier: false
   selected: false
   key: ferdaus2019redpac
+  scholar: 'j3f4tGmQtD8C'
   verified: crossref
 - title: Online Takagi-Sugeno Fuzzy Identification of a Quadcopter Using Experimental Input-Output Data
   authors:
@@ -1584,6 +1657,7 @@
   earlier: false
   selected: false
   key: al-mahturi2019online
+  scholar: 'iH-uZ7U-co4C'
   verified: crossref
 - title: Development of Hyperplane-based Adaptive T-S Fuzzy Controller for Micro Aerial Robots
   authors:
@@ -1604,6 +1678,7 @@
   earlier: false
   selected: false
   key: ferdaus2019developmenta
+  scholar: '_Qo2XoVZTnwC'
   verified: crossref
 - title: 'Recent Advancements in Autonomous Intelligent Control Techniques: Design and Implementation'
   authors:
@@ -1621,6 +1696,7 @@
   earlier: false
   selected: false
   key: ferdaus2019recent
+  scholar: 'bEWYMUwI8FkC'
   verified: crossref
 - title: Development of advanced autonomous learning algorithms for nonlinear system identification and control
   authors:
@@ -1637,6 +1713,7 @@
   earlier: false
   selected: false
   key: ferdaus2019developmentb
+  scholar: 'BqipwSGYUEgC'
   verified: scholar
 - title: 'Red-FLC: an Adaptive Fuzzy Logic Controller with Reduced Learning Parameters'
   authors:
@@ -1657,6 +1734,7 @@
   earlier: false
   selected: false
   key: ferdaus2019red
+  scholar: 'TFP_iSt0sucC'
   verified: crossref
 - title: A state of art on magneto-rheological materials and their potential applications
   authors:
@@ -1676,6 +1754,7 @@
   earlier: true
   selected: false
   key: ahamed2018state
+  scholar: 'mVmsd5A6BfQC'
   verified: crossref
 - title: A Generic Self-Evolving Neuro-Fuzzy Controller Based High-Performance Hexacopter Altitude Control System
   authors:
@@ -1696,6 +1775,7 @@
   earlier: false
   selected: false
   key: ferdaus2018generic
+  scholar: 'L8Ckcad2t8MC'
   verified: crossref
 - title: Big Data Analytics based on PANFIS MapReduce
   authors:
@@ -1718,6 +1798,7 @@
   earlier: false
   selected: false
   key: zain2018big
+  scholar: '7PzlFSSx8tAC'
   verified: crossref
 - title: A Novel Self-Organizing Neuro-Fuzzy based Intelligent Control System for a AR.Drone Quadcopter
   authors:
@@ -1738,6 +1819,7 @@
   earlier: false
   selected: false
   key: ferdaus2018novel
+  scholar: 'R3hNpaxXUhUC'
   verified: crossref
 - title: 'A review of advances in magnetorheological dampers: their design optimization and applications'
   authors:
@@ -1759,6 +1841,7 @@
   earlier: true
   selected: false
   key: rahman2017review
+  scholar: 'M3ejUd6NZC8C'
   verified: crossref
 - title: Fuzzy clustering based nonlinear system identification and controller development of Pixhawk based quadcopter
   authors:
@@ -1779,6 +1862,7 @@
   earlier: false
   selected: false
   key: ferdaus2017fuzzy
+  scholar: 'qxL8FJ1GzNcC'
   verified: crossref
 - title: Modelling and performance evaluation of energy harvesting linear magnetorheological (MR) damper
   authors:
@@ -1799,6 +1883,7 @@
   earlier: true
   selected: false
   key: ahamed2017modelling
+  scholar: '4TOpqqG69KYC'
   verified: crossref
 - title: Fuzzy clustering based modelling and adaptive controlling of a flapping wing micro air vehicle
   authors:
@@ -1819,6 +1904,7 @@
   earlier: false
   selected: false
   key: ferdaus2017fuzzya
+  scholar: 'dhFuZR0502QC'
   verified: crossref
 - title: Evolving fuzzy inference system based online identification and control of a quadcopter unmanned aerial vehicle
   authors:
@@ -1839,6 +1925,7 @@
   earlier: false
   selected: false
   key: ferdaus2017evolving
+  scholar: 'hC7cP41nSMkC'
   verified: crossref
 - title: Evolving neuro-fuzzy system based online identification of a bio-inspired flapping wing micro aerial vehicle
   authors:
@@ -1859,6 +1946,7 @@
   earlier: false
   selected: false
   key: ferdaus2017evolvinga
+  scholar: '9ZlFYXVOiuMC'
   verified: crossref
 - title: 'Advancement in energy harvesting magneto-rheological fluid damper: A review'
   authors:
@@ -1878,6 +1966,7 @@
   earlier: true
   selected: false
   key: ahamed2016advancement
+  scholar: 'ULOm3_A8WrAC'
   verified: crossref
 - title: Design and modeling of energy generated magneto rheological damper
   authors:
@@ -1898,6 +1987,7 @@
   earlier: true
   selected: false
   key: ahamed2016design
+  scholar: '3fE2CSJIrl8C'
   verified: crossref
 - title: ANSYS finite element design of an energy saving magneto-rheological damper with improved dispersion stability
   authors:
@@ -1918,6 +2008,7 @@
   earlier: true
   selected: false
   key: rashid2015ansys
+  scholar: '5nxA0vEk-isC'
   verified: crossref
 - title: Experimental Investigation on Magnetorheological Damper’s Characterization
   authors:
@@ -1937,6 +2028,7 @@
   earlier: true
   selected: false
   key: ferdaus2015experimental
+  scholar: '8k81kl-MbHgC'
   verified: crossref
 - title: Development of an simplified modeling control system for maximization of polymerization in a pilot plant
   authors:
@@ -1954,6 +2046,7 @@
   earlier: true
   selected: false
   key: khan2015development
+  scholar: 'MXK_kJrjxJIC'
   verified: crossref
 - title: Design Optimization of Magneto-rheological Damper with Improved Dispersion Stability
   authors:
@@ -1967,6 +2060,7 @@
   earlier: true
   selected: false
   key: ferdaus2015design
+  scholar: '_kc_bZDykSQC'
   verified: scholar
 - title: Development of Electronic Rain Gauge System
   authors:
@@ -1986,6 +2080,7 @@
   earlier: true
   selected: false
   key: rashid2014development
+  scholar: 'Y0pCki6q_DkC'
   verified: crossref
 - title: Optimal design of Magneto-Rheological damper comparing different configurations by finite element analysis
   authors:
@@ -2006,6 +2101,7 @@
   earlier: true
   selected: false
   key: ferdaus2014optimal
+  scholar: 'ufrVoPGSRksC'
   verified: crossref
 - title: Design and fabrication of a simple cost effective spin coater for deposition of thin film
   authors:
@@ -2021,6 +2117,7 @@
   earlier: true
   selected: false
   key: ferdaus2014design
+  scholar: 'zYLM7Y9cAGgC'
   verified: scholar
 - title: Temperature Effect Analysis on Magneto-Rheological Damper’s Performance
   authors:
@@ -2043,6 +2140,7 @@
   earlier: true
   selected: false
   key: ferdaus2014temperature
+  scholar: 'UeHWp8X0CEIC'
   verified: crossref
 - title: Development of an Advanced Semi-Active Damper Using Smart Fluid
   authors:
@@ -2061,6 +2159,7 @@
   earlier: true
   selected: false
   key: ferdaus2014development
+  scholar: 'qjMakFHDy7sC'
   verified: crossref
 - title: Development and Performance Testing of a Light Weight Portable Solar Rice Cooker in Rural Areas of Bangladesh
   authors:
@@ -2076,6 +2175,7 @@
   earlier: true
   selected: false
   key: ahamed2014development
+  scholar: 'LkGwnXOMwfcC'
   verified: scholar
 - title: A Battery Charge Balancing system with reducing inrush high spike current for electric vehicle
   authors:
@@ -2096,6 +2196,7 @@
   earlier: true
   selected: false
   key: mizanur2014battery
+  scholar: 'UebtZRa9Y70C'
   verified: crossref
 - title: ENERGY AND ENVIRONMENTAL IMPACT FOR DEVELOPMENT OF MULTIPURPOSE PADMA BRIDGE
   authors:
@@ -2112,6 +2213,7 @@
   earlier: true
   selected: false
   key: sharmin2014energy
+  scholar: 'eQOLeE2rZwMC'
   verified: scholar
 - title: Design and Performance Evaluation of a Self-Controlled Magneto-Rheological Damper
   authors:
@@ -2132,6 +2234,7 @@
   earlier: true
   selected: false
   key: ferdaus2014designa
+  scholar: '_FxGoFyzp5QC'
   verified: crossref
 - title: Modeling and performance analysis of electric rice cooker
   authors:
@@ -2149,6 +2252,7 @@
   earlier: true
   selected: false
   key: ahamed2014modeling
+  scholar: ['QIV2ME_5wuYC', '4JMBOYKVnBMC']
   verified: scholar
 - title: New Mathematical modeling and controlling of Power Saving Magnetorheological Damper
   authors:
@@ -2163,6 +2267,7 @@
   earlier: true
   selected: false
   key: ferdaus2014new
+  scholar: 'roLk4NBRz8UC'
   verified: scholar
 - title: Novel design of a self powered and self sensing magneto-rheological damper
   authors:
@@ -2183,6 +2288,7 @@
   earlier: true
   selected: false
   key: ferdaus2013novel
+  scholar: 'd1gkVwhDpl0C'
   verified: crossref
 - title: Comparative data compression techniques and multi-compression results
   authors:
@@ -2203,6 +2309,7 @@
   earlier: true
   selected: false
   key: hasan2013comparative
+  scholar: 'u-x6o8ySG0sC'
   verified: crossref
 - title: Development of a Web-based financial application System
   authors:
@@ -2224,6 +2331,7 @@
   earlier: true
   selected: false
   key: hasan2013development
+  scholar: 'u5HHmVD_uO8C'
   verified: crossref
 - title: Design field controller for level, flow, temperature and networking using YOKOGAWA DCS
   authors:
@@ -2244,4 +2352,5 @@
   earlier: true
   selected: false
   key: rashid2013design
+  scholar: '9yKSN-GCB0IC'
   verified: crossref

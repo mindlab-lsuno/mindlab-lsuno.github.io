@@ -162,6 +162,12 @@ def main():
     gallery = load("gallery")
     highlight = load("highlight")
 
+    citations = load("citations")
+    journals = load("journals")
+    unused = set(journals) - {p["venue"] for p in pubs if p["type"] == "journal"}
+    if unused:
+        print(f"journals.yml: no journal paper has venue {sorted(unused)}")
+
     by_key = {p["key"]: p for p in pubs}
     for p in pubs:
         for k in ("doi", "arxiv", "code", "pdf", "short", "volume", "issue", "pages", "url"):
@@ -170,6 +176,15 @@ def main():
         p.setdefault("selected", False)
         p.setdefault("earlier", False)
         p["bibtex"] = bibtex(p)
+        # "Cited by": sum of the paper's Scholar entries; the link goes to the entry with the most citations.
+        ids = p.get("scholar") or []
+        ids = [i for i in ([ids] if isinstance(ids, str) else ids) if i in citations["counts"]]
+        p["cites"] = sum(citations["counts"][i] for i in ids)
+        top = max(ids, key=lambda i: citations["counts"][i]) if ids else ""
+        p["cites_url"] = ("https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=1IOdoKAAAAAJ"
+                          f"&amp;citation_for_view=1IOdoKAAAAAJ:{top}") if top else ""
+        p["cites_date"] = citations["updated"].strftime("%-d %B %Y")
+        p["jif"] = journals.get(p["venue"]) if p["type"] == "journal" else None
     for area in research:
         area.setdefault("figure", None)
         missing = [k for k in area["papers"] if k not in by_key]
@@ -239,6 +254,7 @@ def main():
                for k, p in (("css", "assets/css/main.css"), ("js", "assets/js/site.js"))}
     scholar = load("scholar")
     scholar["updated_str"] = scholar["updated"].strftime("%-d %B %Y")
+    scholar["jcr_years"] = sorted({j["jcr"] for j in journals.values()})
     env.filters["num"] = lambda n: f"{n:,}"
     common = dict(site=site, built=built, built_str=built.strftime("%-d %B %Y"), year=built.year, connect=connect,
                   asset_v=asset_v, scholar=scholar)
