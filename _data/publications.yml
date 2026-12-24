@@ -3,6 +3,26 @@
 # volume, issue, pages, doi, arxiv, url, code, tags (sciml|vision|trust|adaptive|forecast|control),
 # selected (home page), earlier (pre-AI engineering work, shown collapsed), key (BibTeX key),
 # verified (crossref|arxiv|scholar: where the metadata was checked on 2026-12-11).
+- title: 'Label-Free Accuracy Monitoring of Analog In-Memory Computing from Read-Noise Disagreement: What It Can Tell and When It Helps'
+  authors:
+  - Farzeen Nafees
+  - Md Meftahul Ferdaus
+  year: 2026
+  url: https://doi.org/10.3390/ai7120546
+  type: journal
+  venue: AI
+  volume: '7'
+  issue: '12'
+  pages: '546'
+  doi: 10.3390/ai7120546
+  short: MDPI AI
+  tags:
+  - trust
+  - adaptive
+  earlier: false
+  selected: false
+  key: nafees2026label
+  verified: crossref
 # ICLR 2027 (accepted). No proceedings record yet: titles and author order are from the OpenReview submission
 # records (#50321 SPEAR, #51576 FedTaxo), checked 2026-12-18. Code links are the review-time anonymous mirrors.
 - title: 'SPEAR: Exact Self-Speculative Sampling from the Autoregressive-Order Policy of Diffusion Language Models'
@@ -67,9 +87,10 @@
   - Tanmoy Dam
   - Sreenatha G. Anavatti
   year: 2027
-  url: https://wacv.thecvf.com/virtual/2027/poster/2645
+  url: https://openaccess.thecvf.com/content/WACV2027/html/Ferdaus_Frames_Are_Not_Free_Auditing_the_Cost_of_Question-Conditioned_Frame_WACV_2027_paper.html
   type: conference
   venue: 2027 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+  pages: 7152–7161
   code: https://github.com/m-ferdaus/glance
   pdf: https://github.com/m-ferdaus/glance/blob/main/paper/Frames_Are_Not_Free_WACV2027_camera.pdf
   short: WACV
