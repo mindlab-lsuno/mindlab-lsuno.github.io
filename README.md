@@ -28,6 +28,19 @@ badge such as `IEEE TSMC`, a unique `key`, and whichever of `doi`, `arxiv`, `url
 Take the title, venue and pages from the publisher or Crossref record, not from Google Scholar.
 BibTeX is generated from these fields.
 
+## CV
+
+Dr. Ferdaus's CV is served at `assets/cv/md-meftahul-ferdaus-cv.pdf` and linked from the People page. Its source is
+in `tools/cv/`: `cv_body.tex` holds the hand-written sections (appointments, education, awards, funding, teaching,
+students, service), and `make_cv.py` adds the Google Scholar figures from `_data/scholar.yml` and the publication
+lists from `_data/publications.yml`. To refresh it after editing either, run (needs pdflatex and latexmk):
+
+```bash
+python3 tools/cv/make_cv.py --pdf    # writes tools/cv/cv.tex and copies the PDF to assets/cv/
+```
+
+Then commit the new PDF.
+
 ## Building locally
 
 ```bash

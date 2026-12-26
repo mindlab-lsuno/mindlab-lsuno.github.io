@@ -24,10 +24,11 @@
         <h2>{{ d.name }}</h2>
         <p class="pi-role">{{ d.role }}<br>{{ site.director_title }}<br>{{ site.department }}, {{ site.university }}</p>
         <p class="pi-links">{% for l in d.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+        <p class="pi-cv"><a class="btn btn-primary" href="{{ root }}{{ d.cv_pdf }}" type="application/pdf">Download CV (PDF)</a></p>
         <h3 class="small-head">Research interests</h3>
         <ul class="interests">{% for i in d.interests %}<li>{{ i }}</li>{% endfor %}</ul>
         {% for para in d.bio %}<p>{{ para }}</p>{% endfor %}
-        <p>Appointments, education and service are listed in the full CV on <a href="{{ d.cv_url }}">Dr. Ferdaus's personal website</a>.
+        <p>Appointments, education, teaching, students and service are listed in the <a href="{{ root }}{{ d.cv_pdf }}" type="application/pdf">full CV (PDF)</a>.
         <a href="https://scholar.google.com/citations?user=1IOdoKAAAAAJ&amp;hl=en">Google Scholar</a> lists {{ scholar.citations|num }} citations,
     an h-index of {{ scholar.h_index }} and an i10-index of {{ scholar.i10_index }} for Dr. Ferdaus ({{ scholar.updated_str }}).</p>
       </div>

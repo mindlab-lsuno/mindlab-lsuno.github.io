@@ -2,3 +2,7 @@ _site/
 __pycache__/
 *.pyc
 .DS_Store
+
+# LaTeX output of tools/cv (the PDF the site serves is assets/cv/)
+tools/cv/cv.*
+!tools/cv/cv_body.tex

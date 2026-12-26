@@ -23,7 +23,8 @@ director:
       Before moving to New Orleans, Dr. Ferdaus held research positions at Nanyang Technological University and
       at A*STAR in Singapore. Dr. Ferdaus received a Ph.D. from the University of New South Wales, Canberra, in 2019
       for work on evolving learning algorithms for unmanned aerial vehicles.
-  cv_url: "https://mferdaus.com"
+  # Full CV as a PDF, built from tools/cv/ (see README). Path under the site root.
+  cv_pdf: assets/cv/md-meftahul-ferdaus-cv.pdf
 # Students. Move people between lists as they join or graduate.
 members: []   # MiND Lab students from 2027 onward: {name, role, topic}
 mentored:     # Ph.D. students Dr. Ferdaus mentored (not as supervisor) in research that led to joint publications

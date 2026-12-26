@@ -1,0 +1,349 @@
+% Curriculum vitae of Md Meftahul Ferdaus: hand-written sections. tools/cv/make_cv.py fills the %%...%% fields from
+% _data/scholar.yml and _data/publications.yml and writes cv.tex. Uses only packages that ship with TeX Live and Overleaf.
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage[scaled=0.89]{helvet}
+\usepackage[letterpaper,top=0.72in,bottom=0.85in,left=0.85in,right=0.85in,footskip=0.42in]{geometry}
+\usepackage[final]{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Md Meftahul Ferdaus: Curriculum Vitae},pdfauthor={Md Meftahul Ferdaus}]{hyperref}
+
+% Colours: LSU purple and gold
+\definecolor{accent}{HTML}{461D7C}
+\definecolor{gold}{HTML}{FDD023}
+\definecolor{muted}{HTML}{5F5F66}
+
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\frenchspacing
+\raggedbottom
+\urlstyle{same}
+\hyphenation{Singapore Nanyang Technological Georgia}
+% Keep a section heading with at least a few lines of what follows it
+\let\cvsection\section
+\renewcommand{\section}{\needspace{7\baselineskip}\cvsection}
+
+% Section headings
+\newcommand{\sectitle}[1]{\textls[80]{\MakeUppercase{#1}}}
+\titleformat{\section}{\sffamily\bfseries\normalsize\color{accent}}{}{0pt}{\sectitle}
+  [\vspace{2pt}{\color{accent!30}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{15pt}{7pt}
+\titleformat{\subsection}{\sffamily\bfseries\small\color{black!85}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+
+% Dated entries: label column on the left, content on the right
+\newlength{\datew}\setlength{\datew}{1.08in}
+\newenvironment{dated}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\dimexpr\datew+1em\relax}%
+    \setlength{\labelwidth}{\datew}%
+    \setlength{\labelsep}{1em}%
+    \setlength{\itemsep}{5.5pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{1pt}%
+    \renewcommand{\makelabel}[1]{{\sffamily\small\color{muted}##1}\hfill}}}%
+  {\end{list}}
+\newcommand{\org}[1]{\\{#1}}
+\newcommand{\note}[1]{\\{\small\color{muted}#1}}
+\newlist{points}{itemize}{1}
+\setlist[points]{nosep,leftmargin=1.1em,label={\color{accent}\raisebox{0.15ex}{\scriptsize\textbullet}},
+  before={\small},topsep=2pt}
+
+% Publication lists
+\newenvironment{publist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{2.75em}%
+    \setlength{\labelwidth}{2.35em}%
+    \setlength{\labelsep}{0.4em}%
+    \setlength{\itemsep}{3.6pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{2pt}%
+    \renewcommand{\makelabel}[1]{\hfill##1}}\small\emergencystretch=2em}%
+  {\end{list}}
+\newcommand{\plabel}[1]{{\sffamily\footnotesize\bfseries\color{accent}#1}}
+\newcommand{\me}[1]{\textbf{#1}}
+\newcommand{\jif}[1]{{\sffamily\scriptsize\color{muted}JIF\,#1}}
+\newcommand{\award}[1]{{\setlength{\fboxsep}{1.2pt}\colorbox{gold}{\sffamily\scriptsize\bfseries\color{accent}#1}}}
+\newcommand{\pubnote}[1]{{\sffamily\scriptsize\bfseries\color{accent}#1}}
+\newcommand{\links}[1]{{\sffamily\scriptsize[#1]}}
+\newcommand{\pubhint}[1]{{\footnotesize\itshape\color{muted}#1}\par\vspace{2pt}}
+
+% Summary figures
+\newcommand{\stat}[2]{\begin{tabular}[t]{@{}c@{}}{\sffamily\bfseries\Large\color{accent}#1}\\[-1pt]{\sffamily\scriptsize\color{muted}\MakeUppercase{#2}}\end{tabular}}
+
+% Footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{muted}Md Meftahul Ferdaus\enspace\textperiodcentered\enspace Curriculum Vitae\enspace\textperiodcentered\enspace %%MONTH%%}
+\fancyfoot[R]{\sffamily\scriptsize\color{muted}Page \thepage\ of \pageref*{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\sffamily\scriptsize\color{muted}Md Meftahul Ferdaus\enspace\textperiodcentered\enspace Curriculum Vitae\enspace\textperiodcentered\enspace %%MONTH%%}\fancyfoot[R]{\sffamily\scriptsize\color{muted}Page \thepage\ of \pageref*{LastPage}}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Header
+\begin{minipage}[b]{0.60\linewidth}
+  {\sffamily\bfseries\fontsize{25}{29}\selectfont\color{accent}Md Meftahul Ferdaus\par}
+  \vspace{5pt}
+  {\sffamily\large Assistant Professor of Computer Science\par}
+  \vspace{1pt}
+  {\small Director, MiND Lab (Machine Intelligence \& Neural Discovery Lab)\par}
+  {\small Department of Computer Science, LSU New Orleans\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.38\linewidth}
+  \raggedleft\small
+  2000 Lakeshore Drive\\
+  New Orleans, LA 70148, USA\\
+  \href{mailto:mferdaus@lsuneworleans.edu}{mferdaus@lsuneworleans.edu}\\
+  \href{https://mindlab-lsuno.github.io}{mindlab-lsuno.github.io}\\
+  \href{https://mferdaus.com}{mferdaus.com}
+\end{minipage}
+
+\vspace{7pt}
+{\color{gold}\rule{\linewidth}{2.4pt}}\par
+\vspace{3pt}
+{\sffamily\footnotesize\color{muted}
+\href{https://scholar.google.com/citations?user=1IOdoKAAAAAJ&hl=en}{Google Scholar}\enspace\textperiodcentered\enspace
+\href{https://orcid.org/0000-0002-8833-2274}{ORCID 0000-0002-8833-2274}\enspace\textperiodcentered\enspace
+\href{https://github.com/m-ferdaus}{GitHub: m-ferdaus}\enspace\textperiodcentered\enspace
+\href{https://www.linkedin.com/in/md-meftahul-ferdaus}{LinkedIn}\enspace\textperiodcentered\enspace
+\href{https://www.researchgate.net/profile/Md-Meftahul-Ferdaus-2/}{ResearchGate}\enspace\textperiodcentered\enspace
+Appointment as Assistant Professor begins January 2027\par}
+
+% ---------------------------------------------------------------- Research interests
+\section{Research Interests}
+Machine learning for physical and engineered systems: neural operators and surrogates for flow and wave
+models, computer vision for culvert and sewer inspection, Kolmogorov--Arnold networks, time-series forecasting
+with foundation models, concept drift and continual learning, and trustworthy AI. A common thread is compact
+models that run on embedded hardware and are tested on field data.
+
+\vspace{9pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+  \stat{%%CITES%%}{Citations} & \stat{%%H%%}{h-index} & \stat{%%I10%%}{i10-index} &
+  \stat{%%NJ%%}{Journal articles} & \stat{%%NC%%}{Conference papers} & \stat{%%NP%%}{Preprints}
+\end{tabular*}\par
+\vspace{3pt}
+{\footnotesize\itshape\color{muted}Citation figures from Google Scholar on %%SCHOLAR_DATE%%. Since %%SINCE_YEAR%%: %%CITES_SINCE%% citations,
+h-index %%H_SINCE%%, i10-index %%I10_SINCE%%. Two papers accepted at ICLR 2027 and one at WACV 2027.\par}
+
+% ---------------------------------------------------------------- Appointments
+\section{Academic Appointments and Research Positions}
+\begin{dated}
+\item[From Jan 2027] \textbf{Assistant Professor (Tenure-Track)}, Department of Computer Science
+  \org{LSU New Orleans, New Orleans, LA, USA}
+  \begin{points}
+    \item Director of the MiND Lab: scientific machine learning, computer vision for infrastructure
+      inspection, and trustworthy and efficient AI.
+  \end{points}
+
+\item[Apr 2023 -- Dec 2026] \textbf{Postdoctoral Research Scientist}
+  \org{Canizaro Livingston Gulf States Center for Environmental Informatics (GulfSCEI), Department of
+  Computer Science, LSU New Orleans (formerly the University of New Orleans), USA}
+  \note{Supervisor: Mahdi Abdelguerfi}
+  \begin{points}
+    \item Deep learning for automated culvert and sewer inspection with the U.S. Army Engineer Research and
+      Development Center (ERDC): defect segmentation for CCTV inspection video, sized for edge hardware.
+    \item Neural surrogates and physics-regularized models for ocean and wave forecasting with the
+      U.S. Naval Research Laboratory (NRL).
+    \item Taught the graduate and senior undergraduate machine learning sequence; major professor for two
+      M.S. students and co-major professor for one Ph.D. student.
+  \end{points}
+
+\item[Feb 2022 -- Mar 2023] \textbf{Research Fellow}
+  \org{Air Traffic Management Research Institute, Nanyang Technological University, Singapore}
+  \begin{points}
+    \item Explainable machine learning for human-AI teaming in air traffic control, including methods to
+      measure how far controllers trust AI advice.
+  \end{points}
+
+\item[Jan 2020 -- Jan 2022] \textbf{Research Scientist}
+  \org{Machine Intellection Department, Institute for Infocomm Research (I\textsuperscript{2}R), A*STAR, Singapore}
+  \begin{points}
+    \item Machine learning for failure analysis of nanoscale semiconductor devices, combining physics-based
+      modeling with data-driven methods.
+  \end{points}
+
+\item[Jul 2016 -- Dec 2019] \textbf{Graduate Researcher and Research Associate}
+  \org{School of Engineering and Information Technology, UNSW Canberra, Australia, and School of Computer
+  Science and Engineering, Nanyang Technological University, Singapore}
+  \begin{points}
+    \item Evolving neuro-fuzzy learning for online identification and control of unmanned aerial vehicles,
+      including the Parsimonious Learning Machine (PALM).
+  \end{points}
+\end{dated}
+
+% ---------------------------------------------------------------- Education
+\section{Education}
+\begin{dated}
+\item[2016 -- 2019] \textbf{Ph.D., Mechanical Engineering}
+  \org{The University of New South Wales (UNSW), Canberra, Australia}
+  \note{Thesis: \emph{Development of Advanced Autonomous Learning Algorithms for Nonlinear System
+  Identification and Control}. Supervisors: Sreenatha G. Anavatti and Matthew A. Garratt.
+  External advisor: Mahardhika Pratama.}
+
+\item[2013 -- 2015] \textbf{M.Sc., Mechatronics Engineering}
+  \org{International Islamic University Malaysia (IIUM), Malaysia}
+  \note{Thesis: \emph{Design Optimization of Magneto-rheological Damper with Improved Dispersion Stability}.
+  Advisors: Muhammad Mahbubur Rashid and Hazlina Md.\ Yusof.}
+
+\item[2011] \textbf{B.Sc., Electrical and Electronic Engineering}
+  \org{Rajshahi University of Engineering \& Technology (RUET), Bangladesh}
+  \note{Advisor: Md.\ Rafiqul Islam Sheikh.}
+\end{dated}
+
+% ---------------------------------------------------------------- Honors
+\section{Honors and Awards}
+\begin{dated}
+\item[2024] \textbf{Best Paper Award}, 4th International Conference on AI-ML Systems (AIMLSystems 2024), for
+  ``KANICE: Kolmogorov--Arnold Networks with Interactive Convolutional Elements.''
+\item[2024] \textbf{Research Excellence Recognition}, University of New Orleans.
+\item[2022] \textbf{Best Paper Award}, International Conference on Research in Air Transportation
+  (ICRAT 2022), with a student co-author.
+\item[2019] \textbf{Graduate Research Excellence}, UNSW Canberra.
+\item[Various] \textbf{Outstanding Reviewer recognition} from IEEE Transactions journals.
+\end{dated}
+
+% ---------------------------------------------------------------- Funding
+\section{Research Funding}
+\begin{dated}
+\item[2026 (pending)] \textbf{Principal Investigator}, U.S. Department of the Navy
+  \org{``Towards Innovative Data Driven and Physics-Informed Neural Networks: Architectures for Ocean
+  Forecasting.''}
+  \note{Requested \$110,000. Proposed start January 2026. Status: pending.}
+
+\item[2017] \textbf{Principal Investigator}, Defence Science and Technology Group (DST), Australia
+  \org{``An Evolving Neuro-Fuzzy-Based Intelligent Control Framework for a Flapping Wing Micro Air Vehicle.''}
+  \note{\$3,500. February to June 2017. Completed.}
+
+\item[2018] \textbf{Travel grants}, UNSW Canberra
+  \note{\$5,000 in total: Postgraduate Research Student Support (PRSS) travel grant (\$1,500) and School travel
+  grant (\$3,500), for presentations at IEEE conferences.}
+
+\item[2023 -- 2026] \textbf{Research scientist on sponsored projects} at GulfSCEI
+  \note{Culvert and sewer inspection with the U.S. Army Engineer Research and Development Center, and ocean
+  forecasting with the U.S. Naval Research Laboratory.}
+\end{dated}
+
+% ---------------------------------------------------------------- Teaching
+\section{Teaching}
+\subsection*{Instructor, University of New Orleans (now LSU New Orleans)}
+\begin{dated}
+\item[Fall 2025] \textbf{CSCI 4587/5587 Machine Learning I} (senior undergraduate and graduate)
+  \note{From linear models to convolutional and recurrent networks. Students implement each model in PyTorch and
+  write backpropagation by hand before using automatic differentiation.}
+\item[Spring 2024] \textbf{CSCI 4588/5588 Machine Learning II} (senior undergraduate and graduate)
+  \note{Learning from high-dimensional and structured data: support vector machines, encoder-decoder and
+  decoder-only transformers. Project-based, with extra credit for projects that lead to a paper.}
+\end{dated}
+\subsection*{Teaching Assistant}
+\begin{dated}
+\item[2013 -- 2015] Engineering courses, International Islamic University Malaysia.
+\end{dated}
+
+% ---------------------------------------------------------------- Supervision
+\section{Student Supervision and Mentoring}
+\subsection*{Students supervised}
+\begin{dated}
+\item[Ph.D., 2025] \textbf{Rasha Alshawi}, Ph.D.\ in Computer Science. Co-major professor with Mahdi Abdelguerfi.
+  \note{Dissertation: \emph{Advanced Deep Learning Techniques for Infrastructure Defect Detection and
+  Segmentation}. Built the Culvert-Sewer Defect Dataset, DAU-Net and SHARP-Net.}
+\item[M.S., 2026] \textbf{David Pace}, M.S.\ in Computer Science. Major professor.
+  \note{Thesis: \emph{Zero-Shot Transfer of Foundation Time-Series Forecasters to Datacenter Operational
+  Telemetry: A Benchmark Study}.}
+\item[M.S., 2026] \textbf{Johny Javier Lopez}, M.S.\ in Computer Science. Major professor.
+  \note{Vision-language models and depth completion for infrastructure assessment on edge hardware.}
+\item[Undergraduate] \textbf{Dinary Cuellar Alvarez}, undergraduate thesis.
+  \note{An AI-based trip guide web and mobile application.}
+\end{dated}
+
+\subsection*{Ph.D.\ students mentored (research mentor, not supervisor)}
+\begin{points}[before={\normalsize},itemsep=3pt,leftmargin=\dimexpr\datew+2.1em\relax]
+  \item \textbf{Austin B. Schmidt}, LSU New Orleans. Physics-regularized forecasting of ocean buoy measurements.
+  \item \textbf{Gao Yu Lee}, Nanyang Technological University (external mentor). Explainable and robust few-shot
+    learning for remote sensing (HELA-VFA, ANROT-HELANet).
+  \item \textbf{Tanmoy Dam}, now at the Wallace H.\ Coulter Department of Biomedical Engineering, Georgia Institute
+    of Technology and Emory University. Adversarial learning for class imbalance and online continual learning.
+  \item \textbf{Md Rasel Sarkar}, now a postdoctoral research associate at UNSW Canberra. Time-series forecasting
+    for wind power and electricity load (GATE, ASPEN-WIND).
+\end{points}
+
+\subsection*{Visiting scholars and students hosted}
+\begin{dated}
+\item[2024] \textbf{Christina Thrainer}, visiting scholar from Graz University of Technology, supported by the
+  Austrian Marshall Plan Foundation. First author of FORTRESS.
+\item[2025 -- 2026] \textbf{Enrique Hern\'andez Noguera}, visiting student, GulfSCEI. First author of DeltaSeg,
+  SpectraNet and DU-NO.
+\end{dated}
+
+% ---------------------------------------------------------------- Service
+\section{Professional Service}
+\begin{dated}
+\item[Program committees] IEEE Symposium Series on Computational Intelligence (SSCI); IEEE International
+  Conference on Systems, Man, and Cybernetics (SMC); IEEE International Conference on Fuzzy Systems
+  (FUZZ-IEEE); International Conference on Advanced Computational Intelligence (ICACI).
+\item[Journal reviewer] More than 15 journals and 75 reviews, including \emph{IEEE Transactions on Fuzzy
+  Systems}, \emph{IEEE Transactions on Cybernetics}, \emph{IEEE Transactions on Systems, Man, and Cybernetics:
+  Systems}, \emph{ACM Computing Surveys}, \emph{Artificial Intelligence Review}, \emph{Information Sciences} and
+  \emph{Expert Systems with Applications}.
+\end{dated}
+
+\section{Professional Memberships}
+\begin{dated}
+\item[IEEE] Computational Intelligence Society; Computer Society.
+\item[ACM] Association for Computing Machinery.
+\item[INNS] International Neural Network Society.
+\end{dated}
+
+% ---------------------------------------------------------------- Software and data
+\section{Software and Data}
+\begin{dated}
+\item[GLANCE] Frame-selection rules for video vision-language models, with scripts that rebuild every table
+  and figure of the WACV 2027 paper. \href{https://github.com/m-ferdaus/glance}{github.com/m-ferdaus/glance}
+\item[KANICE] Kolmogorov--Arnold layers with interactive convolutional elements for image classification.
+  \href{https://github.com/m-ferdaus/kanice}{github.com/m-ferdaus/kanice}
+\item[X-Fuzz] An evolving, interpretable neuro-fuzzy learner for data streams.
+  \href{https://github.com/m-ferdaus/X_Fuzz}{github.com/m-ferdaus/X\_Fuzz}
+\item[WACEfNet] An attention-enhanced atrous convolutional network for vision on embedded hardware.
+  \href{https://github.com/m-ferdaus/WACEfNet}{github.com/m-ferdaus/WACEfNet}
+\item[LREC] An online classifier for semiconductor defects and the effect of the activation function.
+  \href{https://github.com/m-ferdaus/LREC}{github.com/m-ferdaus/LREC}
+\item[SPEAR, FedTaxo] Code, logged runs and released results of the two ICLR 2027 papers, as review-time
+  anonymous mirrors.
+\item[CSDD] \textbf{Culvert-Sewer Defect Dataset}: CCTV frames from culvert and sewer inspections with pixel-level
+  labels for nine classes, assembled with ERDC. Main benchmark of the group's inspection papers. Not publicly
+  available.
+\end{dated}
+
+% ---------------------------------------------------------------- Collaborations
+\section{Research Collaborations}
+\begin{dated}
+\item[Government] U.S. Army Engineer Research and Development Center, Vicksburg, MS (culvert and sewer
+  inspection); U.S. Naval Research Laboratory, Center for Geospatial Sciences, Stennis Space Center, MS
+  (ocean forecasting and neural surrogates).
+\item[Academic] Graz University of Technology, Austria; UNSW Canberra, Australia; Nanyang Technological
+  University, Singapore; Georgia Institute of Technology and Emory University, USA.
+\end{dated}
+
+% ---------------------------------------------------------------- References
+\section{References}
+Available on request.
+
+% ---------------------------------------------------------------- Publications
+\newpage
+\section{Publications}
+{\small Reverse chronological order within each list. Links go to the DOI, arXiv record, paper PDF or code.\par}
+
+%%PUBLICATIONS%%
+
+\end{document}
