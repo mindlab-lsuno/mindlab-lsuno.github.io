@@ -2,7 +2,7 @@
 # Written by tools/scholar_counts.py from the profile list; do not edit by hand.
 # Keys are Scholar entry IDs. A paper in publications.yml points to its entries with `scholar`;
 # its count is the sum over those entries (a published paper and its preprint can be separate entries).
-updated: 2026-12-24
+updated: 2026-12-26
 counts:
   '1sJd4Hv_s6UC': 3
   '2P1L_qKh6hAC': 43
@@ -82,7 +82,7 @@ counts:
   'd1gkVwhDpl0C': 13
   'dfsIfKJdRG4C': 8
   'dhFuZR0502QC': 11
-  'dshw04ExmUIC': 9
+  'dshw04ExmUIC': 10
   'eJXPG6dFmWUC': 0
   'eQOLeE2rZwMC': 6
   'eflP2zaiRacC': 0
@@ -110,7 +110,7 @@ counts:
   'qUcmZB5y_30C': 0
   'qjMakFHDy7sC': 14
   'qxL8FJ1GzNcC': 41
-  'rO6llkc54NcC': 135
+  'rO6llkc54NcC': 136
   'roLk4NBRz8UC': 0
   'tOudhMTPpwUC': 0
   'u-x6o8ySG0sC': 11
@@ -120,7 +120,7 @@ counts:
   'u_35RYKgDlwC': 160
   'ufrVoPGSRksC': 66
   'vRqMK49ujn8C': 0
-  'xtRiw3GOFMkC': 58
+  'xtRiw3GOFMkC': 60
   'yD5IFk8b50cC': 0
   'zA6iFVUQeVQC': 5
   'zYLM7Y9cAGgC': 29
