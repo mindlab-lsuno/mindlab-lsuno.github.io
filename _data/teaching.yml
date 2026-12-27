@@ -1,7 +1,13 @@
 intro: >-
-  Dr. Ferdaus teaches the two-course machine learning sequence in the Department of Computer Science at
-  LSU New Orleans. Both courses are open to senior undergraduates (4000 level) and graduate students (5000 level).
+  Dr. Ferdaus teaches in the Department of Computer Science at LSU New Orleans. The two-course machine learning
+  sequence is open to senior undergraduates (4000 level) and graduate students (5000 level). From Spring 2027
+  Dr. Ferdaus also teaches CSCI 3220, Python for Data Science &amp; Artificial Intelligence.
 courses:
+  - code: CSCI 3220
+    title: Python for Data Science &amp; Artificial Intelligence
+    terms: Spring 2027
+    text: >-
+      An undergraduate course on programming in Python for data science and artificial intelligence.
   - code: CSCI 4587/5587
     title: Machine Learning I
     terms: Fall 2025

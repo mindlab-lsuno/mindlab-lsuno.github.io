@@ -16,7 +16,7 @@
         <p class="c-code">{{ c.code }}</p>
         <div>
           <h2 class="c-title">{{ c.title }}</h2>
-          <p class="c-meta">{{ c.terms }}. Prerequisites: {{ c.prereq }}.</p>
+          <p class="c-meta">{{ c.terms }}.{% if c.get('prereq') %} Prerequisites: {{ c.prereq }}.{% endif %}</p>
           <p>{{ c.text }}</p>
         </div>
       </li>
