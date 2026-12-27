@@ -42,9 +42,11 @@ mentored:     # Ph.D. students Dr. Ferdaus mentored (not as supervisor) in resea
     topic: Time-series forecasting for wind power and electricity load (GATE, ASPEN-WIND).
 visitors:
   - name: Christina Thrainer
+    photo: thrainer
     role: Visiting scholar from Graz University of Technology, 2024
     topic: First author of FORTRESS. Supported by the Austrian Marshall Plan Foundation.
   - name: Enrique Hern&aacute;ndez Noguera
+    initials: EH
     role: Visiting student, GulfSCEI, 2025&ndash;2026
     topic: First author of DeltaSeg (structural defect segmentation) and SpectraNet (autoregressive PDE surrogates).
 previous:     # students supervised before the lab opened in 2027
@@ -61,11 +63,15 @@ previous:     # students supervised before the lab opened in 2027
     topic: >-
       Thesis: <em>Zero-Shot Transfer of Foundation Time-Series Forecasters to Datacenter Operational Telemetry:
       A Benchmark Study</em>.
+# photo: base name in assets/img/people/ (<name>.webp 2x, <name>-1x.webp, <name>.jpg). Without one, initials are shown.
 collaborators:
-  - {name: Mahdi Abdelguerfi, org: "Canizaro Livingston Gulf States Center for Environmental Informatics, LSU New Orleans"}
+  - {name: Mahdi Abdelguerfi, photo: abdelguerfi, org: "Canizaro Livingston Gulf States Center for Environmental Informatics, LSU New Orleans"}
   - {name: Elias Ioup, org: "Center for Geospatial Sciences, U.S. Naval Research Laboratory"}
-  - {name: "Steven Sloan, Kendall N. Niles, Ken Pathak and Anton Netchaev", org: "U.S. Army Engineer Research and Development Center"}
-  - {name: Christian Guetl, org: "Institute of Interactive Systems and Data Science, Graz University of Technology"}
+  - {name: Steven Sloan, photo: sloan, org: "U.S. Army Engineer Research and Development Center"}
+  - {name: Kendall N. Niles, photo: niles, org: "U.S. Army Engineer Research and Development Center"}
+  - {name: Ken Pathak, photo: pathak, org: "U.S. Army Engineer Research and Development Center"}
+  - {name: Anton Netchaev, org: "U.S. Army Engineer Research and Development Center"}
+  - {name: Christian Guetl, photo: guetl, org: "Institute of Interactive Systems and Data Science, Graz University of Technology"}
   - {name: Tanmoy Dam, org: "Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University"}
   - {name: Sreenatha G. Anavatti, org: "School of Engineering and Technology, UNSW Canberra"}
   - {name: Md Rasel Sarkar, org: "UNSW Canberra"}

@@ -1,8 +1,15 @@
 {% extends "base.html" %}
 {% block title %}People{% endblock %}
 {% block canon %}people/{% endblock %}
+{% macro avatar(m, size) -%}
+<span class="avatar" style="--av: {{ size }}px">
+{%- if m.photo is defined and m.photo -%}
+<picture><source type="image/webp" srcset="{{ root }}assets/img/people/{{ m.photo }}-1x.webp 1x, {{ root }}assets/img/people/{{ m.photo }}.webp 2x"><img src="{{ root }}assets/img/people/{{ m.photo }}.jpg" width="{{ size }}" height="{{ size }}" alt="" loading="lazy" decoding="async"></picture>
+{%- else -%}<span class="avatar-initials" aria-hidden="true">{{ m | initials }}</span>{%- endif -%}
+</span>
+{%- endmacro %}
 {% macro plist(items) %}<ul class="people-list">
-{% for m in items %}<li><span class="p-name">{{ m.name }}</span><span class="p-role">{{ m.role }}</span><span class="p-topic">{{ m.topic }}</span></li>{% endfor %}
+{% for m in items %}<li>{{ avatar(m, 76) }}<span class="p-text"><span class="p-name">{{ m.name }}</span><span class="p-role">{{ m.role }}</span><span class="p-topic">{{ m.topic }}</span></span></li>{% endfor %}
 </ul>{% endmacro %}
 {% block content %}
 {% set d = people.director %}
@@ -64,7 +71,7 @@
   <div class="wrap">
     <h2>Research collaborators</h2>
     <ul class="collab">
-    {% for c in people.collaborators %}<li><span class="p-name">{{ c.name }}</span> <span class="p-org">{{ c.org }}</span></li>{% endfor %}
+    {% for c in people.collaborators %}<li>{{ avatar(c, 56) }}<span class="p-text"><span class="p-name">{{ c.name }}</span> <span class="p-org">{{ c.org }}</span></span></li>{% endfor %}
     </ul>
   </div>
 </section>

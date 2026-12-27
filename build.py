@@ -242,6 +242,13 @@ def main():
     env.filters["authors"] = lambda names: authors_html(names, site["director"])
     env.filters["authors_short"] = lambda names: authors_short_html(names, site["director"])
     env.filters["venue"] = venue_line
+
+    def initials(person):
+        if person.get("initials"):
+            return person["initials"]
+        words = [w for w in re.sub(r"[^\w\s.-]", "", html.unescape(person["name"])).split() if w.rstrip(".") not in ("Md", "Dr")]
+        return (words[0][0] + (words[-1][0] if len(words) > 1 else "")).upper()
+    env.filters["initials"] = initials
     env.filters["e"] = lambda s: Markup(html.escape(html.unescape(str(s))))
 
     built = dt.date.today()
