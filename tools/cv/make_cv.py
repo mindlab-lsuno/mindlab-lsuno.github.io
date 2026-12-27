@@ -6,7 +6,9 @@
 
 cv_body.tex holds the hand-written sections (appointments, education, awards, funding, teaching, students,
 service). This script fills in the Google Scholar figures from _data/scholar.yml and the publication lists from
-_data/publications.yml (impact factors from _data/journals.yml). Compiling needs pdflatex and latexmk.
+_data/publications.yml (impact factors from _data/journals.yml): a Selected Publications section (papers with
+`selected: true`, plus EXTRA_SELECTED below), then the full list, with papers marked `earlier: true` grouped last.
+Compiling needs pdflatex and latexmk.
 """
 import html
 import shutil
@@ -27,6 +29,8 @@ VENUE_FIX = {
 }
 AWARDS = {"ferdaus2024kanice": "Best Paper Award"}
 NOTES = {"dam2027spear": "Accepted, to appear", "ferdaus2027learning": "Accepted, to appear"}
+# Shown under Selected Publications in addition to the papers marked `selected: true` in publications.yml.
+EXTRA_SELECTED = {"ferdaus2027frames", "ferdaus2024kanice"}
 SMALL = {"a", "an", "and", "for", "of", "on", "in", "the", "to", "with", "by", "at", "or"}
 
 
@@ -94,23 +98,41 @@ def main():
     data = lambda name: yaml.safe_load((ROOT / "_data" / f"{name}.yml").read_text(encoding="utf-8"))
     pubs, journals, scholar = data("publications"), data("journals"), data("scholar")
     order = {id(p): i for i, p in enumerate(pubs)}
-    blocks, counts = [], {}
-    for kind, letter, head in (("journal", "J", "Journal Articles"),
-                               ("conference", "C", "Conference Papers"),
-                               ("preprint", "P", "Preprints and Manuscripts Under Review")):
-        items = sorted((p for p in pubs if p["type"] == kind), key=lambda p: (-int(p["year"]), order[id(p)]))
-        n = counts[kind] = len(items)
+    newest_first = lambda items: sorted(items, key=lambda p: (-int(p["year"]), order[id(p)]))
+    jif = lambda p: journals.get(p["venue"]) if p["type"] == "journal" else None
+    listed = [p for p in pubs if p["type"] in ("journal", "conference", "preprint")]
+    early = [p for p in listed if p.get("earlier")]
+    years = sorted({int(p["year"]) for p in early})
+    groups = (
+        ("J", "Journal Articles", [p for p in listed if p["type"] == "journal" and not p.get("earlier")]),
+        ("C", "Conference Papers", [p for p in listed if p["type"] == "conference" and not p.get("earlier")]),
+        ("P", "Preprints and Manuscripts Under Review", [p for p in listed if p["type"] == "preprint"]),
+        ("E", f"Earlier Work in Mechatronics and Electrical Engineering, {years[0]}--{years[-1]}", early),
+    )
+    blocks, labels = [], {}
+    for letter, head, items in groups:
+        items = newest_first(items)
+        n = len(items)
         lines = [r"\subsection*{" + f"{head} ({n})" + "}"]
-        if kind == "journal":
+        if letter == "J":
             lines.append(r"\pubhint{JIF: Clarivate two-year Journal Impact Factor (JCR 2025), shown where the journal has one.}")
         lines.append(r"\begin{publist}")
-        lines += [entry(p, f"{letter}{n - i}", journals.get(p["venue"]) if kind == "journal" else None)
-                  for i, p in enumerate(items)]
+        for i, p in enumerate(items):
+            labels[p["key"]] = f"{letter}{n - i}"
+            lines.append(entry(p, labels[p["key"]], jif(p)))
         lines.append(r"\end{publist}")
         blocks.append("\n".join(lines))
+    # Selected publications: the papers marked `selected: true` on the website, plus EXTRA_SELECTED.
+    # Each keeps its label from the full list.
+    chosen = newest_first(p for p in listed if p.get("selected") or p["key"] in EXTRA_SELECTED)
+    selected = "\n".join([r"\begin{publist}"] + [entry(p, labels[p["key"]], jif(p)) for p in chosen]
+                         + [r"\end{publist}"])
+    counts = {k: sum(p["type"] == k for p in listed) for k in ("journal", "conference", "preprint")}
     updated = scholar["updated"]
     fields = {
+        "SELECTED": selected,
         "PUBLICATIONS": "\n\n".join(blocks),
+        "NEARLY": len(early), "EARLY_YEARS": f"{years[0]} to {years[-1]}",
         "NJ": counts["journal"], "NC": counts["conference"], "NP": counts["preprint"],
         "CITES": f"{scholar['citations']:,}", "H": scholar["h_index"], "I10": scholar["i10_index"],
         "SINCE_YEAR": scholar["since_year"], "CITES_SINCE": f"{scholar['citations_since']:,}",
@@ -121,7 +143,7 @@ def main():
     for k, v in fields.items():
         body = body.replace(f"%%{k}%%", str(v))
     (HERE / "cv.tex").write_text(body, encoding="utf-8")
-    print(f"tools/cv/cv.tex: {counts}")
+    print(f"tools/cv/cv.tex: {counts}, {len(chosen)} selected, {len(early)} earlier")
     if "--pdf" in sys.argv:
         subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "cv.tex"],
                        cwd=HERE, check=True, stdout=subprocess.DEVNULL)
