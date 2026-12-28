@@ -105,8 +105,9 @@
   tag: adaptive
   title: Efficient, Continual, and Adaptive Learning
   summary: >-
-    Many of our models must run on small devices or learn from data that arrive as a stream. We design
-    compact networks and learners that add or remove their own structure as the data change.
+    Many of our models must run on small devices, learn from data that arrive over time, or learn across clients
+    that keep their data private. We design compact networks, faster exact decoding for large generative models,
+    and learners that take on new classes without a shared label list.
   body:
     - >-
       Dr. Ferdaus's doctoral work built evolving neuro-fuzzy systems such as PALM and PAC that add and
@@ -116,20 +117,33 @@
       The same concern with size and adaptivity shapes our deep models. KANICE adds
       Kolmogorov&ndash;Arnold layers to convolutional networks, X-Fuzz is an interpretable evolving learner
       for data streams, and VeloxNet and WACEfNet are compact classifiers for embedded hardware.
+    - >-
+      Two papers at ICLR 2027 take these questions to newer settings. SPEAR asks whether a diffusion language
+      model can write faster without writing differently. One frozen model drafts a block of tokens, checks the
+      draft against its own left-to-right predictions in one batched pass, and keeps or resamples each token.
+      The output follows the left-to-right policy exactly, with no training and no second model. FedTaxo asks
+      how clients can learn new classes together when each one names its classes in its own way. One
+      client's &ldquo;jaybird&rdquo; is another's &ldquo;blue jay&rdquo;, and two clients can both say
+      &ldquo;jay&rdquo; and mean different birds. FedTaxo groups classes by their image and label features, not
+      by name. <a href="{root}news/iclr-2027/">Read about both papers</a>.
   projects:
+    - {text: "SPEAR: exact self-speculative sampling from diffusion language models (ICLR 2027)."}
+    - {text: "FedTaxo: federated few-shot class-incremental learning for clients with private, partly overlapping label sets (ICLR 2027)."}
     - {text: "KANICE: Kolmogorov&ndash;Arnold layers in convolutional image classifiers, with a compact variant.", project: kanice}
-    - {text: "Online continual learning: learning new classes from a stream without forgetting the old ones."}
     - {text: "Compact classifiers for embedded hardware (VeloxNet, WACEfNet)."}
   questions:
-    - How small can a model become before its accuracy on rare classes drops?
+    - When is an exact sample from a generative model worth the extra GPU time it costs?
+    - How can clients learn new classes together when each one names them differently?
     - When should a learner change its own architecture during deployment?
   figure:
     src: chart_fortress
     caption: >-
       Accuracy against model size for 17 segmentation models on CSDD. FORTRESS reaches the highest mean IoU
       (0.677) with 2.89&nbsp;M parameters. Point to a marker for its numbers. Data: Thrainer et al., IEEE TSMC 2026, Table I.
-  papers: [ferdaus2024kanice, ferdaus2024x, ferdaus2025widened]
+  papers: [dam2027spear, ferdaus2027learning, ferdaus2024kanice]
   resources:
+    - {name: SPEAR, url: "https://anonymous.4open.science/r/spear-code-iclr27-5C0B/", note: "Code, logged runs and analysis scripts of the ICLR 2027 paper. Review-time anonymous mirror."}
+    - {name: FedTaxo, url: "https://anonymous.4open.science/r/fedtaxo-iclr27-FF2A/", note: "Code, benchmark protocol and client vocabularies of the ICLR 2027 paper. Review-time anonymous mirror."}
     - {name: KANICE, url: "https://github.com/m-ferdaus/kanice", note: "Kolmogorov&ndash;Arnold layers with interactive convolutional elements."}
     - {name: WACEfNet, url: "https://github.com/m-ferdaus/WACEfNet", note: "Widened attention-enhanced atrous convolutional network for embedded vision."}
     - {name: X-Fuzz, url: "https://github.com/m-ferdaus/X_Fuzz", note: "Evolving neuro-fuzzy learner for data streams."}
