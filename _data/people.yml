@@ -38,6 +38,7 @@ mentored:     # Ph.D. students Dr. Ferdaus mentored (not as supervisor) in resea
     role: Ph.D. graduate. Now at the Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University
     topic: Adversarial learning for class imbalance and online continual learning (CIKM 2021, ICIP 2022, ECML PKDD 2023).
   - name: Md Rasel Sarkar
+    photo: sarkar
     role: Ph.D. graduate. Now a part-time postdoctoral research associate at UNSW Canberra
     topic: Time-series forecasting for wind power and electricity load (GATE, ASPEN-WIND).
 visitors:
@@ -46,11 +47,13 @@ visitors:
     role: Visiting scholar from Graz University of Technology, 2025
     topic: First author of FORTRESS. Supported by the Austrian Marshall Plan Foundation.
   - name: Enrique Hern&aacute;ndez Noguera
+    photo: hernandez
     initials: EH
     role: Visiting student, GulfSCEI, 2025&ndash;2026
     topic: First author of DeltaSeg (structural defect segmentation) and SpectraNet (autoregressive PDE surrogates).
 previous:     # students supervised before the lab opened in 2027
   - name: Rasha Alshawi
+    photo: alshawi
     role: Ph.D. in Computer Science, 2025 (Dr. Ferdaus and Dr. Mahdi Abdelguerfi as co-major professors). Now an Assistant Professor at the University of San Francisco
     topic: >-
       Dissertation: <em>Advanced Deep Learning Techniques for Infrastructure Defect Detection and Segmentation</em>.
@@ -74,4 +77,4 @@ collaborators:
   - {name: Christian Guetl, photo: guetl, org: "Institute of Interactive Systems and Data Science, Graz University of Technology"}
   - {name: Tanmoy Dam, org: "Wallace H. Coulter Department of Biomedical Engineering, Georgia Institute of Technology and Emory University"}
   - {name: Sreenatha G. Anavatti, org: "School of Engineering and Technology, UNSW Canberra"}
-  - {name: Md Rasel Sarkar, org: "UNSW Canberra"}
+  - {name: Md Rasel Sarkar, photo: sarkar, org: "UNSW Canberra"}
