@@ -43,7 +43,7 @@ mentored:     # Ph.D. students Dr. Ferdaus mentored (not as supervisor) in resea
 visitors:
   - name: Christina Thrainer
     photo: thrainer
-    role: Visiting scholar from Graz University of Technology, 2024
+    role: Visiting scholar from Graz University of Technology, 2025
     topic: First author of FORTRESS. Supported by the Austrian Marshall Plan Foundation.
   - name: Enrique Hern&aacute;ndez Noguera
     initials: EH
@@ -51,7 +51,7 @@ visitors:
     topic: First author of DeltaSeg (structural defect segmentation) and SpectraNet (autoregressive PDE surrogates).
 previous:     # students supervised before the lab opened in 2027
   - name: Rasha Alshawi
-    role: Ph.D. in Computer Science, 2025 (Dr. Ferdaus and Dr. Mahdi Abdelguerfi as co-major professors)
+    role: Ph.D. in Computer Science, 2025 (Dr. Ferdaus and Dr. Mahdi Abdelguerfi as co-major professors). Now an Assistant Professor at the University of San Francisco
     topic: >-
       Dissertation: <em>Advanced Deep Learning Techniques for Infrastructure Defect Detection and Segmentation</em>.
       Built the Culvert-Sewer Defect Dataset, DAU-Net and SHARP-Net.
